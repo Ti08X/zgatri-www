@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 4);
+---
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">ZGATRI · 逐光个人中转站</span>
+      <h1>AI 订阅中转，<em>自用基建</em>与真实实操记录。</h1>
+      <p>
+        不做多余包装，这里只放我在维护的 AI 会员代订阅通道、自己长期续费的 VPS 与网络线路，以及日常折腾沉淀下来的教程与笔记。看清楚适合什么，点链接直达即可。
+      </p>
+      <div class="hero-actions">
+        <a href="/services/" class="btn btn-primary">查看 AI 订阅通道 →</a>
+        <a href="/stack/" class="btn btn-secondary">看我在用的 VPS / 线路</a>
+      </div>
+    </div>
+
+    <aside class="card" aria-label="服务运行状态">
+      <div>
+        <div class="card-top" style="padding-bottom:10px;border-bottom:1px solid var(--border-subtle);">
+          <span class="mono" style="font-size:12px;color:var(--muted);">
+            <span class="live-dot"></span>zgatri.com · 正常运行
+          </span>
+          <span class="pill">DIRECTORY</span>
+        </div>
+        <div class="list-rows">
+          <div class="list-row">
+            <span class="label">个人自助通道</span>
+            <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="val mono">shop.zgatri.com ↗</a>
+          </div>
+          <div class="list-row">
+            <span class="label">企业 / 报销开票</span>
+            <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="val mono">zgatri.trade ↗</a>
+          </div>
+          <div class="list-row">
+            <span class="label">自用清单</span>
+            <span class="label">VPS · 机场 · 工具</span>
+          </div>
+          <div class="list-row">
+            <span class="label">通道状态</span>
+            <span class="mono" style="color:var(--ok);font-weight:600;font-size:12px;">ONLINE</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="domain">按需直达，无多余步骤</span>
+        <a href="/about/" class="go">关于我 →</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="fact-strip" aria-label="站点说明">
+    <div class="fact-card">
+      <strong>自助 / 开票分流</strong>
+      <span>个人用最快通道，报销走专用通道</span>
+    </div>
+    <div class="fact-card">
+      <strong>只放长期自用</strong>
+      <span>VPS 与线路自己续费测稳才列出来</span>
+    </div>
+    <div class="fact-card">
+      <strong>实操与避坑文档</strong>
+      <span>激活步骤与踩坑记录直接摊开写</span>
+    </div>
+    <div class="fact-card">
+      <strong>定位清晰直达</strong>
+      <span>看懂适合谁，点链接直接去用</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Core Entries · 核心入口</span>
+      <h2>按你的需求直接选入口</h2>
+      <p>两家 AI 代订阅通道分别对应“个人自助”和“需要开票”，下面两块是我自己长期在用的基础设施清单和实操笔记。</p>
+    </div>
+
+    <div class="bento">
+      <article class="card featured span-7">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">AI 代订阅 · 个人首选</span>
+            <span class="domain">01</span>
+          </div>
+          <h3>个人自助订阅小店</h3>
+          <p class="desc">
+            适合个人日常使用（ChatGPT Plus / Claude / API 中转等）。省去海外信用卡与支付风控折腾，自助下单自动发卡密与激活指引，几分钟内完成。
+          </p>
+          <div class="tag-list">
+            <span class="tag-item">自动发货</span>
+            <span class="tag-item">自助激活</span>
+            <span class="tag-item">适合个人自用（不开票）</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="domain">shop.zgatri.com</span>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <a href="/services/" class="mono" style="font-size:12px;color:var(--muted);">看流程说明</a>
+            <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="go">直接前往 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-5">
+        <div>
+          <div class="card-top">
+            <span class="pill">企业 / 报销</span>
+            <span class="domain">02</span>
+          </div>
+          <h3>可开票代订阅通道</h3>
+          <p class="desc">
+            适合公司采购或个人报销场景：支持开具增值税普通发票（3%）与专用发票（4%），下单后提供截图 1-2 天出票。
+          </p>
+          <div class="tag-list">
+            <span class="tag-item">普票 / 专票</span>
+            <span class="tag-item">适合报销</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="domain">zgatri.trade</span>
+          <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="go">直接前往 ↗</a>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">长期自用</span>
+            <span class="domain">03</span>
+          </div>
+          <h3>VPS、机场与效率工具清单</h3>
+          <p class="desc">
+            我自己日常跑脚本、搭私人内网和稳定访问 Claude / Gemini 在用的服务器与线路，写清楚每家适合干嘛、有什么注意点。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">/stack</span>
+          <a href="/stack/" class="go">浏览清单 →</a>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <div>
+          <div class="card-top">
+            <span class="pill">笔记与指引</span>
+            <span class="domain">04</span>
+          </div>
+          <h3>使用教程与我的实操</h3>
+          <p class="desc">
+            自助订阅 Session 激活步骤、防风控注意点，以及把个人工作流全面 AI 化的真实搭建复盘。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">/guides</span>
+          <a href="/guides/" class="go">看全部教程 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <div>
+        <div class="card-top" style="margin-bottom:8px;">
+          <span class="kicker" style="margin:0;">UPDATES · 最近更新</span>
+          <a href="/guides/" class="go" style="font-size:12.5px;">全部文章 →</a>
+        </div>
+        <h3 style="margin-bottom:10px;">近期实操与文档动态</h3>
+        <div class="list-rows">
+          {guides.map((g) => (
+            <div class="list-row">
+              <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+              <span class="meta">{g.data.categoryLabel} · {g.data.date}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="domain">长文同步归档：blog.zgatri.com</span>
+        <a href={SITE.links.blog} target="_blank" rel="noopener noreferrer" class="go">访问博客 ↗</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

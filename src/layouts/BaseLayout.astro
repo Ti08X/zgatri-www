@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'services' | 'stack' | 'guides' | 'about';
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  activeNav
+} = Astro.props;
+
+const fullTitle = title === SITE.title ? title : `${title} · 逐光`;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f7f4ee" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="逐光 · zgatri.com" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a href="/" class="brand" title="返回首页">逐光<span class="dot">.</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/services/" class:list={['nav-link', { active: activeNav === 'services' }]}>AI 订阅</a>
+        <a href="/stack/" class:list={['nav-link', { active: activeNav === 'stack' }]}>自用服务</a>
+        <a href="/guides/" class:list={['nav-link', { active: activeNav === 'guides' }]}>教程与实操</a>
+        <a href="/about/" class:list={['nav-link', { active: activeNav === 'about' }]}>关于我</a>
+      </nav>
+      <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="nav-cta">
+        前往自助小店 ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© {new Date().getFullYear()} zgatri.com · 逐光</span>
+      <div class="footer-links">
+        <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer">自助小店 ↗</a>
+        <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer">开票通道 ↗</a>
+        <a href={SITE.links.blog} target="_blank" rel="noopener noreferrer">博客 ↗</a>
+        <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

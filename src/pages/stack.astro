@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STACK_ITEMS } from '../data/stack';
+---
+<BaseLayout
+  title="自用服务"
+  description="逐光长期自用的海外 VPS、AI 友好网络线路与效率工具清单，附实测报告与优惠码。"
+  activeNav="stack"
+>
+  <div class="page-hero">
+    <span class="kicker">My Stack · 自用清单</span>
+    <h1>我觉得好用的 VPS、机场与工具</h1>
+    <p>
+      以下都是我自己真金白银买过、在日常环境里跑着的服务。部分链接带推广返佣，点击优惠码可直接复制。
+    </p>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="分类筛选">
+    <button class="filter-btn active" data-filter="all" type="button">全部</button>
+    <button class="filter-btn" data-filter="network" type="button">机场与线路</button>
+    <button class="filter-btn" data-filter="vps" type="button">VPS 服务器</button>
+    <button class="filter-btn" data-filter="tool" type="button">效率与建站工具</button>
+  </div>
+
+  <div class="grid-2" id="stack-grid">
+    {STACK_ITEMS.map((item) => (
+      <article class:list={['card', { featured: item.badgeType === 'accent' }]} data-cat={item.category}>
+        <div>
+          <div class="card-top">
+            <span class="pill">{item.categoryLabel}</span>
+            {item.badge && (
+              <span class:list={['pill', item.badgeType === 'accent' ? 'accent' : item.badgeType === 'ok' ? 'ok' : '']}>
+                {item.badge}
+              </span>
+            )}
+          </div>
+          <h3>{item.name}</h3>
+          <p class="desc">{item.description}</p>
+
+          {item.skus && item.skus.length > 0 && (
+            <div class="sku-box">
+              {item.skus.map((sku) => (
+                <div class="sku-row">
+                  <span class="sku-name">{sku.name}</span>
+                  <span class="sku-price">{sku.price}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {item.coupons && item.coupons.length > 0 && (
+            <div class="coupon-list" aria-label="优惠码（点击复制）">
+              {item.coupons.map((c) => (
+                <button
+                  type="button"
+                  class="coupon-btn"
+                  data-copy={c.code}
+                  title={`点击复制 ${c.code}`}
+                >
+                  <span>{c.label}</span>
+                  <code>{c.code}</code>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {item.note && <p class="card-note">{item.note}</p>}
+        </div>
+
+        <div class="card-foot">
+          <span class="domain">{item.fitFor}</span>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+            {item.reportUrl && (
+              <a
+                href={item.reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mono"
+                style="font-size:12px;color:var(--muted);"
+              >
+                {item.reportLabel || '实测报告 ↗'}
+              </a>
+            )}
+            <a
+              href={item.url}
+              target={item.url.startsWith('http') ? '_blank' : undefined}
+              rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="go"
+            >
+              {item.linkLabel}
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('#stack-grid [data-cat]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter || 'all';
+        cards.forEach((card) => {
+          card.style.display = target === 'all' || card.dataset.cat === target ? '' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.coupon-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.copy || '';
+        const codeEl = btn.querySelector('code');
+        try {
+          await navigator.clipboard.writeText(code);
+          if (codeEl) {
+            const orig = codeEl.textContent;
+            codeEl.textContent = '已复制';
+            setTimeout(() => { codeEl.textContent = orig; }, 1200);
+          }
+        } catch {
+          // fallback ignored
+        }
+      });
+    });
+  </script>
+</BaseLayout>

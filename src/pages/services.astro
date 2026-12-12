@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="AI 订阅"
+  description="AI 会员代订阅双通道说明：个人自助小店 shop.zgatri.com 与可开票通道 zgatri.trade，附三步自助激活流程。"
+  activeNav="services"
+>
+  <div class="page-hero">
+    <span class="kicker">AI Subscription · 服务说明</span>
+    <h1>AI 会员代订阅与中转通道</h1>
+    <p>
+      两个店铺并存，定位不同：个人图省事快充选自助店，需要开发票报销选开票店。商品库存和实时价格以对应店铺页面为准。
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <article class="card featured">
+      <div>
+        <div class="card-top">
+          <span class="pill accent">个人自助（推荐）</span>
+          <span class="domain">shop.zgatri.com</span>
+        </div>
+        <h3>逐光自助小店</h3>
+        <p class="desc">
+          适合个人自用，24 小时自助下单自动发卡密与激活网址，不用等人工，不支持开发票。
+        </p>
+        <div class="list-rows" style="margin-bottom:18px;">
+          <div class="list-row"><span class="label">覆盖范围</span><span class="meta">AI 会员代订阅 / API 中转</span></div>
+          <div class="list-row"><span class="label">交付方式</span><span class="meta">自助发卡 + 网页激活</span></div>
+          <div class="list-row"><span class="label">发票支持</span><span class="meta">不可开票</span></div>
+        </div>
+      </div>
+      <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+        前往 shop.zgatri.com ↗
+      </a>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="pill">企业 / 报销</span>
+          <span class="domain">zgatri.trade</span>
+        </div>
+        <h3>可开票专用通道</h3>
+        <p class="desc">
+          适合公司采购、团队报销或需要正规凭证的用户。下单后保留支付截图联系出票，一般 1-2 个工作日完成。
+        </p>
+        <div class="list-rows" style="margin-bottom:18px;">
+          <div class="list-row"><span class="label">覆盖范围</span><span class="meta">指定 AI 代订阅商品</span></div>
+          <div class="list-row"><span class="label">发票税点</span><span class="meta">普票 3% / 专票 4%</span></div>
+          <div class="list-row"><span class="label">开票时效</span><span class="meta">1 - 2 天</span></div>
+        </div>
+      </div>
+      <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+        前往 zgatri.trade ↗
+      </a>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">How It Works · 自助流程</span>
+      <h2>三步完成自助代订阅</h2>
+      <p>全程无需提供账号密码，只需要官方登录后的会话凭证（Session）与卡密即可完成。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="kicker">STEP 01</div>
+          <h3>选择通道下单</h3>
+          <p class="desc" style="margin-bottom:0;">
+            个人直接进 shop.zgatri.com，需要报销进 zgatri.trade，拍下对应商品后自动拿到卡密与自助激活地址。
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="kicker">STEP 02</div>
+          <h3>复制账号 Session</h3>
+          <p class="desc" style="margin-bottom:0;">
+            在浏览器登录官方账号后，打开对应接口页（例如 <code>chatgpt.com/api/auth/session</code>）全选复制内容。
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="kicker">STEP 03</div>
+          <h3>填入卡密激活</h3>
+          <p class="desc" style="margin-bottom:0;">
+            在自助激活页面粘贴卡密与 Session 提交，等待数秒刷新官方页面即可生效。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <div class="card-top">
+        <span class="kicker" style="margin:0;">Need Help</span>
+        <a href="/guides/ai-subscription-guide/" class="go">看完整图文教程 →</a>
+      </div>
+      <p class="desc" style="margin-bottom:0;">
+        如果操作中遇到卡密异常或需要确认开票细节，可以通过 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a> 联系我。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,20 +1,16 @@
 {
-  "name": "zgatri-home",
-  "version": "1.0.0",
+  "name": "zgatri-www",
+  "version": "2.0.0",
   "private": true,
-  "description": "ZGATRI \u9010\u5149AI static brand website",
+  "type": "module",
+  "description": "ZGATRI 逐光 · AI 订阅中转、自用基础设施与实操记录",
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "preview": "node scripts/serve.mjs",
-    "check": "node scripts/check.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "refresh:blog": "node scripts/refresh-blog-snapshot.mjs",
-    "refresh:shop": "node scripts/refresh-shop-snapshot.mjs"
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "astro check"
   },
   "dependencies": {
-    "fast-xml-parser": "5.11.2"
-  },
-  "devDependencies": {
-    "wrangler": "4.149.0"
+    "astro": "^5.7.0"
   }
 }

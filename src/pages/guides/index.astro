@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+---
+<BaseLayout
+  title="教程与实操"
+  description="AI 代订阅操作指引、服务器与内网实操记录，以及避坑复盘。"
+  activeNav="guides"
+>
+  <div class="page-hero">
+    <span class="kicker">Guides &amp; Practice · 教程与实操</span>
+    <h1>使用教程与我的真实实操</h1>
+    <p>
+      少写概念空话，只写跑通后的具体步骤、配置思路与踩坑复盘。更多长文也会同步放在
+      <a href={SITE.links.blog} target="_blank" rel="noopener noreferrer" class="go">blog.zgatri.com ↗</a>。
+    </p>
+  </div>
+
+  <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
+    <button class="filter-btn active" data-filter="all" type="button">全部</button>
+    <button class="filter-btn" data-filter="tutorial" type="button">使用教程</button>
+    <button class="filter-btn" data-filter="practice" type="button">我的实操</button>
+    <button class="filter-btn" data-filter="pitfall" type="button">避坑记录</button>
+  </div>
+
+  <div class="grid-2" id="guides-grid">
+    {guides.map((guide) => (
+      <article class="card" data-cat={guide.data.category}>
+        <div>
+          <div class="card-top">
+            <span class:list={['pill', { accent: guide.data.featured }]}>{guide.data.categoryLabel}</span>
+            <span class="domain">{guide.data.date}</span>
+          </div>
+          <h3>
+            <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
+          </h3>
+          <p class="desc">{guide.data.description}</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">阅读约 {guide.data.readTime}</span>
+          <a href={`/guides/${guide.id}/`} class="go">阅读全文 →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('#guides-grid [data-cat]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter || 'all';
+        cards.forEach((card) => {
+          card.style.display = target === 'all' || card.dataset.cat === target ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
