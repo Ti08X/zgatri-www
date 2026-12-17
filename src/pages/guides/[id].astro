@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCards from '../../components/ProductCards.astro';
 import { SITE } from '../../data/site';
-import { getProductsByIds } from '../../data/products';
+import { getRelatedSkus } from '../../data/products';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
-const relatedProducts = getProductsByIds(guide.data.products);
+const relatedSkus = getRelatedSkus(guide.data.skus, guide.data.products);
 const articleUrl = new URL(`/guides/${guide.id}/`, Astro.site ?? `https://${SITE.domain}`).toString();
 
 const jsonLd: Array<Record<string, unknown>> = [
@@ -29,13 +29,13 @@ const jsonLd: Array<Record<string, unknown>> = [
     inLanguage: 'zh-CN',
     mainEntityOfPage: articleUrl,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: '逐光',
-      url: `https://${SITE.domain}/about/`
+      url: `https://${SITE.domain}/`
     },
     publisher: {
       '@type': 'Organization',
-      name: '逐光 · ZGATRI',
+      name: '逐光',
       url: `https://${SITE.domain}`
     }
   }
@@ -64,7 +64,7 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
   jsonLd={jsonLd}
 >
   <div style="margin-bottom:18px;">
-    <a href="/guides/" class="go" style="font-size:13px;">← 返回教程与实操</a>
+    <a href="/guides/" class="go" style="font-size:13px;">← 返回攻略中心</a>
   </div>
 
   <div class="page-hero">
@@ -85,8 +85,10 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
   {guide.data.faqs && guide.data.faqs.length > 0 && (
     <section class="section" style="max-width:780px;">
       <div class="section-head">
-        <span class="kicker">FAQ · 延伸问答</span>
-        <h2>常见问题速查</h2>
+        <div class="section-head-copy">
+          <span class="kicker">FAQ · 延伸问答</span>
+          <h2>常见问题速查</h2>
+        </div>
       </div>
       <div class="faq-list">
         {guide.data.faqs.map((item, idx) => (
@@ -101,10 +103,12 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
 
   <section class="section">
     <div class="section-head">
-      <span class="kicker">Quick Access · 相关代订阅卡网直达</span>
-      <h2>省去外卡风控，按需直达对应卡网</h2>
-      <p>本站仅提供实操指引，点击下方卡片直接跳转至自助或可开票卡网下单。</p>
+      <div class="section-head-copy">
+        <span class="kicker">Quick Access · 对应套餐与购买</span>
+        <h2>省去外卡风控，按需选购对应档位</h2>
+        <p>本站仅提供实操指引、不收款，点击下方「立即购买」进入对应独立卡网完成下单；实时价与库存以卡网为准。</p>
+      </div>
     </div>
-    <ProductCards items={relatedProducts} compact />
+    <ProductCards skus={relatedSkus} variant="compact" />
   </section>
 </BaseLayout>

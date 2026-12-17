@@ -1,0 +1,235 @@
+---
+import type { SkuItem } from '../data/products';
+
+interface Props {
+  skus: SkuItem[];
+  gridId?: string;
+}
+
+const { skus, gridId } = Astro.props;
+
+function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
+  if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
+  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  if (!m) return { symbol: '', num: '', rawText: raw };
+  return { symbol: m[1] || '¥', num: m[2] };
+}
+
+function getPriceUnit(sku: SkuItem): string {
+  if (sku.id === 'claude-api-100') return '/$100 额度';
+  if (sku.id === 'codex-us-sms') return '/次';
+  if (sku.id === 'chatgpt-plus-ready-2m') return '/2 个月';
+  if (sku.id === 'chatgpt-plus-ready-3m') return '/3 个月';
+  return '/月';
+}
+
+const SKU_FEATURES: Record<string, string[]> = {
+  'chatgpt-plus-ph': [
+    '正规官方渠道原号升级，保留历史对话',
+    '24h 自动发卡密 · Session 激活不碰密码',
+    '支持官网下载官方账单与收据',
+    '质保 30 天订阅周期'
+  ],
+  'chatgpt-plus-ios': [
+    '正规 iOS 礼品卡渠道官方开通',
+    '支持增值税普票 3% / 专票 4% 报销',
+    '充入本人原号，保留聊天与项目',
+    '拍下后按指引立即激活'
+  ],
+  'chatgpt-go': [
+    '印区官方卡密自助激活，门槛最低',
+    '适合日常轻度对话与资料检索',
+    '24h 自动发卡 · 免提供官方密码',
+    '质保 1 个月订阅周期'
+  ],
+  'chatgpt-pro-5x': [
+    '官方 Pro 100 档，更高模型与算力上限',
+    '适合重度研究与开发入门场景',
+    '原号升级不拼车，免交登录密码',
+    '支持个人自助与企业开票双通道'
+  ],
+  'chatgpt-pro-5x-ios': [
+    '正规 iOS 礼品卡通道升级 Pro 5x',
+    '支持开具企业采购 / 报销增值税发票',
+    '原号独享开通，质保 30 天稳定',
+    '下单后按指引即时激活'
+  ],
+  'chatgpt-pro-10x': [
+    '官方 Pro 200 档，写代码与长任务主力',
+    '大幅提升高阶模型与 Codex 使用上限',
+    '个人自助与可开票通道同价',
+    '原号直接开通，保留原有工作区'
+  ],
+  'chatgpt-pro-25x': [
+    '官方旗舰 Pro 500 档，最高倍率额度',
+    '面向全天候工程任务与科研重度场景',
+    '原号独享升级，建议常用老号开通',
+    '支持个人自助与企业开票双通道'
+  ],
+  'chatgpt-plus-ready-1m': [
+    '含独立账号与官方激活卡密，下单现开',
+    '官方账单可查，支持换绑本人邮箱',
+    '双质保：保订阅周期 + 保封号',
+    '支持后续正常续费使用'
+  ],
+  'chatgpt-plus-ready-2m': [
+    '正规月卡连充 2 个月独立成品号',
+    '双质保：保订阅周期 + 保封号',
+    '支持换绑自己邮箱与后续续费',
+    '含官方账单，省心即买即用'
+  ],
+  'chatgpt-plus-ready-3m': [
+    '一季度省心成品号，含账号与激活卡密',
+    '双质保：保订阅周期 + 保封号',
+    '官方账单可查，支持换绑常用邮箱',
+    '适合长期自用，减少月度续费折腾'
+  ],
+  'claude-pro': [
+    '充入本人 Claude 原号，非共享非镜像',
+    '24h 自助发卡，免交官方登录密码',
+    '质保 30 天订阅周期',
+    '拍前须先用护照完成中国大陆 KYC'
+  ],
+  'claude-max-5x': [
+    '官方 Pro 5 倍对话与长上下文额度',
+    '适合高频 Claude Code 与重度文档分析',
+    '本人原号独享开通，不拼车',
+    '拍前须先过护照 KYC，质保掉订阅'
+  ],
+  'claude-api-100': [
+    '中转站 $100 使用额度，支持满血模型',
+    '适配 Claude Code 与 API 开发按量扣费',
+    '无需官方账号 KYC，无官方封号风险',
+    '支持开具增值税发票报销'
+  ],
+  'gemini-pro-5tb': [
+    '充入本人谷歌账号，个人独享非家庭组',
+    '含最新 Gemini 高阶模型 + 5TB 云空间',
+    '免海外卡与免税州地址折腾',
+    '质保 1 个月订阅周期'
+  ],
+  'gemini-ultra-5x': [
+    '相对 Pro 5 倍算力上限，美区官方开通',
+    '附赠 20TB Google One 云存储空间',
+    '每月含 1 万 Flow 视频创作点数',
+    '支持个人自助与可开票双通道'
+  ],
+  'gemini-ultra-20x': [
+    '旗舰满配：20 倍算力 + 30TB 云盘',
+    '每月含 2.5 万 Flow 创作点数',
+    '高阶编程与深度研究最高额度',
+    '个人自助与可开票通道同价'
+  ],
+  'codex-us-sms': [
+    '美国实体手机号单次接码，通过率高',
+    '下单自动发 CDK，在线刷新即时取码',
+    '收不到码等满 2 分钟可取消重换最多 5 次',
+    '仅限绑定 Codex 单次验证使用'
+  ]
+};
+
+function getFeatures(sku: SkuItem): string[] {
+  if (SKU_FEATURES[sku.id]) return SKU_FEATURES[sku.id];
+  return sku.desc
+    .split(/[，。；]/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 4)
+    .slice(0, 4);
+}
+---
+<div class="sku-grid" id={gridId}>
+  {skus.map((sku) => {
+    const hasShop = Boolean(sku.shopUrl);
+    const hasTrade = Boolean(sku.tradeUrl);
+    const primaryPrice = parsePrice(hasShop ? sku.shopPrice : sku.tradePrice);
+    const unit = getPriceUnit(sku);
+    const features = getFeatures(sku);
+    const topBadge = sku.featured ? '最受欢迎' : sku.badge;
+    const secondaryBadge = sku.featured && sku.badge && sku.badge !== '最热门' ? sku.badge : undefined;
+
+    return (
+      <article class:list={['sku-card', { featured: sku.featured }]} data-platform={sku.platformId}>
+        <div class="sku-head">
+          <div class="sku-badges">
+            {topBadge && <span class:list={['pill', sku.featured ? 'accent' : 'ok']}>{topBadge}</span>}
+            {secondaryBadge && <span class="pill">{secondaryBadge}</span>}
+            {!hasShop && hasTrade && topBadge !== '可开票' && <span class="pill">可开票</span>}
+          </div>
+
+          <h3>{sku.name}</h3>
+          <p class="sku-tier">{sku.tier}</p>
+
+          <div class="sku-hero-price">
+            {primaryPrice.rawText ? (
+              <span class="sku-price-fallback">{primaryPrice.rawText}</span>
+            ) : (
+              <div class="sku-price-main">
+                <span class="sku-price-sym">{primaryPrice.symbol}</span>
+                <span class="sku-price-num">{primaryPrice.num}</span>
+                <span class="sku-price-unit">{unit}</span>
+              </div>
+            )}
+            {hasShop && hasTrade && (
+              <span class="sku-price-alt">可开票 {sku.tradePrice ?? '见卡网'}</span>
+            )}
+            {!hasShop && hasTrade && (
+              <span class="sku-price-alt">含正规开票通道</span>
+            )}
+          </div>
+
+          <ul class="sku-checks">
+            {features.map((feat) => (
+              <li>
+                <svg class="sku-check-ic" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5L8.4 13.8L15 7.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sku-foot">
+          {sku.prerequisite && (
+            <div class="sku-prereq">
+              <strong>前置确认：</strong>{sku.prerequisite}
+            </div>
+          )}
+
+          <div class="sku-cta-stack">
+            {hasShop && (
+              <a
+                href={sku.shopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={['btn', sku.featured ? 'btn-primary' : 'btn-white']}
+              >
+                立即购买 →
+              </a>
+            )}
+            {hasShop && hasTrade && (
+              <a
+                href={sku.tradeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                立即购买（可开票）→
+              </a>
+            )}
+            {!hasShop && hasTrade && (
+              <a
+                href={sku.tradeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={['btn', sku.featured ? 'btn-primary' : 'btn-white']}
+              >
+                立即购买 →
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>

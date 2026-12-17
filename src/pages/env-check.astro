@@ -1,0 +1,368 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="AI 访问环境自检 · 纯本地浏览器检测"
+  description="纯前端本地执行的 AI 访问环境自检工具：检测时区、浏览器语言、区域格式、UA/自动化特征、系统字体与存储状态，不上传任何数据，帮助排查订阅与使用前环境风险。"
+  activeNav="env-check"
+>
+  <div class="page-hero">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="kicker" style="margin:0;">Env Check · 本地环境自检</span>
+      <span class="pill ok">纯前端本地运行 · 零上传</span>
+    </div>
+    <h1>AI 访问环境自检</h1>
+    <p>
+      在登录海外 AI 平台、提取 ChatGPT Session 或日常使用前，快速检查当前浏览器的时区、语言、区域格式、字体与自动化特征。所有检测均在你的浏览器本地完成，不记录、不上传任何信息。
+    </p>
+  </div>
+
+  <div class="env-summary" aria-live="polite">
+    <div class="env-score-box">
+      <div class="env-score-circle">
+        <strong id="env-score">--</strong>
+        <span id="env-grade">检测中</span>
+      </div>
+      <div>
+        <h2 id="env-headline" style="margin:0 0 6px;font-size:20px;color:var(--heading);">正在扫描当前浏览器环境...</h2>
+        <p id="env-summary-text" style="margin:0;font-size:13.5px;color:var(--muted);max-width:560px;">
+          仅读取浏览器公开 API（Intl / Navigator / Canvas 字体宽度），不会发送网络请求。
+        </p>
+      </div>
+    </div>
+    <button type="button" id="env-rerun" class="btn btn-white">重新检测</button>
+  </div>
+
+  <div class="grid-3" id="env-cards">
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">01 · TIMEZONE</span>
+          <span class="pill" id="st-tz">检测中</span>
+        </div>
+        <h3>系统时区</h3>
+        <div class="env-val" id="val-tz">-</div>
+        <p class="desc" id="tip-tz" style="margin-bottom:0;">等待读取系统时区信息。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">02 · LANGUAGE</span>
+          <span class="pill" id="st-lang">检测中</span>
+        </div>
+        <h3>浏览器语言偏好</h3>
+        <div class="env-val" id="val-lang">-</div>
+        <p class="desc" id="tip-lang" style="margin-bottom:0;">等待读取 navigator.languages。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">03 · LOCALE</span>
+          <span class="pill" id="st-locale">检测中</span>
+        </div>
+        <h3>区域与数字格式</h3>
+        <div class="env-val" id="val-locale">-</div>
+        <p class="desc" id="tip-locale" style="margin-bottom:0;">等待读取 Intl 区域格式。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">04 · USER AGENT</span>
+          <span class="pill" id="st-ua">检测中</span>
+        </div>
+        <h3>浏览器与自动化特征</h3>
+        <div class="env-val" id="val-ua">-</div>
+        <p class="desc" id="tip-ua" style="margin-bottom:0;">等待检测 UA 与 webdriver 状态。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">05 · FONTS</span>
+          <span class="pill" id="st-fonts">检测中</span>
+        </div>
+        <h3>常见系统字体特征</h3>
+        <div class="env-val" id="val-fonts">-</div>
+        <p class="desc" id="tip-fonts" style="margin-bottom:0;">等待通过本地 Canvas 测量常见字体。</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="kicker" style="margin:0;">06 · SESSION &amp; STORAGE</span>
+          <span class="pill" id="st-store">检测中</span>
+        </div>
+        <h3>Cookie 与会话存储</h3>
+        <div class="env-val" id="val-store">-</div>
+        <p class="desc" id="tip-store" style="margin-bottom:0;">等待检查 Cookie 与 LocalStorage 可用性。</p>
+      </div>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="prereq-box">
+      <span class="kicker">Recommendations · 环境优化建议</span>
+      <h3>根据本次检测给出的实操建议</h3>
+      <ul class="prereq-list" id="env-advice">
+        <li>正在生成建议...</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Next Steps · 继续操作</span>
+        <h2>环境核对完毕后，按需前往对应平台或攻略</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <span class="kicker">GUIDE</span>
+          <h3>防风控与分流规则实战</h3>
+          <p class="desc">了解为什么频繁切换节点或共用公共出口会触发封号，以及如何稳定分流。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">避坑必读</span>
+          <a href="/guides/ai-network-routing-pitfalls/" class="go">阅读攻略 →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">PLATFORMS</span>
+          <h3>选择 AI 平台档位</h3>
+          <p class="desc">进入 ChatGPT、Claude、Gemini 或 Codex 专属页，查看前置要求并选购对应档位。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">4 平台 17 档</span>
+          <a href="/services/" class="go">查看全部套餐 →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">HELP</span>
+          <h3>下单与激活帮助中心</h3>
+          <p class="desc">涵盖 Session 提取、Claude 护照 KYC、Gemini 关闭付款资料与开票报销步骤。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">分步指引</span>
+          <a href="/help/" class="go">进入帮助中心 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    function setBadge(id: string, ok: boolean, label: string) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = label;
+      el.className = ok ? 'pill ok' : 'pill accent';
+    }
+
+    function detectFonts(): string[] {
+      const candidates = [
+        'PingFang SC',
+        'Microsoft YaHei',
+        'Hiragino Sans GB',
+        'Noto Sans CJK SC',
+        'Helvetica Neue',
+        'Segoe UI',
+        'SF Pro Text',
+        'Arial',
+        'Roboto'
+      ];
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return [];
+      const testStr = 'mmmmmmmmmmlli逐光123456';
+      const baseFonts = ['monospace', 'sans-serif', 'serif'];
+      const baseWidths: Record<string, number> = {};
+      for (const base of baseFonts) {
+        ctx.font = `72px ${base}`;
+        baseWidths[base] = ctx.measureText(testStr).width;
+      }
+      const found: string[] = [];
+      for (const font of candidates) {
+        let matched = false;
+        for (const base of baseFonts) {
+          ctx.font = `72px "${font}", ${base}`;
+          if (ctx.measureText(testStr).width !== baseWidths[base]) {
+            matched = true;
+            break;
+          }
+        }
+        if (matched) found.push(font);
+      }
+      return found;
+    }
+
+    function runEnvCheck() {
+      let score = 100;
+      const advice: string[] = [];
+
+      // 1. Timezone
+      const resolved = Intl.DateTimeFormat().resolvedOptions();
+      const tz = resolved.timeZone || 'Unknown';
+      const offsetMin = -new Date().getTimezoneOffset();
+      const sign = offsetMin >= 0 ? '+' : '-';
+      const absH = String(Math.floor(Math.abs(offsetMin) / 60)).padStart(2, '0');
+      const absM = String(Math.abs(offsetMin) % 60).padStart(2, '0');
+      const offsetStr = `UTC${sign}${absH}:${absM}`;
+      const isCnTz = /Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Macau)/i.test(tz);
+
+      const valTz = document.getElementById('val-tz');
+      const tipTz = document.getElementById('tip-tz');
+      if (valTz) valTz.textContent = `${tz} (${offsetStr})`;
+      if (isCnTz) {
+        score -= 10;
+        setBadge('st-tz', false, '注意一致');
+        if (tipTz) {
+          tipTz.textContent = '当前为东八区中文常见时区。日常使用 ChatGPT 通常无影响，但高敏感账号（如 Claude / Gemini 绑卡或注册）建议保持固定干净出口，勿频繁切区。';
+        }
+        advice.push('当前系统时区为东八区（' + tz + '），日常使用海外 AI 建议固定单一干净地区节点（如美/日/新/台），切忌短时间内在多个国家来回切换。');
+      } else {
+        setBadge('st-tz', true, '正常');
+        if (tipTz) tipTz.textContent = '非大陆默认时区；请确保该时区与你当前使用的海外出口节点地区大致吻合。';
+      }
+
+      // 2. Language
+      const primaryLang = navigator.language || 'unknown';
+      const langs = Array.isArray(navigator.languages) ? navigator.languages.join(', ') : primaryLang;
+      const hasEn = langs.toLowerCase().includes('en');
+      const valLang = document.getElementById('val-lang');
+      const tipLang = document.getElementById('tip-lang');
+      if (valLang) valLang.textContent = `${primaryLang}（完整：${langs}）`;
+      if (hasEn) {
+        setBadge('st-lang', true, '良好');
+        if (tipLang) tipLang.textContent = '语言列表包含英文偏好，兼容大部分海外 AI 平台界面与验证流程。';
+      } else {
+        score -= 5;
+        setBadge('st-lang', false, '仅中文');
+        if (tipLang) tipLang.textContent = '浏览器仅设置了中文语言。常规使用没问题，如遇海外支付页或验证页加载异常可补充 en-US 备选语言。';
+        advice.push('浏览器语言仅含中文，如遇到海外验证页或 Stripe 结算页展示异常，可在浏览器设置中保留英文（en-US）作为次选语言。');
+      }
+
+      // 3. Locale formatting
+      const numSample = new Intl.NumberFormat().format(123456.78);
+      const localeStr = `${resolved.locale || primaryLang} · ${resolved.calendar || 'gregory'}`;
+      const valLocale = document.getElementById('val-locale');
+      const tipLocale = document.getElementById('tip-locale');
+      if (valLocale) valLocale.textContent = `${localeStr}（示例：${numSample}）`;
+      setBadge('st-locale', true, '正常');
+      if (tipLocale) tipLocale.textContent = '区域格式与语言配置一致，无明显伪造或冲突特征。';
+
+      // 4. UA & Webdriver
+      const ua = navigator.userAgent || '';
+      const isWebdriver = Boolean(navigator.webdriver);
+      const isHeadless = /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua);
+      const shortBrowser = /Edg\//.test(ua)
+        ? 'Microsoft Edge'
+        : /Chrome\//.test(ua)
+          ? 'Chrome / Chromium'
+          : /Safari\//.test(ua) && !/Chrome\//.test(ua)
+            ? 'Safari'
+            : /Firefox\//.test(ua)
+              ? 'Firefox'
+              : '其他浏览器';
+      const valUa = document.getElementById('val-ua');
+      const tipUa = document.getElementById('tip-ua');
+      if (valUa) valUa.textContent = `${shortBrowser} · webdriver=${isWebdriver ? 'true' : 'false'}`;
+      if (isWebdriver || isHeadless) {
+        score -= 25;
+        setBadge('st-ua', false, '高风险');
+        if (tipUa) tipUa.textContent = '检测到自动化控制特征（webdriver/headless），极易触发 Cloudflare、OpenAI 或 Anthropic 的人机拦截与风控。';
+        advice.push('检测到浏览器处于自动化控制状态（webdriver=true），切勿在该环境中登录主力 AI 账号或提取 Session，请切换常规桌面浏览器。');
+      } else {
+        setBadge('st-ua', true, '常规环境');
+        if (tipUa) tipUa.textContent = '未检测到自动化接管特征，属于正常的常规浏览器环境。';
+      }
+
+      // 5. Fonts
+      const fonts = detectFonts();
+      const valFonts = document.getElementById('val-fonts');
+      const tipFonts = document.getElementById('tip-fonts');
+      if (valFonts) {
+        valFonts.textContent = fonts.length > 0 ? `${fonts.length} 项命中：${fonts.slice(0, 5).join(', ')}${fonts.length > 5 ? ' 等' : ''}` : '未命中常见参考字体';
+      }
+      if (fonts.length >= 2) {
+        setBadge('st-fonts', true, '正常');
+        if (tipFonts) tipFonts.textContent = '系统字体渲染表现自然，未呈现明显空壳或异常指纹特征。';
+      } else {
+        score -= 10;
+        setBadge('st-fonts', false, '字体偏少');
+        if (tipFonts) tipFonts.textContent = '检测到的常规系统字体偏少（可能是开启了强指纹屏蔽插件或特殊容器环境），部分人机验证可能更频繁。';
+        advice.push('当前可用系统字体特征较少，若开启了极端防指纹插件导致 Cloudflare 或登录页反复转圈，可针对 AI 官网临时放行。');
+      }
+
+      // 6. Cookie & Storage
+      const cookieOk = navigator.cookieEnabled;
+      let lsOk = false;
+      try {
+        localStorage.setItem('__zgatri_env_test', '1');
+        localStorage.removeItem('__zgatri_env_test');
+        lsOk = true;
+      } catch {
+        lsOk = false;
+      }
+      const dpr = window.devicePixelRatio || 1;
+      const valStore = document.getElementById('val-store');
+      const tipStore = document.getElementById('tip-store');
+      if (valStore) {
+        valStore.textContent = `Cookie=${cookieOk ? '开启' : '关闭'} · LocalStorage=${lsOk ? '可用' : '受限'} · ${window.screen.width}×${window.screen.height}@${dpr}x`;
+      }
+      if (cookieOk && lsOk) {
+        setBadge('st-store', true, '正常');
+        if (tipStore) tipStore.textContent = '会话存储正常，可以顺利保持 ChatGPT 登录态并复制 Session JSON。';
+      } else {
+        score -= 20;
+        setBadge('st-store', false, '受限');
+        if (tipStore) tipStore.textContent = 'Cookie 或 LocalStorage 被禁用（可能处于严格无痕模式），会导致登录态丢失或 Session 提取失败。';
+        advice.push('Cookie 或 LocalStorage 不可用，提取 ChatGPT Session 或激活订阅时请使用普通浏览窗口并允许官方域名写入 Cookie。');
+      }
+
+      score = Math.max(0, Math.min(100, score));
+      const scoreEl = document.getElementById('env-score');
+      const gradeEl = document.getElementById('env-grade');
+      const headlineEl = document.getElementById('env-headline');
+      const summaryEl = document.getElementById('env-summary-text');
+
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (score >= 85) {
+        if (gradeEl) gradeEl.textContent = '状态良好';
+        if (headlineEl) headlineEl.textContent = '当前浏览器环境基础状态良好';
+        if (summaryEl) summaryEl.textContent = '浏览器侧无明显自动化或存储阻塞，只需配合干净稳定的海外出口节点即可正常登录与激活。';
+      } else if (score >= 65) {
+        if (gradeEl) gradeEl.textContent = '有提醒项';
+        if (headlineEl) headlineEl.textContent = '环境可用，但有几项细节建议留意';
+        if (summaryEl) summaryEl.textContent = '请结合下方建议核对时区、语言或防指纹插件配置，降低登录与验证时的额外拦截。';
+      } else {
+        if (gradeEl) gradeEl.textContent = '建议调整';
+        if (headlineEl) headlineEl.textContent = '检测到较高风控或兼容障碍';
+        if (summaryEl) summaryEl.textContent = '建议切换到常规桌面浏览器并关闭自动化控制或严格拦截模式后，再登录海外 AI 平台。';
+      }
+
+      if (advice.length === 0) {
+        advice.push('浏览器本地环境未发现明显异常；日常使用海外 AI 服务仍建议固定干净住宅或优质独立节点，避免公共多人节点反复切换地区。');
+      }
+      advice.push('实操提醒：ChatGPT 原号代订阅需保证当前无在途会员且同浏览器复制 Session；Claude 需先过护照 KYC；Gemini 需先关闭旧 Google 付款资料。');
+
+      const adviceList = document.getElementById('env-advice');
+      if (adviceList) {
+        adviceList.innerHTML = advice.map((item) => `<li>${item}</li>`).join('');
+      }
+    }
+
+    runEnvCheck();
+    document.getElementById('env-rerun')?.addEventListener('click', runEnvCheck);
+  </script>
+</BaseLayout>

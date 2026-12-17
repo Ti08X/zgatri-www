@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkuGrid from './SkuGrid.astro';
+import { SITE } from '../data/site';
+import { type PlatformProduct } from '../data/products';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  platform: PlatformProduct;
+}
+
+const { platform } = Astro.props;
+
+const allGuides = await getCollection('guides');
+const guideMap = new Map(allGuides.map((g) => [g.id, g]));
+const relatedGuides = platform.guideSlugs
+  .map((slug) => guideMap.get(slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const canonicalPath = `/${platform.id}/`;
+const pageUrl = new URL(canonicalPath, Astro.site ?? `https://${SITE.domain}`).toString();
+
+const offerPrices = platform.skus
+  .flatMap((s) => [s.shopPrice, s.tradePrice])
+  .filter((p): p is string => Boolean(p))
+  .map((p) => Number.parseFloat(p.replace(/[^\d.]/g, '')))
+  .filter((n) => !Number.isNaN(n));
+
+const minPrice = offerPrices.length > 0 ? Math.min(...offerPrices) : undefined;
+const maxPrice = offerPrices.length > 0 ? Math.max(...offerPrices) : undefined;
+
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: platform.name,
+    description: platform.summary,
+    brand: {
+      '@type': 'Brand',
+      name: platform.vendor
+    },
+    url: pageUrl,
+    offers:
+      minPrice !== undefined && maxPrice !== undefined
+        ? {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'CNY',
+            lowPrice: String(minPrice),
+            highPrice: String(maxPrice),
+            offerCount: platform.skus.length
+          }
+        : undefined
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: platform.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  }
+];
+---
+<BaseLayout
+  title={`${platform.shortName} 代订阅与购买`}
+  description={`${platform.summary} 共 ${platform.skus.length} 个档位，点击立即购买进入对应卡网下单。`}
+  activeNav={platform.id}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <a href="/services/" class="go" style="font-size:13px;">← 返回全部套餐总览</a>
+    <span class="domain">/{platform.id}/</span>
+  </div>
+
+  <div class="page-hero">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="kicker" style="margin:0;">{platform.vendor} · {platform.shortName}</span>
+      {platform.badge && <span class="pill accent">{platform.badge}</span>}
+      <span class="pill ok">{platform.delivery}</span>
+    </div>
+    <h1>{platform.name}</h1>
+    <p>{platform.summary}</p>
+    <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href={platform.defaultShopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        立即购买 →
+      </a>
+      {platform.defaultTradeUrl && (
+        <a href={platform.defaultTradeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          立即购买（可开票）→
+        </a>
+      )}
+      <span class="domain">起步参考价：{platform.startingPrice}{platform.priceUnit} · 共 {platform.skus.length} 档</span>
+    </div>
+  </div>
+
+  <section id="pricing">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Plans &amp; Pricing · 档位与价格</span>
+        <h2>全部 {platform.shortName} 细分档位（{platform.skus.length} 个）</h2>
+        <p>本站不收款、不提供站内下单表单；点击「立即购买」进入独立卡网下单，支持支付宝 / 微信付款（个人自助走 shop，报销开票走 trade）。</p>
+      </div>
+    </div>
+
+    <SkuGrid skus={platform.skus} />
+    <p class="price-disclaimer">
+      * 页面所列均为参考价，实时价格、库存状态与具体售后规则以对应卡网商品页最终展示为准。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="prereq-box">
+      <span class="kicker">Checklist · 下单前必看</span>
+      <h3>拍下 {platform.shortName} 前先核对这几项</h3>
+      <ul class="prereq-list">
+        {platform.prerequisites.map((tip) => (
+          <li>{tip}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">How It Works · 三步开通</span>
+        <h2>三步完成 {platform.shortName} 开通</h2>
+        <p>从选档、进入独立卡网付款到按指引激活，几分钟内即可生效。</p>
+      </div>
+      <a href="/help/" class="go" style="font-size:13px;">看完整帮助中心 →</a>
+    </div>
+
+    <div class="grid-3">
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">01</div>
+          <span class="kicker" style="display:block;">STEP 01 · CHOOSE</span>
+          <h3>核对前置条件并选档</h3>
+          <p class="desc" style="margin-bottom:0;">
+            对照上方「下单前必看」确认账号状态，按需选择对应档位；需要增值税发票请认准可开票通道（zgatri.trade）。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">02</div>
+          <span class="kicker" style="display:block;">STEP 02 · CHECKOUT</span>
+          <h3>去卡网用支付宝 / 微信付款</h3>
+          <p class="desc" style="margin-bottom:0;">
+            点击「立即购买」进入独立卡网下单，支持支付宝或微信直接结算；本站不收款，也不保存任何支付与订单信息。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">03</div>
+          <span class="kicker" style="display:block;">STEP 03 · ACTIVATE</span>
+          <h3>24h 自动发卡按教程激活</h3>
+          <p class="desc" style="margin-bottom:0;">
+            付款后卡网自动发放卡密与兑换地址，照着配套攻略完成激活，全程免交官方登录密码。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {relatedGuides.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">Prerequisites &amp; Guides · 配套前置门槛教程</span>
+          <h2>先看攻略再下单，一次成功不踩坑</h2>
+          <p>涵盖 Session 获取、KYC 验证、付款资料关闭与报销开票实操步骤。</p>
+        </div>
+        <a href="/guides/" class="go" style="font-size:13px;">全部攻略 →</a>
+      </div>
+
+      <div class="grid-2">
+        {relatedGuides.map((guide) => (
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class:list={['pill', { accent: guide.data.featured }]}>{guide.data.categoryLabel}</span>
+                <span class="domain">{guide.data.updatedDate ?? guide.data.date}</span>
+              </div>
+              <h3>
+                <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
+              </h3>
+              <p class="desc">{guide.data.description}</p>
+            </div>
+            <div class="card-foot">
+              <span class="domain">阅读约 {guide.data.readTime}</span>
+              <a href={`/guides/${guide.id}/`} class="go">看攻略 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">FAQ · {platform.shortName} 常见疑问</span>
+        <h2>购买前高频问题解答</h2>
+      </div>
+      <a href="/faq/" class="go" style="font-size:13px;">查看全站 FAQ →</a>
+    </div>
+    <div class="faq-list">
+      {platform.faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

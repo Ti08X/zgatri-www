@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="隐私政策"
+  description="zgatri.com 隐私政策：静态站点不收集账号密码与支付数据，环境自检工具纯本地浏览器执行不上传，独立卡网交易隐私由对应站点独立承担。"
+>
+  <div class="page-hero">
+    <span class="kicker">Legal · 隐私政策</span>
+    <h1>隐私政策</h1>
+    <p>简洁透明：本站为纯静态内容与分流导航站，不收集你的官方账号密码，也不保存支付与订单记录。</p>
+  </div>
+
+  <article class="prose">
+    <h2>1. 本站不收集哪些敏感信息</h2>
+    <ul>
+      <li><strong>不收集登录密码</strong>：本站不提供账号登录入口，原号代订阅亦无需向我们提供 OpenAI / Anthropic / Google 等官方账号密码。</li>
+      <li><strong>不收集支付与订单数据</strong>：本站站内不收款、无购物车与订单数据库；所有交易行为均在跳转后的独立卡网完成。</li>
+    </ul>
+
+    <h2>2. 环境自检工具的数据处理方式</h2>
+    <p>
+      本站提供的 <a href="/env-check/">AI 访问环境自检（/env-check/）</a> 为 100% 纯前端脚本，仅在你的本地浏览器内存中读取时区、语言、区域格式、UA 与字体宽度用于即时展示，<strong>不会向任何服务器发送或存储检测结果</strong>。
+    </p>
+
+    <h2>3. 外部链接与独立卡网</h2>
+    <p>
+      当你点击链接离开 zgatri.com 进入独立卡网（如 <code>shop.zgatri.com</code>、<code>zgatri.trade</code>）或第三方平台（如 Telegram）时，你在外部站点的订单、邮箱、支付与开票信息适用对应站点的隐私规则。建议仅填写收货与开票所需的必要信息。
+    </p>
+
+    <h2>4. 基础访问日志</h2>
+    <p>
+      托管与 CDN 边缘节点可能会出于安全防护与防攻击目的，按行业惯例记录标准 HTTP 访问日志（如访问时间、路径与网络出口 IP），本站不将其用于用户画像或商业售卖。
+    </p>
+
+    <h2>5. 隐私问题联系</h2>
+    <p>
+      如对本隐私政策有任何疑问，请通过 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系我们。
+    </p>
+  </article>
+</BaseLayout>

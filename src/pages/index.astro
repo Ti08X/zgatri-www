@@ -1,190 +1,364 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCards from '../components/ProductCards.astro';
 import { SITE } from '../data/site';
+import { ALL_SKUS, PRODUCTS } from '../data/products';
 import { getCollection } from 'astro:content';
 
 const guides = (await getCollection('guides'))
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 4);
+  .slice(0, 6);
+
+const painPoints = [
+  {
+    no: '01',
+    tag: 'PAYMENT',
+    title: '官网只收海外信用卡',
+    desc: 'OpenAI、Anthropic 与 Google 支付网关默认拦截国内银联卡与绝大多数双币卡，账单地址与发卡行校验严格，个人很难直接绑卡扣款。'
+  },
+  {
+    no: '02',
+    tag: 'VIRTUAL CARD',
+    title: '虚拟卡与礼品卡常被拒或冻结',
+    desc: '市面常见的海外虚拟卡段容易被风控批量拉黑，不仅开卡与充值损耗高，还常遇到扣款失败、余额冻结或礼品卡区服不匹配。'
+  },
+  {
+    no: '03',
+    tag: 'SHARED RISK',
+    title: '合租拼车不是自己的账号',
+    desc: '多人共用一个账号不仅对话记录彼此可见、额度随时被抢光，还容易因并发异常触发官方限流，工作上下文无法长期沉淀。'
+  },
+  {
+    no: '04',
+    tag: 'ACCOUNT SAFETY',
+    title: '成品号易遇找回或封号',
+    desc: '来路不明的低价成品号常涉及黑卡或批量注册，轻则几天掉订阅、重则被原号主找回或整号封禁，出了问题找不到人售后。'
+  },
+  {
+    no: '05',
+    tag: 'INVOICE',
+    title: '官方只有英文收据、开不了增值税发票',
+    desc: '海外 AI 厂商仅提供英文 Receipt，不符合国内财务入账规范，个人公司报销与企业批量采购都拿不到合规的增值税发票。'
+  },
+  {
+    no: '06',
+    tag: 'PREREQUISITES',
+    title: '前置门槛自己折腾极易失败',
+    desc: 'ChatGPT 提取 Session、Claude 护照 KYC、Google 关闭旧付款资料等步骤各有门道，漏掉任意一环就会卡单或触发风控拦截。'
+  }
+];
+
+const steps = [
+  {
+    no: '01',
+    tag: 'CHOOSE',
+    title: '选择平台与档位',
+    desc: '在下方四大平台中选定适合的档位（共 17 档），下单前先对照前置条件核对账号状态（如无在途订阅、完成 KYC 或关闭旧付款资料）。'
+  },
+  {
+    no: '02',
+    tag: 'CHECKOUT',
+    title: '进入卡网用支付宝 / 微信付款',
+    desc: '点击「立即购买」进入对应独立卡网完成结算：个人自助走 shop.zgatri.com，需要公司报销或企业开票走 zgatri.trade，本站不收款。'
+  },
+  {
+    no: '03',
+    tag: 'ACTIVATE',
+    title: '24h 自动发卡按教程激活',
+    desc: '付款后卡网全天候自动发放卡密与兑换地址，跟着站内三步图文指引几分钟内完成原号升级，全程无需提供官方登录密码。'
+  }
+];
+
+const homeFaqs = [
+  {
+    q: '可以用支付宝或微信付款吗？在哪里付款？',
+    a: '可以。zgatri.com 站内不收款、也不提供站内下单表单；点击商品卡或单品页按钮会在新窗口跳转至独立卡网单品页（个人自助 shop.zgatri.com / 企业开票 zgatri.trade），在卡网内可直接使用支付宝或微信付款。'
+  },
+  {
+    q: '能开增值税发票吗？税点和出票时间怎么算？',
+    a: '可以。需要公司报销或企业采购请走开票通道 zgatri.trade，支持增值税普通发票（3%）与增值税专用发票（4%），下单后保留支付截图联系开票，通常 1–2 个工作日出票；个人自助站 shop.zgatri.com 不可开票。'
+  },
+  {
+    q: '原号代订阅需要提供账号密码吗？',
+    a: '不需要提供密码。ChatGPT 等原号自助代订阅通过官方登录后的临时会话凭证（Session）与卡密完成升级，不触碰登录密码，原账号的历史对话、项目与自定义设置全部保留。'
+  },
+  {
+    q: '企业批量采购或多账号长期续费可以谈吗？',
+    a: '可以。团队、工作室或公司有批量采购、多平台组合或定期续费需求，可直接通过 Telegram（@zgatri）联系沟通档位配置、交付方式与开票安排。'
+  },
+  {
+    q: '付款后多久到账？需要等人工值守吗？',
+    a: '个人自助通道（shop.zgatri.com）支持 24 小时自动发放卡密与激活地址，下单后立即可按站内教程自助兑换，通常几分钟内即可生效，无需等待人工。'
+  },
+  {
+    q: '质保和退款边界是什么？',
+    a: '所有单品页均明示质保边界：未兑换或开通失败按规则处理或退款；ChatGPT 原号月卡与双质保成品号按对应商品页周期质保；Claude、Gemini 等官方风控较严的平台通常「质保订阅周期不保封号」。下单前请先核对前置条件。'
+  },
+  {
+    q: 'zgatri.com 和两个卡网是什么关系？',
+    a: 'zgatri.com 专注沉淀 AI 订阅前置门槛教程、套餐对比、防风控指南与自用基础设施清单；实际下单、自动发卡与开票交付全部由独立卡网承接，内容站与交易站完全分离。'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
 ---
-<BaseLayout title={SITE.title} description={SITE.description}>
-  <section class="hero-grid">
-    <div class="hero-copy">
-      <span class="kicker">ZGATRI · 逐光个人中转站</span>
-      <h1>AI 订阅中转，<em>自用基建</em>与真实实操记录。</h1>
-      <p>
-        不做多余包装，这里只放我在维护的 AI 会员代订阅通道、自己长期续费的 VPS 与网络线路，以及日常折腾沉淀下来的教程与笔记。看清楚适合什么，点链接直达即可。
-      </p>
-      <div class="hero-actions">
-        <a href="/services/" class="btn btn-primary">查看 AI 订阅通道 →</a>
-        <a href="/stack/" class="btn btn-secondary">看我在用的 VPS / 线路</a>
-      </div>
+<BaseLayout
+  title="逐光 · AI 会员代订阅指南、卡网分流与实操记录"
+  description="逐光（zgatri.com）：ChatGPT Plus/Pro、Claude Pro/Max、Gemini AI Pro/Ultra 订阅教程与防风控指南，支持个人自助卡网 shop.zgatri.com 与企业可开票通道 zgatri.trade。"
+  jsonLd={jsonLd}
+>
+  <section class="hero-center">
+    <div class="eyebrow-pill">
+      <span class="live-dot" style="margin-right:0;"></span>
+      <span>逐光 · AI 会员代订阅指南与双卡网分流</span>
+    </div>
+    <h1>
+      把海外 AI 订阅，<br />
+      <span class="hl">变成三分钟的事。</span>
+    </h1>
+    <p class="hero-sub">
+      覆盖 ChatGPT、Claude、Gemini、Codex 全档位；站内写清前置门槛与避坑教程，点击「立即购买」进入独立卡网使用支付宝 / 微信付款，全程免提供官方密码。
+    </p>
+    <div class="hero-actions">
+      <a href="#platforms" class="btn btn-white">立即选购 →</a>
+      <a href="/guides/" class="btn btn-secondary">
+        前置门槛教程
+        <span class="btn-badge">Session / KYC / 开票</span>
+      </a>
     </div>
 
-    <aside class="card" aria-label="服务运行状态">
-      <div>
-        <div class="card-top" style="padding-bottom:10px;border-bottom:1px solid var(--border-subtle);">
-          <span class="mono" style="font-size:12px;color:var(--muted);">
-            <span class="live-dot"></span>zgatri.com · 正常运行
-          </span>
-          <span class="pill">DIRECTORY</span>
-        </div>
-        <div class="list-rows">
-          <div class="list-row">
-            <span class="label">个人自助通道</span>
-            <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="val mono">shop.zgatri.com ↗</a>
-          </div>
-          <div class="list-row">
-            <span class="label">企业 / 报销开票</span>
-            <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="val mono">zgatri.trade ↗</a>
-          </div>
-          <div class="list-row">
-            <span class="label">自用清单</span>
-            <span class="label">VPS · 机场 · 工具</span>
-          </div>
-          <div class="list-row">
-            <span class="label">通道状态</span>
-            <span class="mono" style="color:var(--ok);font-weight:600;font-size:12px;">ONLINE</span>
-          </div>
-        </div>
+    <div class="metrics-strip" aria-label="服务核心指标">
+      <div class="metric-item">
+        <strong>24h</strong>
+        <span>自助自动发卡</span>
       </div>
-      <div class="card-foot">
-        <span class="domain">按需直达，无多余步骤</span>
-        <a href="/about/" class="go">关于我 →</a>
+      <div class="metric-item">
+        <strong>0 密码</strong>
+        <span>Session 临时激活</span>
       </div>
-    </aside>
-  </section>
-
-  <section class="fact-strip" aria-label="站点说明">
-    <div class="fact-card">
-      <strong>自助 / 开票分流</strong>
-      <span>个人用最快通道，报销走专用通道</span>
-    </div>
-    <div class="fact-card">
-      <strong>只放长期自用</strong>
-      <span>VPS 与线路自己续费测稳才列出来</span>
-    </div>
-    <div class="fact-card">
-      <strong>实操与避坑文档</strong>
-      <span>激活步骤与踩坑记录直接摊开写</span>
-    </div>
-    <div class="fact-card">
-      <strong>定位清晰直达</strong>
-      <span>看懂适合谁，点链接直接去用</span>
+      <div class="metric-item">
+        <strong>3% / 4%</strong>
+        <span>普票专票 1–2 工作日</span>
+      </div>
+      <div class="metric-item">
+        <strong>{PRODUCTS.length} 平台 {ALL_SKUS.length} 档</strong>
+        <span>全档位卡网交付</span>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="platforms">
     <div class="section-head">
-      <span class="kicker">Core Entries · 核心入口</span>
-      <h2>按你的需求直接选入口</h2>
-      <p>两家 AI 代订阅通道分别对应“个人自助”和“需要开票”，下面两块是我自己长期在用的基础设施清单和实操笔记。</p>
+      <div class="section-head-copy">
+        <span class="kicker">Platforms · 四大平台</span>
+        <h2>四大平台，一站选购</h2>
+        <p>可点进平台页查看全部细分档位与前置条件，或直接点击卡片底部「立即购买」进入独立卡网下单（均为参考价，实时价格与库存以卡网为准）。</p>
+      </div>
+      <span class="mono" style="font-size:12px;color:var(--muted);">
+        <span class="live-dot"></span>双卡网正常运行中
+      </span>
     </div>
 
-    <div class="bento">
-      <article class="card featured span-7">
-        <div>
-          <div class="card-top">
-            <span class="pill accent">AI 代订阅 · 个人首选</span>
-            <span class="domain">01</span>
-          </div>
-          <h3>个人自助订阅小店</h3>
-          <p class="desc">
-            适合个人日常使用（ChatGPT Plus / Claude / API 中转等）。省去海外信用卡与支付风控折腾，自助下单自动发卡密与激活指引，几分钟内完成。
-          </p>
-          <div class="tag-list">
-            <span class="tag-item">自动发货</span>
-            <span class="tag-item">自助激活</span>
-            <span class="tag-item">适合个人自用（不开票）</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="domain">shop.zgatri.com</span>
-          <div style="display:flex;gap:14px;align-items:center;">
-            <a href="/services/" class="mono" style="font-size:12px;color:var(--muted);">看流程说明</a>
-            <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="go">直接前往 ↗</a>
-          </div>
-        </div>
-      </article>
+    <ProductCards items={PRODUCTS} variant="showcase" />
 
-      <article class="card span-5">
-        <div>
-          <div class="card-top">
-            <span class="pill">企业 / 报销</span>
-            <span class="domain">02</span>
-          </div>
-          <h3>可开票代订阅通道</h3>
-          <p class="desc">
-            适合公司采购或个人报销场景：支持开具增值税普通发票（3%）与专用发票（4%），下单后提供截图 1-2 天出票。
-          </p>
-          <div class="tag-list">
-            <span class="tag-item">普票 / 专票</span>
-            <span class="tag-item">适合报销</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="domain">zgatri.trade</span>
-          <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="go">直接前往 ↗</a>
-        </div>
-      </article>
+    <div class="trust-bar" aria-label="服务保障">
+      <span class="trust-chip">不收密码 · Session 安全授权</span>
+      <span class="trust-chip">支持企业对公可开发票（3% / 4%）</span>
+      <span class="trust-chip">跳卡网支付宝 / 微信付款 · 站内不收款</span>
+      <span class="trust-chip">站内配套防封与实操文档</span>
+    </div>
 
-      <article class="card span-6">
-        <div>
-          <div class="card-top">
-            <span class="pill ok">长期自用</span>
-            <span class="domain">03</span>
-          </div>
-          <h3>VPS、机场与效率工具清单</h3>
-          <p class="desc">
-            我自己日常跑脚本、搭私人内网和稳定访问 Claude / Gemini 在用的服务器与线路，写清楚每家适合干嘛、有什么注意点。
-          </p>
+    <div class="wide-banner" id="enterprise">
+      <div>
+        <h3>
+          企业采购 / 个人报销开票通道
+          <span class="pill accent">zgatri.trade</span>
+        </h3>
+        <p>
+          需要公司报销凭证、团队多账号批量采购或正规增值税发票？走专属开票通道下单，支持普票（3%）与专票（4%），保留支付截图 1–2 个工作日出票；批量需求也可直接联系 Telegram @zgatri 对接。
+        </p>
+      </div>
+      <div class="wide-right">
+        <div class="wide-meta">
+          <strong>3% / 4%</strong>
+          <span>普票 / 专票 · 1–2 工作日</span>
         </div>
-        <div class="card-foot">
-          <span class="domain">/stack</span>
-          <a href="/stack/" class="go">浏览清单 →</a>
-        </div>
-      </article>
-
-      <article class="card span-6">
-        <div>
-          <div class="card-top">
-            <span class="pill">笔记与指引</span>
-            <span class="domain">04</span>
-          </div>
-          <h3>使用教程与我的实操</h3>
-          <p class="desc">
-            自助订阅 Session 激活步骤、防风控注意点，以及把个人工作流全面 AI 化的真实搭建复盘。
-          </p>
-        </div>
-        <div class="card-foot">
-          <span class="domain">/guides</span>
-          <a href="/guides/" class="go">看全部教程 →</a>
-        </div>
-      </article>
+        <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="btn btn-white">
+          立即购买（可开票）→
+        </a>
+        <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          批量采购咨询 ↗
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="card">
-      <div>
-        <div class="card-top" style="margin-bottom:8px;">
-          <span class="kicker" style="margin:0;">UPDATES · 最近更新</span>
-          <a href="/guides/" class="go" style="font-size:12.5px;">全部文章 →</a>
+  <section class="section" id="why-us">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Why Us · 痛点拆解</span>
+        <h2>为什么国内订阅总是失败？</h2>
+        <p>海外 AI 订阅卡住的往往不是预算，而是支付风控、账号归属、开票合规与前置细节。我们把踩过的坑写成公开文档，把交付留给透明的独立卡网。</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      {painPoints.map((item) => (
+        <article class="card">
+          <div>
+            <span class="kicker">{item.no} · {item.tag}</span>
+            <h3>{item.title}</h3>
+            <p class="desc" style="margin-bottom:0;">{item.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">How It Works · 开通流程</span>
+        <h2>三步完成开通</h2>
+        <p>从选档、进入卡网付款到自助激活，全程清晰可控，几分钟内完成升级。</p>
+      </div>
+      <a href="/services/" class="go" style="font-size:13px;">查看全部 17 档明细 →</a>
+    </div>
+
+    <div class="grid-3">
+      {steps.map((step) => (
+        <article class="card step-card">
+          <div>
+            <div class="step-num" aria-hidden="true">{step.no}</div>
+            <span class="kicker" style="display:block;">STEP {step.no} · {step.tag}</span>
+            <h3>{step.title}</h3>
+            <p class="desc" style="margin-bottom:0;">{step.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="transparency">
+    <div class="honesty-panel">
+      <div class="honesty-head">
+        <h3>不做假评价，只把规则与边界说清楚</h3>
+        <span>TRANSPARENCY · NO FAKE REVIEWS</span>
+      </div>
+      <div class="honesty-grid">
+        <div class="honesty-item">
+          <h4>不编造用户数与好评截图</h4>
+          <p>本站不放伪造的“十万用户”“99.9% 零封号”或拼凑评价卡片，所有展示指标均对应真实可核验的流程与渠道规则。</p>
         </div>
-        <h3 style="margin-bottom:10px;">近期实操与文档动态</h3>
-        <div class="list-rows">
-          {guides.map((g) => (
+        <div class="honesty-item">
+          <h4>前置条件与风控提前摊开</h4>
+          <p>Claude 需先过护照 KYC、Gemini 需关闭旧付款资料、不同平台质保边界如何划分，都会在下单前明确写清。</p>
+        </div>
+        <div class="honesty-item">
+          <h4>内容站与卡网彻底解耦</h4>
+          <p>zgatri.com 只负责教程、对比与避坑沉淀，不在站内收款；实际订单、卡密与开票全部由独立卡网按公开价格承接。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Guides &amp; Tools · 攻略与实用工具</span>
+        <h2>订阅攻略、环境自检与帮助中心</h2>
+        <p>下单前建议先核对对应平台的前置门槛攻略，并用环境自检确认浏览器时区与语言设置。</p>
+      </div>
+      <a href="/guides/" class="go" style="font-size:13px;">全部攻略 →</a>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">前置门槛教程与避坑</span>
+            <span class="domain">/guides</span>
+          </div>
+          <h3>前置门槛教程与近期实操</h3>
+          <div class="list-rows" style="margin-top:8px;">
+            {guides.map((g) => (
+              <div class="list-row">
+                <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+                <span class="meta">{g.data.updatedDate ?? g.data.date}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="card-foot" style="margin-top:12px;">
+          <span class="domain">Session / KYC / 付款资料 / 报销全覆盖</span>
+          <a href="/guides/" class="go">进入攻略中心 →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">站内实用工具</span>
+            <span class="domain">自助排查</span>
+          </div>
+          <h3>下单前自检与自助帮助</h3>
+          <p class="desc">
+            纯本地浏览器环境检测、全站常见问题汇总、分步骤开通指南与双卡网订单查询说明，一站查清所有细节。
+          </p>
+          <div class="list-rows" style="margin-top:4px;">
             <div class="list-row">
-              <a href={`/guides/${g.id}/`}>{g.data.title}</a>
-              <span class="meta">{g.data.categoryLabel} · {g.data.date}</span>
+              <a href="/env-check/">AI 访问环境自检（纯本地不上传）</a>
+              <span class="meta">/env-check</span>
             </div>
-          ))}
+            <div class="list-row">
+              <a href="/faq/">全站常见问题 FAQ（通用 + 各平台）</a>
+              <span class="meta">/faq</span>
+            </div>
+            <div class="list-row">
+              <a href="/help/">帮助中心：选档 · 付款 · 激活 · 开票</a>
+              <span class="meta">/help</span>
+            </div>
+            <div class="list-row">
+              <a href="/order/">订单查询说明（双卡网查单入口）</a>
+              <span class="meta">/order</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" style="margin-top:12px;">
+          <span class="domain">不收款 · 透明分流</span>
+          <a href="/env-check/" class="go">立即环境自检 →</a>
         </div>
       </div>
-      <div class="card-foot">
-        <span class="domain">长文同步归档：blog.zgatri.com</span>
-        <a href={SITE.links.blog} target="_blank" rel="noopener noreferrer" class="go">访问博客 ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">FAQ · 常见问题</span>
+        <h2>下单前最常问的 {homeFaqs.length} 件事</h2>
+        <p>付款方式、开票税点、免密机制、批量采购与售后边界都在这里写清楚。</p>
       </div>
+      <a href="/faq/" class="go" style="font-size:13px;">查看全部 FAQ →</a>
+    </div>
+    <div class="faq-list">
+      {homeFaqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
     </div>
   </section>
 </BaseLayout>

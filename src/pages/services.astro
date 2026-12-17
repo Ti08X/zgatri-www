@@ -1,25 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCards from '../components/ProductCards.astro';
+import SkuGrid from '../components/SkuGrid.astro';
 import { SITE } from '../data/site';
-import { PRODUCTS } from '../data/products';
+import { ALL_SKUS, PRODUCTS } from '../data/products';
 
 const serviceFaqs = [
   {
-    q: '为什么点击商品卡片后会跳转到独立卡网？',
-    a: 'zgatri.com 专注提供 AI 订阅教程、方案对比与避坑指引；实际下单、自动发卡密与库存结算由独立卡网（shop.zgatri.com 与 zgatri.trade）承接，内容站与交易交付分离更清晰稳定。'
+    q: '为什么点击商品卡片后会跳转到独立卡网单品页？',
+    a: 'zgatri.com 专注提供 AI 订阅教程、前置门槛指引与档位对比；实际下单、自动发卡密与库存结算由独立卡网（shop.zgatri.com 与 zgatri.trade）承接，内容站与交易交付分离更清晰稳定。'
   },
   {
     q: '个人自助通道 shop.zgatri.com 和开票通道 zgatri.trade 怎么选？',
-    a: '个人日常自用、不需要发票，选 shop.zgatri.com，24 小时自助下单自动发卡；公司采购或个人需要报销，选 zgatri.trade，支持增值税普通发票（3%）与专用发票（4%），1-2 个工作日出票。'
+    a: '个人日常自用、不需要发票，点击「个人自助单品」进入自助卡网（24 小时自动发卡、不可开票）；公司采购或个人需要报销，点击「可开票单品」进入 zgatri.trade（支持普票 3% / 专票 4%，1–2 个工作日出票）。'
   },
   {
     q: '原号代订阅需要提供 ChatGPT 或 Claude 账号密码吗？',
-    a: '不需要。ChatGPT 等自助代订阅通过官方登录后的临时会话凭证（Session）与卡密完成升级，全程不触碰你的登录密码，且保留原账号全部历史记录。'
+    a: '不需要。ChatGPT 等原号自助代订阅通过官方登录后的临时会话凭证（Session）与卡密完成升级，全程不触碰你的登录密码，且保留原账号全部历史记录。'
   },
   {
     q: '订阅生效后如何保障账号安全与降低风控？',
-    a: '升级生效后建议保持固定、纯净的海外节点使用（避免频繁跨区切换或使用万人骑免费 IP）；如需进一步安心，可在激活完成后在官方安全设置中刷新登录会话并开启 2FA。'
+    a: '升级生效后建议保持固定、纯净的海外节点使用（避免频繁跨区切换）；如需进一步安心，可在激活完成后在官方安全设置中刷新登录会话并开启 2FA。'
   }
 ];
 
@@ -30,12 +31,13 @@ const jsonLd = [
     name: '逐光 AI 会员代订阅与分流通道',
     provider: {
       '@type': 'Organization',
-      name: '逐光 · ZGATRI',
+      name: '逐光',
       url: `https://${SITE.domain}`
     },
     areaServed: 'CN',
     serviceType: 'AI Subscription Agency & Guidance',
-    description: '提供 ChatGPT Plus/Pro、Claude Pro/Max、Gemini AI Pro/Ultra 等海外 AI 会员代订阅指引与自助/开票双通道直达。'
+    description:
+      '提供 ChatGPT Go/Plus/Pro、Claude Pro/Max/API、Gemini AI Pro/Ultra 及 Codex 接码等海外 AI 订阅指引与卡网单独商品页直达。'
   },
   {
     '@context': 'https://schema.org',
@@ -52,33 +54,61 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title="AI 订阅与卡网直达"
-  description="AI 会员代订阅双通道说明与热门产品卡网直达：ChatGPT Plus/Pro、Claude Pro/Max、Gemini AI Pro/Ultra，支持个人自助 shop.zgatri.com 与可开票通道 zgatri.trade。"
+  title="AI 订阅全部套餐与购买"
+  description={`AI 会员代订阅双通道说明与全部 ${ALL_SKUS.length} 个细分档位：覆盖 ChatGPT、Claude、Gemini 与 Codex 接码，支持个人自助与可开票通道 zgatri.trade。`}
   activeNav="services"
   jsonLd={jsonLd}
 >
   <div class="page-hero">
-    <span class="kicker">AI Subscription · 服务与卡网直达</span>
+    <span class="kicker">AI Subscription · 全部套餐与价格</span>
     <h1>AI 会员代订阅与中转通道</h1>
     <p>
-      本站只负责说清楚怎么选、怎么用与避坑要点，点击下方卡片直接跳转到对应卡网下单。个人图省事快充选自助店，需要开发票报销选开票店，实时价格与库存以卡网为准。
+      本站只负责说清楚档位、前置门槛与避坑要点，不提供站内下单表单；点击「立即购买」进入对应独立卡网下单，个人自用选自助店，需要开发票报销选开票店。
     </p>
   </div>
 
   <section>
     <div class="section-head">
-      <span class="kicker">Products · 按产品直达卡网</span>
-      <h2>热门 AI 订阅直达卡片</h2>
-      <p>按你的目标产品直接进入对应卡网通道，无需在本站注册或充值。</p>
+      <div class="section-head-copy">
+        <span class="kicker">Platforms · 按平台进入</span>
+        <h2>四大平台总览</h2>
+        <p>可先进入平台专属页查看前置要求与配套教程，或直接点击卡片底部「立即购买」进入卡网下单。</p>
+      </div>
     </div>
-    <ProductCards items={PRODUCTS} />
+    <ProductCards items={PRODUCTS} variant="showcase" />
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">All Plans · 全站档位目录</span>
+        <h2>全部细分档位（{ALL_SKUS.length} 款）</h2>
+        <p>按平台快速筛选，点击「立即购买」进入卡网对应单品页完成付款。</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="商品平台筛选">
+      <button class="filter-btn active" data-platform-filter="all" type="button">全部（{ALL_SKUS.length}）</button>
+      {PRODUCTS.map((p) => (
+        <button class="filter-btn" data-platform-filter={p.id} type="button">
+          {p.shortName}（{p.skus.length}）
+        </button>
+      ))}
+    </div>
+
+    <SkuGrid skus={ALL_SKUS} gridId="all-skus-grid" />
+    <p class="price-disclaimer">
+      * 页面所列价格均为参考价，实时价格、库存与最新说明以对应卡网商品页为准。
+    </p>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <span class="kicker">Channels · 双通道对比</span>
-      <h2>个人自助 vs 企业报销开票</h2>
-      <p>两家店铺定位互补，按是否需要正规发票二选一即可。</p>
+      <div class="section-head-copy">
+        <span class="kicker">Channels · 双通道对比</span>
+        <h2>个人自助 vs 企业报销开票</h2>
+        <p>两家店铺定位互补，按是否需要正规发票二选一即可。</p>
+      </div>
     </div>
 
     <div class="grid-2">
@@ -93,13 +123,13 @@ const jsonLd = [
             适合个人自用，24 小时自助下单自动发卡密与激活网址，不用等人工，不支持开发票。
           </p>
           <div class="list-rows" style="margin-bottom:18px;">
-            <div class="list-row"><span class="label">覆盖范围</span><span class="meta">AI 会员代订阅 / API 中转</span></div>
+            <div class="list-row"><span class="label">覆盖范围</span><span class="meta">AI 会员代订阅 / 接码 / 成品号</span></div>
             <div class="list-row"><span class="label">交付方式</span><span class="meta">自助发卡 + 网页激活</span></div>
             <div class="list-row"><span class="label">发票支持</span><span class="meta">不可开票</span></div>
           </div>
         </div>
         <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
-          前往 shop.zgatri.com ↗
+          立即购买 →
         </a>
       </article>
 
@@ -111,16 +141,16 @@ const jsonLd = [
           </div>
           <h3>可开票专用通道</h3>
           <p class="desc">
-            适合公司采购、团队报销或需要正规凭证的用户。下单后保留支付截图联系出票，一般 1-2 个工作日完成。
+            适合公司采购、团队报销或需要正规凭证的用户。下单后保留支付截图联系出票，一般 1–2 个工作日完成。
           </p>
           <div class="list-rows" style="margin-bottom:18px;">
-            <div class="list-row"><span class="label">覆盖范围</span><span class="meta">指定 AI 代订阅商品</span></div>
+            <div class="list-row"><span class="label">覆盖范围</span><span class="meta">ChatGPT / Gemini / Claude API / 接码</span></div>
             <div class="list-row"><span class="label">发票税点</span><span class="meta">普票 3% / 专票 4%</span></div>
-            <div class="list-row"><span class="label">开票时效</span><span class="meta">1 - 2 天</span></div>
+            <div class="list-row"><span class="label">开票时效</span><span class="meta">1 - 2 个工作日</span></div>
           </div>
         </div>
         <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
-          前往 zgatri.trade ↗
+          立即购买（可开票）→
         </a>
       </article>
     </div>
@@ -128,18 +158,20 @@ const jsonLd = [
 
   <section class="section">
     <div class="section-head">
-      <span class="kicker">How It Works · 自助流程</span>
-      <h2>三步完成自助代订阅</h2>
-      <p>全程无需提供账号密码，只需要官方登录后的会话凭证（Session）与卡密即可完成。</p>
+      <div class="section-head-copy">
+        <span class="kicker">How It Works · 自助流程</span>
+        <h2>三步完成自助代订阅</h2>
+        <p>原号代订阅全程无需提供账号密码，只需要官方登录后的会话凭证（Session）与卡密即可完成。</p>
+      </div>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div>
           <div class="kicker">STEP 01</div>
-          <h3>选择通道下单</h3>
+          <h3>选择对应单品下单</h3>
           <p class="desc" style="margin-bottom:0;">
-            个人直接进 shop.zgatri.com，需要报销进 zgatri.trade，拍下对应商品后自动拿到卡密与自助激活地址。
+            确认前置条件后，个人点击「个人自助单品」，报销点击「可开票单品」，拍下后自动拿到卡密与激活地址。
           </p>
         </div>
       </div>
@@ -147,9 +179,9 @@ const jsonLd = [
       <div class="card">
         <div>
           <div class="kicker">STEP 02</div>
-          <h3>复制账号 Session</h3>
+          <h3>按教程准备凭证</h3>
           <p class="desc" style="margin-bottom:0;">
-            在浏览器登录官方账号后，打开对应接口页（例如 <code>chatgpt.com/api/auth/session</code>）全选复制内容。
+            ChatGPT 访问 <code>chatgpt.com/api/auth/session</code> 复制 JSON；Claude 先完成护照 KYC；Gemini 先关闭付款资料。
           </p>
         </div>
       </div>
@@ -157,9 +189,9 @@ const jsonLd = [
       <div class="card">
         <div>
           <div class="kicker">STEP 03</div>
-          <h3>填入卡密激活</h3>
+          <h3>提交激活并刷新核对</h3>
           <p class="desc" style="margin-bottom:0;">
-            在自助激活页面粘贴卡密与 Session 提交，等待数秒刷新官方页面即可生效。
+            在卡密附带的激活页粘贴卡密与凭证提交，等待数秒刷新官方页面即可看到会员状态生效。
           </p>
         </div>
       </div>
@@ -168,8 +200,10 @@ const jsonLd = [
 
   <section class="section">
     <div class="section-head">
-      <span class="kicker">FAQ · 常见问题</span>
-      <h2>下单与使用前最常问的 4 件事</h2>
+      <div class="section-head-copy">
+        <span class="kicker">FAQ · 常见问题</span>
+        <h2>下单与使用前最常问的 4 件事</h2>
+      </div>
     </div>
     <div class="faq-list">
       {serviceFaqs.map((item, idx) => (
@@ -192,4 +226,19 @@ const jsonLd = [
       </p>
     </div>
   </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-platform-filter]');
+    const skuCards = document.querySelectorAll<HTMLElement>('#all-skus-grid [data-platform]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.platformFilter || 'all';
+        skuCards.forEach((card) => {
+          card.style.display = target === 'all' || card.dataset.platform === target ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </BaseLayout>

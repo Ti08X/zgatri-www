@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../data/site';
 import { getCollection } from 'astro:content';
 
 const guides = (await getCollection('guides')).sort((a, b) =>
@@ -8,23 +7,21 @@ const guides = (await getCollection('guides')).sort((a, b) =>
 );
 ---
 <BaseLayout
-  title="教程与实操"
-  description="AI 代订阅操作指引、服务器与内网实操记录，以及避坑复盘。"
+  title="攻略中心 · AI 订阅教程与避坑指南"
+  description="ChatGPT Session 获取、Claude 护照 KYC、Gemini 关闭付款资料、Codex 接码、企业开票报销与防风控分流等实操攻略汇总。"
   activeNav="guides"
 >
   <div class="page-hero">
-    <span class="kicker">Guides &amp; Practice · 教程与实操</span>
-    <h1>使用教程与我的真实实操</h1>
+    <span class="kicker">Guides · 攻略中心</span>
+    <h1>AI 订阅攻略与前置门槛教程</h1>
     <p>
-      少写概念空话，只写跑通后的具体步骤、配置思路与踩坑复盘。更多长文也会同步放在
-      <a href={SITE.links.blog} target="_blank" rel="noopener noreferrer" class="go">blog.zgatri.com ↗</a>。
+      少写概念空话，只整理下单前必须核对的前置步骤、激活实操与防风控避坑记录。
     </p>
   </div>
 
   <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
-    <button class="filter-btn active" data-filter="all" type="button">全部</button>
+    <button class="filter-btn active" data-filter="all" type="button">全部（{guides.length}）</button>
     <button class="filter-btn" data-filter="tutorial" type="button">使用教程</button>
-    <button class="filter-btn" data-filter="practice" type="button">我的实操</button>
     <button class="filter-btn" data-filter="pitfall" type="button">避坑记录</button>
   </div>
 
@@ -34,7 +31,7 @@ const guides = (await getCollection('guides')).sort((a, b) =>
         <div>
           <div class="card-top">
             <span class:list={['pill', { accent: guide.data.featured }]}>{guide.data.categoryLabel}</span>
-            <span class="domain">{guide.data.date}</span>
+            <span class="domain">{guide.data.updatedDate ?? guide.data.date}</span>
           </div>
           <h3>
             <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>

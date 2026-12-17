@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { PRODUCTS } from '../data/products';
+
+const generalFaqs = [
+  {
+    q: '可以用支付宝或微信付款吗？在哪里付款？',
+    a: '可以。zgatri.com 站内不收款、也不提供站内下单表单；点击商品卡或单品页按钮会在新窗口跳转至独立卡网单品页（个人自助 shop.zgatri.com / 企业开票 zgatri.trade），在卡网内可直接使用支付宝或微信付款。'
+  },
+  {
+    q: '能开增值税发票吗？税点和出票时间怎么算？',
+    a: '可以。需要公司报销或企业采购请走开票通道 zgatri.trade，支持增值税普通发票（3%）与增值税专用发票（4%），下单后保留支付截图联系开票，通常 1–2 个工作日出票；个人自助站 shop.zgatri.com 不可开票。'
+  },
+  {
+    q: '原号代订阅需要提供账号密码吗？',
+    a: '不需要提供密码。ChatGPT 等原号自助代订阅通过官方登录后的临时会话凭证（Session）与卡密完成升级，不触碰登录密码，原账号的历史对话、项目与自定义设置全部保留。'
+  },
+  {
+    q: '企业批量采购或多账号长期续费可以谈吗？',
+    a: '可以。团队、工作室或公司有批量采购、多平台组合或定期续费需求，可直接通过 Telegram（@zgatri）联系沟通档位配置、交付方式与开票安排。'
+  },
+  {
+    q: '付款后多久到账？需要等人工值守吗？',
+    a: '个人自助通道（shop.zgatri.com）支持 24 小时自动发放卡密与激活地址，下单后立即可按站内教程自助兑换，通常几分钟内即可生效，无需等待人工。'
+  },
+  {
+    q: '质保和退款边界是什么？',
+    a: '所有单品页均明示质保边界：未兑换或开通失败按规则处理或退款；ChatGPT 原号月卡与双质保成品号按对应商品页周期质保；Claude、Gemini 等官方风控较严的平台通常「质保订阅周期不保封号」。下单前请先核对前置条件。'
+  },
+  {
+    q: 'zgatri.com 和两个卡网是什么关系？',
+    a: 'zgatri.com 专注沉淀 AI 订阅前置门槛教程、套餐对比、防风控指南与实用工具；实际下单、自动发卡与开票交付全部由独立卡网承接，内容站与交易站完全分离。'
+  }
+];
+
+const orderInvoiceFaqs = [
+  {
+    q: '付款后在哪里查看订单号和卡密？',
+    a: '本站不保存任何订单数据。请回到你下单对应的独立卡网（shop.zgatri.com 或 zgatri.trade），使用下单时填写的邮箱、查询密码或支付单号即可查看订单与卡密；详细查单指引见站内「订单查询说明」页。'
+  },
+  {
+    q: '开票需要提供哪些信息？个人报销可以开吗？',
+    a: '可以。个人报销与企业采购均可在 zgatri.trade 下单后，凭支付截图提供抬头名称、税号（专票另附开户行、账号、地址电话）与接收邮箱，1–2 个工作日内开具电子发票。'
+  }
+];
+
+const allFaqs = [
+  ...generalFaqs,
+  ...PRODUCTS.flatMap((p) => p.faqs),
+  ...orderInvoiceFaqs
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout
+  title="常见问题 FAQ · 付款、开票、激活与质保"
+  description="汇总逐光 zgatri.com 全站高频问题：支付宝/微信付款、增值税发票税点与时效、免密 Session 激活、ChatGPT/Claude/Gemini/Codex 前置条件与售后边界。"
+  activeNav="faq"
+  jsonLd={jsonLd}
+>
+  <div class="page-hero">
+    <span class="kicker">FAQ · 常见问题中心</span>
+    <h1>下单与使用前最常问的问题</h1>
+    <p>
+      把付款方式、开票规则、各平台前置门槛与质保边界一次说清楚。共整理 {allFaqs.length} 条真实高频问答。
+    </p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">General · 通用与付款规则</span>
+        <h2>付款、免密与双卡网分流</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      {generalFaqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {PRODUCTS.map((platform) => (
+    <section class="section" id={`faq-${platform.id}`}>
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">{platform.vendor} · {platform.shortName}</span>
+          <h2>{platform.shortName} 常见问题</h2>
+        </div>
+        <a href={`/${platform.id}/`} class="go" style="font-size:13px;">进入 {platform.shortName} 档位页 →</a>
+      </div>
+      <div class="faq-list">
+        {platform.faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="faq-enterprise">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Enterprise &amp; Order · 开票与订单</span>
+        <h2>订单查询与企业开票细节</h2>
+      </div>
+      <a href="/order/" class="go" style="font-size:13px;">查看订单查询说明 →</a>
+    </div>
+    <div class="faq-list">
+      {orderInvoiceFaqs.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide-banner">
+      <div>
+        <h3>还有没覆盖到的具体问题？</h3>
+        <p>可以先查阅分步帮助中心，或直接通过 Telegram 联系客服确认档位、开票与批量采购方案。</p>
+      </div>
+      <div class="wide-right">
+        <a href="/help/" class="btn btn-secondary">前往帮助中心 →</a>
+        <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-white">
+          联系 Telegram @zgatri ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

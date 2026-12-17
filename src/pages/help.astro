@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="帮助中心 · 选档、付款、激活与开票全流程"
+  description="逐光帮助中心：覆盖平台档位选择、独立卡网支付宝/微信付款、ChatGPT Session/Claude KYC/Gemini 关闭付款资料/Codex 接码激活步骤、开票报销与质保边界。"
+  activeNav="help"
+>
+  <div class="page-hero">
+    <span class="kicker">Help Center · 帮助中心</span>
+    <h1>从选档到激活开票的完整操作指引</h1>
+    <p>
+      按实际下单顺序拆成 6 个环节：先看懂档位和前置条件，再去对应独立卡网付款，最后照着教程完成激活或开票。
+    </p>
+  </div>
+
+  <section id="choose">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">01 · 怎么选档位</span>
+        <h2>按使用场景选定平台与档位</h2>
+        <p>四大平台共 17 个细分档位，建议先进入对应平台页核对前置条件再点击「立即购买」进入卡网下单。</p>
+      </div>
+      <a href="/services/" class="go" style="font-size:13px;">查看全部 17 档明细 →</a>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">OpenAI</span>
+            <span class="domain">/chatgpt/</span>
+          </div>
+          <h3>ChatGPT Go / Plus / Pro 5x·10x·25x</h3>
+          <p class="desc">日常写作与轻度开发选 Plus；重度代码与长任务按预算选 Pro 5x / 10x / 25x；无海外账号也可直接选双质保成品号。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">免密 Session 激活</span>
+          <a href="/chatgpt/" class="go">进入 ChatGPT 档位 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">Anthropic</span>
+            <span class="domain">/claude/</span>
+          </div>
+          <h3>Claude Pro / Max 5x / API $100 额度</h3>
+          <p class="desc">原号代订阅需先过护照 KYC；如果不想折腾 KYC 或担心封号影响写代码，推荐直接选可开票的 $100 API 中转额度。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">先过 KYC 或选 API</span>
+          <a href="/claude/" class="go">进入 Claude 档位 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">Google</span>
+            <span class="domain">/gemini/</span>
+          </div>
+          <h3>Gemini Pro 5TB / Ultra 5x·20x</h3>
+          <p class="desc">个人独享非家庭组，附带 5TB–30TB Google One 云空间；拍前务必关闭旧 Google 付款资料并退出家庭组。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">需先关闭旧付款资料</span>
+          <a href="/gemini/" class="go">进入 Gemini 档位 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">Developer</span>
+            <span class="domain">/codex/</span>
+          </div>
+          <h3>Codex 美国实体号单次接码</h3>
+          <p class="desc">专为 Codex 短信验证设计的美国实体手机号，下单自动发卡密在线取码，收不到可取消重换最多 5 次。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">仅限 Codex 单次验证</span>
+          <a href="/codex/" class="go">进入 Codex 接码 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="payment">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">02 · 怎么在卡网付款</span>
+        <h2>站内不收款，进入独立卡网用支付宝 / 微信结算</h2>
+        <p>本站不提供站内下单表单，点击「立即购买」进入独立卡网下单，按是否需要发票二选一。</p>
+      </div>
+      <a href="/order/" class="go" style="font-size:13px;">订单查询说明 →</a>
+    </div>
+
+    <div class="grid-2">
+      <article class="card featured">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">个人自助</span>
+            <span class="domain">shop.zgatri.com</span>
+          </div>
+          <h3>个人自助小店（不可开票）</h3>
+          <p class="desc">支持支付宝 / 微信直接付款，24 小时自动发卡密与激活地址，无需等待人工值守，适合个人日常自用。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">自动发卡 · 几分钟生效</span>
+          <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="go">立即购买 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">报销 / 企业</span>
+            <span class="domain">zgatri.trade</span>
+          </div>
+          <h3>可开票专用通道（普票 3% / 专票 4%）</h3>
+          <p class="desc">支持支付宝 / 微信直接结算，下单后保留支付截图即可申请正规增值税电子发票，适合个人报销与公司采购。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">1–2 个工作日出票</span>
+          <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="go">立即购买（可开票）→</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="activate">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">03 · 怎么激活</span>
+        <h2>四大平台前置门槛与激活教程直达</h2>
+        <p>下单前建议先跑一遍 <a href="/env-check/" class="go">AI 访问环境自检</a>，再对照对应攻略逐步操作。</p>
+      </div>
+      <a href="/guides/" class="go" style="font-size:13px;">全部攻略 →</a>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <span class="kicker">ChatGPT</span>
+          <h3>提取 Session JSON 免密激活</h3>
+          <p class="desc">确认当前账号无未到期订阅，同浏览器打开 <code>chatgpt.com/api/auth/session</code> 复制完整 JSON，填入卡密附带的激活页即可。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">不碰密码 · 保留记录</span>
+          <a href="/guides/chatgpt-session-token-guide/" class="go">看 Session 教程 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="kicker">Claude</span>
+          <h3>先用护照完成 KYC 身份验证</h3>
+          <p class="desc">原号代订阅前必须先在 Claude 账号内选择中国大陆并用护照通过 KYC；若想免去 KYC 与封号顾虑，可直接选 $100 API 中转额度。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">先过 KYC 再拍单</span>
+          <a href="/guides/claude-kyc-verification-guide/" class="go">看 KYC 教程 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="kicker">Gemini</span>
+          <h3>关闭 Google 付款资料并退出家庭组</h3>
+          <p class="desc">先结清或取消旧订阅、花完 Play 余额，前往 <code>payments.google.com</code> 关闭全部旧付款资料并退出家庭组后再提交开通。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">仅限无会员 Free 号</span>
+          <a href="/guides/gemini-close-payments-profile-guide/" class="go">看关闭资料教程 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="kicker">Codex</span>
+          <h3>兑换 CDK 领取美国实体号收短信</h3>
+          <p class="desc">下单拿到 CDK 后进入接码页领号并填入验证页；若 2 分钟未收码，先取消旧号再重换（同卡最多 5 次）。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">仅限 Codex 单次使用</span>
+          <a href="/guides/codex-sms-verification-guide/" class="go">看接码教程 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="invoice">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">04 · 怎么开票与企业批量采购</span>
+        <h2>增值税发票说明与团队采购对接</h2>
+      </div>
+      <a href="/guides/ai-subscription-invoice-reimbursement-guide/" class="go" style="font-size:13px;">看完整报销开票指南 →</a>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <span class="kicker">INVOICE</span>
+          <h3>普票 3% / 专票 4%，1–2 个工作日出票</h3>
+          <p class="desc">
+            1. 前往 <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="go">zgatri.trade ↗</a> 选择对应可开票单品完成付款。<br />
+            2. 保存支付成功截图与订单号。<br />
+            3. 联系客服提供发票抬头、税号（专票附开户行与账号）及收票邮箱，通常 1–2 个工作日内发电子发票。
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="kicker">ENTERPRISE</span>
+          <h3>企业多账号 / 批量采购对接</h3>
+          <p class="desc">
+            团队、工作室或公司需要批量采购多平台会员、组合配置或按月统一续费开票，可直接通过 Telegram 联系沟通需求与交付安排。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">一对一沟通</span>
+          <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="warranty">
+    <div class="prereq-box">
+      <span class="kicker">05 · 售后与质保边界</span>
+      <h3>把能保和不能保的边界提前写清楚</h3>
+      <ul class="prereq-list">
+        <li><strong>未兑换 / 开通失败</strong>：卡密未兑换或因渠道原因开通失败，按对应商品页规则处理补发或退款。</li>
+        <li><strong>ChatGPT 原号与成品号</strong>：原号月卡按商品页约定质保 30 天订阅周期；标明「双质保」的成品号按商品页约定保订阅与封号。</li>
+        <li><strong>Claude / Gemini 原号风控边界</strong>：Anthropic 与 Google 近期风控较严，原号商品通常「质保订阅周期不保封号」，请务必使用干净固定节点并先完成前置操作；如介意风控，Claude 开发场景建议选 $100 API 中转额度。</li>
+        <li><strong>前置条件未满足</strong>：下单前请先确认账号无在途订阅、已过 KYC 或已关闭旧付款资料，避免卡单耽误时间。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

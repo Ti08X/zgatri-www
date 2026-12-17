@@ -1,24 +1,36 @@
 # 逐光 · zgatri.com
 
-> 逐光（zgatri.com）是面向中文用户的 AI 会员订阅教程、防风控实操指南与代订阅分流中转站。本站专注内容、教程与方案对比，实际下单与卡密交付由独立卡网承接，实现营销内容与货源交付分离。
+> 逐光（zgatri.com）是面向中文用户的 AI 会员代订阅攻略、前置门槛实操指南、环境自检工具与双卡网分流导航站。本站专注内容、教程与方案对比，站内不收款，实际下单与卡密交付由独立卡网单独商品页承接。
 
 ## 核心服务通道
 
-- **个人自助代订阅通道（不可开票）**: https://shop.zgatri.com — 24 小时自助下单、自动发卡密与网页激活指引，适合个人自用，全程无需提供官方账号密码。
+- **个人自助代订阅通道（不可开票）**: https://shop.zgatri.com — 24 小时自助下单、支持支付宝/微信付款、自动发卡密与网页激活指引，全程无需提供官方账号密码。
 - **企业 / 报销可开票通道**: https://zgatri.trade — 适合公司采购、团队报销与需要正规凭证的用户，支持增值税普通发票（3%）与专用发票（4%），下单后 1–2 个工作日出票。
 
-## 覆盖的核心 AI 订阅品类
+## 平台专属落地页（含细分 SKU 直达卡网单品）
 
-- **ChatGPT Plus / Pro 原号代订阅**: 支持个人原账号自助卡密/Session 激活，免提供账号密码，保留全部历史对话。
-- **Claude Pro / Max 代订阅**: 独立原号升级，配套网络环境与防封号实操建议。
-- **Gemini AI Pro / Ultra 代订阅**: 支持 Google AI Pro 及高配 Ultra 档位升级，附地区解锁与风控排查说明。
-- **Codex / 海外 AI 配套服务**: 面向开发者的海外 AI 工具接码与订阅配套支持。
+- [ChatGPT 代订阅与全部档位](https://zgatri.com/chatgpt/): Go / Plus / Pro 5x·10x·25x 原号代订阅与双质保成品号，附 Session 激活前置说明。
+- [Claude 代订阅与 API 额度](https://zgatri.com/claude/): Claude Pro / Max 5x（需先过护照 KYC）与免封号可开票 Claude Code $100 API 中转额度。
+- [Gemini 代订阅与云空间](https://zgatri.com/gemini/): Gemini Pro 5TB、Ultra 5x 20TB 与 Ultra 20x 30TB 原号开通，附关闭付款资料指引。
+- [Codex 美国实体号接码](https://zgatri.com/codex/): 专为 Codex 短信验证设计的单次美国实体号接码，无效可取消重换最多 5 次。
 
-## 站内核心页面
+## 站内核心入口与攻略
 
-- [首页 · 逐光中转站](https://zgatri.com/): 站点总览、双通道分流说明与最新教程入口。
-- [AI 订阅与卡网直达](https://zgatri.com/services/): 个人自助 vs 企业开票对比、按产品直达卡网卡片、三步免账密自助激活流程与高频 FAQ。
-- [教程与实操](https://zgatri.com/guides/): AI 会员订阅操作指引、支付报错排查、网络分流与个人 AI 工作流实践。
-- [AI 会员自助代订阅完整操作指引](https://zgatri.com/guides/ai-subscription-guide/): 通道选择、Session 激活三步流程与常见问题。
-- [自用服务清单](https://zgatri.com/stack/): 长期自用的 VPS、网络线路与效率工具清单。
-- [关于逐光](https://zgatri.com/about/): 维护者介绍与联系方式（Telegram @zgatri）。
+- [首页 · 逐光中转站](https://zgatri.com/): 四大平台直达卡、企业采购开票通道、常见订阅失败原因、三步开通流程与高频 FAQ。
+- [全部套餐总览](https://zgatri.com/services/): 按平台筛选全站 17 个细分档位并直达卡网单独商品页。
+- [攻略中心](https://zgatri.com/guides/): AI 订阅前置门槛教程与防风控避坑汇总。
+- [AI 访问环境自检](https://zgatri.com/env-check/): 纯本地浏览器时区、语言、字体与会话存储检测，不上传任何数据。
+- [常见问题 FAQ](https://zgatri.com/faq/): 通用付款、开票税点、免密机制与各平台高频问题汇总。
+- [帮助中心](https://zgatri.com/help/): 选档、卡网付款、各平台激活、开票与质保边界全流程指引。
+- [订单查询说明](https://zgatri.com/order/): 说明本站不收款并提供双卡网查单入口与找回步骤。
+- [服务条款](https://zgatri.com/terms/) / [隐私政策](https://zgatri.com/privacy/)
+
+## 重点攻略文章
+
+- [ChatGPT Session 怎么获取？api/auth/session 复制与报错排查（2026）](https://zgatri.com/guides/chatgpt-session-token-guide/)
+- [Claude Pro / Max 订阅前必看：KYC 护照验证流程与避坑指南](https://zgatri.com/guides/claude-kyc-verification-guide/)
+- [开通 Gemini Pro / Ultra 前必做：关闭 Google 付款资料与退出家庭组教程](https://zgatri.com/guides/gemini-close-payments-profile-guide/)
+- [Codex 收不到短信验证码怎么办？美国实体号单次接码实操](https://zgatri.com/guides/codex-sms-verification-guide/)
+- [ChatGPT / Claude / Gemini 订阅怎么开发票与公司报销？（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/)
+- [AI 会员自助代订阅完整操作指引](https://zgatri.com/guides/ai-subscription-guide/)
+- [海外 AI 账号防风控与分流规则实战](https://zgatri.com/guides/ai-network-routing-pitfalls/)

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="服务条款与第三方免责声明"
+  description="zgatri.com 独立第三方服务条款、站内不收款与卡网分离说明、质保退款边界及品牌商标免责声明。"
+>
+  <div class="page-hero">
+    <span class="kicker">Legal · 服务条款</span>
+    <h1>服务条款与第三方免责声明</h1>
+    <p>访问与使用 zgatri.com 前，请先了解本站的服务定位、交易分离机制与质保边界。</p>
+  </div>
+
+  <article class="prose">
+    <h2>1. 站点定位与交易分离说明</h2>
+    <p>
+      zgatri.com（下称“本站”）为独立第三方 AI 订阅教程、前置门槛指引、环境自检工具与分流导航站。本站<strong>不直接收取任何款项</strong>，不提供站内充值或下单表单。
+    </p>
+    <p>
+      点击本站商品卡片或购买链接后，将在新窗口跳转至独立运营的卡网单品页（个人自助通道 <code>shop.zgatri.com</code> 或企业可开票通道 <code>zgatri.trade</code>），实际下单、支付结算、自动发卡、开票与售后均以对应卡网商品页公示的实时价格与规则为准。
+    </p>
+
+    <h2>2. 第三方非官方免责声明</h2>
+    <p>
+      本站为独立第三方信息与导航站点，<strong>非官方机构</strong>，与 OpenAI（ChatGPT / Codex）、Anthropic（Claude）、Google（Gemini / Google One）、xAI（Grok）等任何 AI 厂商不存在官方从属、代理、合作或授权关系。
+    </p>
+    <p>
+      本站提及的所有厂商名称、产品名称、服务标识及商标均归各自权利人所有，仅用于客观描述订阅方案与编写使用教程。
+    </p>
+
+    <h2>3. 下单前置条件与用户责任</h2>
+    <ul>
+      <li>下单前请务必核对对应平台与单品的前置要求（例如：账号当前无在途订阅、Claude 先完成护照 KYC、Gemini 先关闭旧付款资料与家庭组等）。</li>
+      <li>用户应自行遵守对应海外 AI 平台的使用条款与当地法律法规，妥善保管自己的账号、2FA 验证器与卡密信息。</li>
+      <li>本站提供的参考价与教程仅作决策参考，可能随上游平台政策、汇率与渠道变动调整，最终以卡网实时页面为准。</li>
+    </ul>
+
+    <h2>4. 质保与退款边界</h2>
+    <ul>
+      <li>卡密未兑换或因渠道原因导致无法开通的订单，按对应卡网商品页规则支持补发或退款。</li>
+      <li>不同平台官方风控策略存在差异：标明“双质保”的商品按约定保障订阅与封号；Claude、Gemini 等高风控平台原号代订阅通常仅“质保订阅周期不保封号”，具体以卡网单品页说明为准。</li>
+      <li>因用户自行违规使用、共享账号或频繁切换高风险公共节点触发的官方风控封禁，不在渠道质保范围内。</li>
+    </ul>
+
+    <h2>5. 联系方式</h2>
+    <p>
+      如对本条款、企业批量采购或开票事宜有疑问，请通过 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系。
+    </p>
+  </article>
+</BaseLayout>

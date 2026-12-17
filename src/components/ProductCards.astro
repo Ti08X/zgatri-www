@@ -1,66 +1,79 @@
 ---
-import type { ProductCardItem } from '../data/products';
+import SkuGrid from './SkuGrid.astro';
+import type { PlatformProduct, SkuItem } from '../data/products';
 
 interface Props {
-  items: ProductCardItem[];
-  compact?: boolean;
+  items?: PlatformProduct[];
+  skus?: SkuItem[];
+  variant?: 'showcase' | 'compact';
 }
 
-const { items, compact = false } = Astro.props;
----
-<div class="grid-2">
-  {items.map((item) => (
-    <article class:list={['card', { featured: item.featured }]}>
-      <div>
-        <div class="card-top">
-          <span class:list={['pill', { accent: item.featured }]}>{item.badge}</span>
-          <span class="domain">{item.delivery}</span>
-        </div>
-        <h3>{item.name}</h3>
-        <p class="desc">{item.summary}</p>
-        <div class="tag-list">
-          {item.highlights.map((tag) => (
-            <span class="tag-item">{tag}</span>
-          ))}
-        </div>
-        {!compact && (
-          <div class="list-rows" style="margin-bottom:14px;">
-            <div class="list-row">
-              <span class="label">价格与库存</span>
-              <span class="meta">{item.priceHint}</span>
-            </div>
-            {item.guideSlug && (
-              <div class="list-row">
-                <span class="label">配套文档</span>
-                <a href={`/guides/${item.guideSlug}/`} class="go" style="font-size:12.5px;">
-                  查看实操指引 →
-                </a>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+const { items = [], skus = [], variant = 'showcase' } = Astro.props;
 
-      <div class="card-actions">
-        <a
-          href={item.shopUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          个人自助下单 ↗
-        </a>
-        {item.tradeUrl && (
-          <a
-            href={item.tradeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            可开票下单 ↗
-          </a>
-        )}
-      </div>
-    </article>
-  ))}
-</div>
+const iconGlyph: Record<PlatformProduct['iconKey'], string> = {
+  gpt: '✦',
+  claude: 'A\\',
+  gemini: '◈',
+  codex: '</>'
+};
+
+const iconClass: Record<PlatformProduct['iconKey'], string> = {
+  gpt: 'ic-gpt',
+  claude: 'ic-claude',
+  gemini: 'ic-gemini',
+  codex: 'ic-codex'
+};
+---
+{variant === 'showcase' ? (
+  <div class="cards-4">
+    {items.map((item) => (
+      <article class:list={['pcard', { primary: item.featured }]}>
+        {item.badge && <span class="corner-tag">{item.badge}</span>}
+        <div>
+          <div class:list={['icon-box', iconClass[item.iconKey]]} aria-hidden="true">
+            {iconGlyph[item.iconKey]}
+          </div>
+          <div class="vendor">{item.vendor}</div>
+          <h3>{item.shortName}</h3>
+          <p class="sub">{item.subtitle}</p>
+          <ul class="pts">
+            {item.highlights.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="pfoot">
+          <div class="pcard-price">
+            <div class="pcard-price-main">
+              <span class="pcard-price-num">{item.startingPrice}</span>
+              <span class="pcard-price-unit">{item.priceUnit}</span>
+            </div>
+            <span class="pcard-sku-count">含 {item.skus.length} 档</span>
+          </div>
+          <div class="pcard-actions">
+            <a
+              href={`/${item.id}/`}
+              class:list={['btn', item.featured ? 'btn-primary' : 'btn-secondary']}
+            >
+              查看全部档位 ({item.skus.length}) →
+            </a>
+            <div class="pcard-sublink">
+              <a href={item.defaultShopUrl} target="_blank" rel="noopener noreferrer">
+                立即购买 →
+              </a>
+              {item.defaultTradeUrl ? (
+                <a href={item.defaultTradeUrl} target="_blank" rel="noopener noreferrer">
+                  立即购买（可开票）
+                </a>
+              ) : (
+                <span>仅个人自助</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+) : (
+  <SkuGrid skus={skus} />
+)}

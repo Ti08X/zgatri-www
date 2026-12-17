@@ -1,0 +1,18 @@
+---
+import PlatformPage from '../components/PlatformPage.astro';
+import { PRODUCTS, type PlatformProduct } from '../data/products';
+
+export async function getStaticPaths() {
+  return PRODUCTS.map((platform) => ({
+    params: { slug: platform.id },
+    props: { platform }
+  }));
+}
+
+interface Props {
+  platform: PlatformProduct;
+}
+
+const { platform } = Astro.props;
+---
+<PlatformPage platform={platform} />

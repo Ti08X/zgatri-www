@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="订单查询说明 · 双卡网查单入口"
+  description="zgatri.com 站内不收款、不保存订单数据；付款记录、卡密与订单状态请前往下单对应的独立卡网（shop.zgatri.com 或 zgatri.trade）查询。"
+  activeNav="order"
+>
+  <div class="page-hero">
+    <span class="kicker">Order Lookup · 订单查询说明</span>
+    <h1>在哪里查询订单与提取卡密？</h1>
+    <p>
+      zgatri.com 专注攻略与分流导航，<strong>站内不收款、不存储任何订单记录</strong>。你下单时的付款凭证、卡密与激活地址，全部保存在对应独立卡网中。
+    </p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Channels · 按下单渠道前往查单</span>
+        <h2>选择你下单时使用的卡网入口</h2>
+        <p>请回到当时完成支付宝 / 微信付款的对应网站查询订单；两个卡网数据相互独立。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card featured">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">个人自助通道</span>
+            <span class="domain">shop.zgatri.com</span>
+          </div>
+          <h3>逐光自助小店查单</h3>
+          <p class="desc">
+            适用于通过个人自助单品（catfk / shop.zgatri.com）下单的用户。进入网站后点击顶部「订单查询」，输入下单时填写的联系方式/邮箱或支付单号即可重新查看卡密与激活网址。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">24h 自助发卡 · 不可开票</span>
+          <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            前往 shop.zgatri.com 查单 ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">企业 / 报销开票通道</span>
+            <span class="domain">zgatri.trade</span>
+          </div>
+          <h3>可开票通道查单与开票</h3>
+          <p class="desc">
+            适用于通过可开票通道（zgatri.trade）下单的用户。可在网站内凭订单号/邮箱查看订单状态；需要开具增值税普票（3%）或专票（4%）请保留支付截图联系客服，1–2 个工作日出票。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">支持普票 3% / 专票 4%</span>
+          <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            前往 zgatri.trade 查单 ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prereq-box">
+      <span class="kicker">Tips · 查不到订单或卡密异常怎么办？</span>
+      <h3>按这三步快速定位</h3>
+      <ul class="prereq-list">
+        <li><strong>先核对付款账单</strong>：打开支付宝或微信账单，确认商户/商品名称与支付时间，复制对应的商户订单号或交易单号。</li>
+        <li><strong>确认走的是哪家卡网</strong>：个人自助单品统一在 <code>shop.zgatri.com</code>（catfk）查单，可开票单品统一在 <code>zgatri.trade</code> 查单。</li>
+        <li><strong>人工协助处理</strong>：如果忘记下单邮箱、卡密兑换报错或需要补开发票，请带上支付截图与订单号直接联系 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide-banner">
+      <div>
+        <h3>拿到卡密后不确定怎么激活？</h3>
+        <p>帮助中心整理了 ChatGPT Session、Claude KYC、Gemini 关闭付款资料与 Codex 接码的完整图文步骤。</p>
+      </div>
+      <div class="wide-right">
+        <a href="/help/" class="btn btn-secondary">查看帮助中心 →</a>
+        <a href="/faq/" class="btn btn-white">查看常见问题 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

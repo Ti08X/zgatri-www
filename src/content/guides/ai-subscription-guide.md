@@ -8,8 +8,8 @@ updatedDate: "2026-12-17"
 readTime: 3 分钟
 featured: true
 products:
-  - chatgpt-plus
-  - gemini-pro
+  - chatgpt
+  - gemini
 faqs:
   - q: "原号自助代订阅需要提供 ChatGPT 登录密码吗？"
     a: "不需要。自助激活仅使用官方登录后的临时 Session JSON 与卡密，全程不触碰你的密码，激活后保留全部历史聊天记录。"
