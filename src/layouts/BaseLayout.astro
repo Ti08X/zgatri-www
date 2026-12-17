@@ -6,7 +6,7 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'chatgpt' | 'claude' | 'gemini' | 'codex' | 'services' | 'guides' | 'env-check' | 'faq' | 'help' | 'order';
+  activeNav?: 'chatgpt' | 'claude' | 'gemini' | 'codex' | 'enterprise' | 'alipay' | 'invoice' | 'compare' | 'services' | 'guides' | 'env-check' | 'faq' | 'help' | 'order';
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -21,7 +21,7 @@ const {
   jsonLd
 } = Astro.props;
 
-const fullTitle = title === SITE.title ? title : `${title} · 逐光`;
+const fullTitle = title.includes('逐光') ? title : `${title} · 逐光`;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site ?? `https://${SITE.domain}`).toString();
 
 const baseSchemas: Array<Record<string, unknown>> = [
@@ -118,7 +118,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           <PlatformLogo platform="codex" size={14} uid="nav-codex" />
           <span>Codex</span>
         </a>
-        <a href="/#enterprise" data-accent="enterprise" class="nav-link">企业采购</a>
+        <a href="/enterprise/" data-accent="enterprise" class:list={['nav-link', { active: activeNav === 'enterprise' }]}>企业采购</a>
         <a href="/guides/" data-accent="guides" class:list={['nav-link', { active: activeNav === 'guides' }]}>攻略</a>
         <a href="/env-check/" data-accent="env-check" class:list={['nav-link', { active: activeNav === 'env-check' }]}>环境自检</a>
         <a href="/faq/" data-accent="faq" class:list={['nav-link', { active: activeNav === 'faq' }]}>FAQ</a>
@@ -191,6 +191,10 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
         <div class="footer-col">
           <h4>帮助与资源</h4>
           <ul>
+            <li><a href="/pay/alipay/">支付宝 / 微信充值</a></li>
+            <li><a href="/invoice/">开票与报销说明</a></li>
+            <li><a href="/enterprise/">企业批量采购</a></li>
+            <li><a href="/compare/">充值渠道对比</a></li>
             <li><a href="/guides/">攻略中心</a></li>
             <li><a href="/env-check/">环境自检</a></li>
             <li><a href="/faq/">常见问题 FAQ</a></li>

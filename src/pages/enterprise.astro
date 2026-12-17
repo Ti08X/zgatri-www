@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlatformLogo from '../components/PlatformLogo.astro';
+import { SITE } from '../data/site';
+import { ALL_SKUS } from '../data/products';
+
+const updatedDate = '2026-12-17';
+
+const featuredTradeIds = ['chatgpt-plus-ph', 'chatgpt-pro-10x', 'claude-api-100', 'gemini-ultra-20x'];
+const featuredTradeSkus = featuredTradeIds
+  .map((id) => ALL_SKUS.find((s) => s.id === id))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s && s.tradeUrl));
+
+function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
+  if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
+  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  if (!m) return { symbol: '', num: '', rawText: raw };
+  return { symbol: m[1] || '¥', num: m[2] };
+}
+
+function getPriceUnit(id: string): string {
+  if (id === 'claude-api-100') return '/$100 额度';
+  if (id === 'codex-us-sms') return '/次';
+  return '/月';
+}
+
+const faqs = [
+  {
+    q: '企业批量采购最少多少起订？有阶梯折扣吗？',
+    a: '不设僵硬门槛，具体起订数量与组合报价按实际需求量（平台、档位、采购数量及是否长期续费）沟通确认。直接联系 Telegram @zgatri 说明需求即可获取方案。'
+  },
+  {
+    q: '企业采购能开增值税专用发票吗？税点怎么算？',
+    a: '可以。支持增值税普通发票（3%）与增值税专用发票（4%），下单或对公结算确认后通常 1–2 个工作日内出具电子发票，具体细则以对接确认及 zgatri.trade 说明为准。'
+  },
+  {
+    q: '批量 ChatGPT 成品号怎么交付？质保多久？',
+    a: '成品号均提供独立账号与对应激活信息，支持换绑团队/个人指定邮箱；质保周期与售后边界按对应商品说明（如 1/2/3 个月双质保方案）及合作前书面约定执行。'
+  },
+  {
+    q: '支持公司对公转账吗？站内会直接收款吗？',
+    a: '支持对公转账，也可在可开票卡网（zgatri.trade）通过支付宝/微信结算。zgatri.com 本身仅作方案展示与导流，站内不收款、不提供站内下单表单。'
+  },
+  {
+    q: '联系洽谈前需要准备哪些信息？',
+    a: '建议提前整理 5 项信息：① 需要的平台（ChatGPT / Claude / Gemini / Codex）；② 目标档位（原号代订 / 成品号 / API 额度）；③ 预估数量与周期；④ 发票类型（普票 3% / 专票 4% / 不开票）；⑤ 是否需要走对公转账。'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout
+  title="企业批量采购 AI 会员：ChatGPT 成品号批量 · 多账号订阅 · 可开票 · 可对公"
+  description="公司需要批量采购 ChatGPT 成品号、一次性给团队开通多个 ChatGPT / Claude / Gemini 会员或长期续费？逐光支持多账号多档位批量采购、对公转账与增值税普票 3% / 专票 4%，按需求量沟通报价。"
+  activeNav="enterprise"
+  canonicalPath="/enterprise/"
+  jsonLd={jsonLd}
+>
+  <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <a href="/" class="go" style="font-size:13px;">← 返回首页</a>
+    <span class="domain">/enterprise/ · 更新于 {updatedDate}</span>
+  </div>
+
+  <div class="page-hero">
+    <div class="meta-bar">
+      <span class="pill accent">B 端 / 团队批量采购</span>
+      <span class="pill ok">可对公 · 普票 3% · 专票 4%</span>
+      <span class="domain">最后更新：{updatedDate}</span>
+    </div>
+    <h1>企业 / B 端批量采购 AI 会员</h1>
+    <div class="direct-answer">
+      <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
+      <p>
+        团队需要批量 ChatGPT 成品号、一次性开通多个 AI 会员或企业集中采购续费？可直接联系沟通方案：支持多账号多档位、对公转账、增值税普票 3% / 专票 4%，按需求量报价，站内不收款。
+      </p>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        联系洽谈（Telegram @zgatri）↗
+      </a>
+      <a href="/invoice/" class="btn btn-secondary">
+        查看全部可开票商品 →
+      </a>
+    </div>
+  </div>
+
+  <section id="capabilities">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">01 · CAPABILITIES</span>
+        <h2>企业批量采购能承接哪些需求？</h2>
+        <p>面向研发团队、工作室、教培机构与企业部门，支持独立账号隔离使用，避免多人合租引发限流或封号。</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">READY ACCOUNTS</span>
+            <span class="domain">1 / 2 / 3 个月</span>
+          </div>
+          <h3>批量 ChatGPT 成品号</h3>
+          <p class="desc" style="margin-bottom:0;">
+            适合团队快速分发给新成员开箱即用：提供独立账号与官方激活记录，支持换绑团队指定邮箱与双质保方案（具体按需求量与周期协商）。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">MULTI-ACCOUNT</span>
+            <span class="domain">四平台全档位</span>
+          </div>
+          <h3>多账号 / 多档位一次性开通</h3>
+          <p class="desc" style="margin-bottom:0;">
+            覆盖 ChatGPT Go / Plus / Pro 5x·10x·25x、Claude Pro / Max / $100 API 中转、Gemini Pro / Ultra 5x·20x 与 Codex 美国实体接码。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill accent">RENEWAL</span>
+            <span class="domain">月度 / 季度 / 年度</span>
+          </div>
+          <h3>企业集中采购与长期续费</h3>
+          <p class="desc" style="margin-bottom:0;">
+            替代员工分散垫付报销，统一按周期对接采购、续费与汇总开票，减少财务重复核验成本。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="pill ok">CUSTOM MIX</span>
+            <span class="domain">按岗位配比</span>
+          </div>
+          <h3>混合平台组合方案</h3>
+          <p class="desc" style="margin-bottom:0;">
+            例如研发岗位配 Claude API 中转额度 + ChatGPT Pro，运营/内容岗位配 ChatGPT Plus + Gemini Pro，按实际岗位需求灵活组合。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">02 · WORKFLOW</span>
+        <h2>企业批量采购怎么合作？（四步流程）</h2>
+        <p>站内不收款、不设下单表单；沟通确认方案后通过卡网（zgatri.trade）或对公转账完成结算。</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">01</div>
+          <span class="kicker" style="display:block;">STEP 01</span>
+          <h3>联系说明采购需求</h3>
+          <p class="desc" style="margin-bottom:0;">
+            通过 Telegram @zgatri 说明平台、档位、数量、交付形态（原号/成品号/API）及开票与对公需求。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">02</div>
+          <span class="kicker" style="display:block;">STEP 02</span>
+          <h3>确认报价与交付方案</h3>
+          <p class="desc" style="margin-bottom:0;">
+            按需求量给出明确报价、前置条件核对清单、质保边界与分批或一次性交付排期。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">03</div>
+          <span class="kicker" style="display:block;">STEP 03</span>
+          <h3>对公或卡网完成付款</h3>
+          <p class="desc" style="margin-bottom:0;">
+            支持对公转账，或在可开票卡网（zgatri.trade）用支付宝 / 微信结算，站内不收款。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">04</div>
+          <span class="kicker" style="display:block;">STEP 04</span>
+          <h3>批量交付与开具发票</h3>
+          <p class="desc" style="margin-bottom:0;">
+            按约定完成账号/卡密/额度交付与专人售后对接，并在 1–2 个工作日内出具普票（3%）或专票（4%）。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="diff">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">03 · COMPARISON</span>
+        <h2>个人自助下单和企业批量采购有什么区别？</h2>
+        <p>单人自用直接走卡网最快；多人多账号、需要专票或对公转账建议直接走企业对接。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>个人自助（shop.zgatri.com）</th>
+            <th>企业 / B 端批量采购（联系对接 / zgatri.trade）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>下单入口</strong></td>
+            <td>卡网单品页自助下单</td>
+            <td class="cell-yes">Telegram @zgatri 方案对接，或 zgatri.trade 下单</td>
+          </tr>
+          <tr>
+            <td><strong>采购数量与起订</strong></td>
+            <td>单件即买即用</td>
+            <td>批量采购，起订量与报价按需求量谈</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>增值税发票</strong></td>
+            <td class="cell-no">不可开票</td>
+            <td class="cell-yes">支持普票（3%）与专票（4%），1–2 工作日出票</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>付款方式</strong></td>
+            <td>支付宝 / 微信</td>
+            <td class="cell-yes">对公转账 / 支付宝 / 微信（均在卡网或对公完成）</td>
+          </tr>
+          <tr>
+            <td><strong>交付与售后</strong></td>
+            <td>24h 自动发卡 · 卡网规则</td>
+            <td class="cell-yes">专人对接交付、续费排期与售后</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="trade-quick">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">04 · QUICK ACCESS</span>
+        <h2>小批量也可直接看常用可开票单品</h2>
+        <p>若当前只需先测 1–2 个高配档位并报销，可直接进入 zgatri.trade 单品页自助下单。</p>
+      </div>
+      <a href="/invoice/" class="go" style="font-size:13px;">查看全部可开票档位 →</a>
+    </div>
+
+    <div class="sku-grid">
+      {featuredTradeSkus.map((sku) => {
+        const price = parsePrice(sku.tradePrice);
+        const unit = getPriceUnit(sku.id);
+        return (
+          <article class="sku-card" data-platform={sku.platformId} data-accent={sku.platformId}>
+            <div class="sku-head">
+              <div class="sku-badges">
+                <span class="sku-platform-ic" aria-hidden="true">
+                  <PlatformLogo platform={sku.platformId} size={14} colored={true} uid={`ent-${sku.id}`} />
+                </span>
+                <span class="pill accent">可开票 · zgatri.trade</span>
+              </div>
+              <h3>{sku.name}</h3>
+              <p class="sku-tier">{sku.tier}</p>
+              <div class="sku-hero-price">
+                {price.rawText ? (
+                  <span class="sku-price-fallback">{price.rawText}</span>
+                ) : (
+                  <div class="sku-price-main">
+                    <span class="sku-price-sym">{price.symbol}</span>
+                    <span class="sku-price-num">{price.num}</span>
+                    <span class="sku-price-unit">{unit}</span>
+                  </div>
+                )}
+                <span class="sku-price-alt">单件参考价 · 批量按需求量谈</span>
+              </div>
+              <p class="desc" style="margin:0;font-size:13px;">{sku.desc}</p>
+            </div>
+            <div class="sku-foot">
+              <div class="sku-cta-stack">
+                <a href={sku.tradeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-white">
+                  立即购买（可开票）→
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wide-banner" data-accent="enterprise">
+      <div>
+        <h3>
+          准备好了？直接联系洽谈团队方案
+          <span class="pill accent">Telegram @zgatri</span>
+        </h3>
+        <p>
+          留言时附上「平台 + 档位 + 数量 + 普票/专票 + 是否需要对公」，可最快获得准确报价与交付安排；小额自测也可直接进可开票通道下单。
+        </p>
+      </div>
+      <div class="wide-right">
+        <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-white">
+          Telegram @zgatri 洽谈 ↗
+        </a>
+        <a href="/invoice/" class="btn btn-secondary">
+          看开票细则 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">05 · FAQ</span>
+        <h2>企业采购与批量合作常见问题</h2>
+      </div>
+      <a href="/compare/" class="go" style="font-size:13px;">看六种充值渠道对比 →</a>
+    </div>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCards from '../components/ProductCards.astro';
+import { PRODUCTS } from '../data/products';
+
+const updatedDate = '2026-12-17';
+
+const faqs = [
+  {
+    q: '国内找代充 / 代订阅海外 AI 账号违法吗？',
+    a: '正规代订阅属于跨境代付或代购服务，本身不违法。真正存在法律与账号安全风险的是使用盗刷黑卡、伪造身份信息（如造假学生认证）或违规共享拼车，选渠道时务必避开明显低于官方汇率成本的异常低价。'
+  },
+  {
+    q: '原号代订阅容易导致封号吗？',
+    a: '通过正规官方渠道为本人原号开通、且日常保持干净固定网络环境，风险相对较低；不同平台风控力度不同（如 Anthropic、Google 风控较严，原号商品通常「质保订阅周期不保封号」），下单前务必先看清前置条件与对应商品页质保说明。'
+  },
+  {
+    q: '成品号和原号代订阅有什么区别？怎么选？',
+    a: '原号代订阅直接充入你自己正在用的账号，保留全部历史对话、项目与自定义 GPT，免交密码；成品号则是新交付独立账号+已开通会员（如 ChatGPT Plus 双质保成品号），适合还没有海外账号、不想折腾注册或团队批量分发的人。'
+  },
+  {
+    q: '为什么我的海外虚拟卡在 ChatGPT 官网总被拒绝？',
+    a: 'OpenAI 支付网关对虚拟卡发卡 BIN 段、账单地址和当前代理 IP 的一致性校验很严，常见虚拟卡段容易被批量拉黑。反复换卡重试可能连带触发账号风控，不如直接换用正规代订阅通道。'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout
+  title="ChatGPT 订阅怎么选：官网 / 虚拟卡 / 礼品卡 / 合租 / 代订阅对比（2026）"
+  description="国内订阅 ChatGPT Plus/Pro、Claude、Gemini 哪种方式最稳妥？详细对比官网直付、海外虚拟卡、App Store 礼品卡、合租拼车、个人自助代订阅与可开票通道的支付方式、账号归属、开票能力与封号风险。"
+  activeNav="compare"
+  canonicalPath="/compare/"
+  jsonLd={jsonLd}
+>
+  <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <a href="/" class="go" style="font-size:13px;">← 返回首页</a>
+    <span class="domain">/compare/ · 更新于 {updatedDate}</span>
+  </div>
+
+  <div class="page-hero">
+    <div class="meta-bar">
+      <span class="pill ok">渠道横向对比</span>
+      <span class="pill accent">2026 避坑指南</span>
+      <span class="domain">最后更新：{updatedDate}</span>
+    </div>
+    <h1>ChatGPT 订阅怎么选：六种主流充值方式对比</h1>
+    <div class="direct-answer">
+      <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
+      <p>
+        国内开通 ChatGPT 等海外 AI 会员主要有六种途径：有海外实体卡选官网直付；无海外卡且个人自用选原号自助代订阅；需要公司报销或对公采购走可开票通道，尽量避开合租拼车与来路不明的低价黑卡。
+      </p>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#compare-table" class="btn btn-primary">看六种方式对比表 ↓</a>
+      <a href="/pay/alipay/" class="btn btn-secondary">支付宝 / 微信付款教程 →</a>
+      <a href="/invoice/" class="go" style="font-size:13px;">报销开票说明 →</a>
+    </div>
+  </div>
+
+  <section id="compare-table">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">01 · MATRIX</span>
+        <h2>六种 AI 订阅充值方式有什么区别？</h2>
+        <p>从支付方式、是否自己账号、能否开具国内发票与核心风险四个维度横向对比。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>订阅方式</th>
+            <th>支付方式</th>
+            <th>是否自己账号</th>
+            <th>能否开国内发票</th>
+            <th>主要风险点</th>
+            <th>适合人群</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>官网直付</strong></td>
+            <td>海外实体信用卡</td>
+            <td class="cell-yes">是（本人原号）</td>
+            <td class="cell-no">否（仅英文收据）</td>
+            <td>大陆卡与多数双币卡拒付</td>
+            <td>已有海外卡、无需国内报销</td>
+          </tr>
+          <tr>
+            <td><strong>海外虚拟卡</strong></td>
+            <td>充值转卡（损耗高）</td>
+            <td class="cell-yes">是（本人原号）</td>
+            <td class="cell-no">否</td>
+            <td class="cell-warn">卡段常被拒、手续费高、余额难退</td>
+            <td>熟悉虚拟卡且愿承担损耗的人</td>
+          </tr>
+          <tr>
+            <td><strong>礼品卡（App Store）</strong></td>
+            <td>外区礼品卡余额</td>
+            <td class="cell-yes">是（本人原号）</td>
+            <td class="cell-no">否</td>
+            <td class="cell-warn">外区 Apple ID 风控、退订衔接慢</td>
+            <td>长期持有稳定美区 Apple ID 的 iOS 用户</td>
+          </tr>
+          <tr>
+            <td><strong>合租 / 拼车</strong></td>
+            <td>支付宝 / 微信（视平台）</td>
+            <td class="cell-warn">否（多人共享）</td>
+            <td class="cell-no">否</td>
+            <td class="cell-warn">对话隐私泄露、抢额度、极易限流</td>
+            <td>仅临时试用，不存工作数据</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>个人自助代订阅</strong></td>
+            <td class="cell-yes">支付宝 / 微信（24h 发卡）</td>
+            <td class="cell-yes">是（免密 Session）</td>
+            <td class="cell-no">不可开票</td>
+            <td>需先满足平台前置条件（无在途订阅等）</td>
+            <td>国内个人自用，要省心稳定</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>可开票通道代订阅</strong></td>
+            <td class="cell-yes">支付宝 / 微信 / 对公</td>
+            <td class="cell-yes">是（原号 / API）</td>
+            <td class="cell-yes">是（普票 3% / 专票 4%）</td>
+            <td>需留支付凭证按流程提交开票信息</td>
+            <td>公司报销、团队采购、企业入账</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="takeaways">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">02 · CONCLUSIONS</span>
+        <h2>不同人群应该怎么直接选？（三条结论）</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <span class="kicker">CONCLUSION 01</span>
+          <h3>个人长期自用：选原号自助代订阅</h3>
+          <p class="desc" style="margin-bottom:0;">
+            没有海外实体卡、不需要公司报销时，通过自助卡网用支付宝/微信付款、免密 Session 激活本人原号，既保住历史对话，也省去虚拟卡拒付折腾。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">CONCLUSION 02</span>
+          <h3>公司报销或团队采购：走可开票通道</h3>
+          <p class="desc" style="margin-bottom:0;">
+            需要合规入账凭证时，直接走 <a href="/invoice/" class="go">可开票通道</a>（普票 3% / 专票 4%）；多人多账号或需对公转账可进入 <a href="/enterprise/" class="go">企业批量采购</a> 沟通方案。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">CONCLUSION 03</span>
+          <h3>有海外实体卡且不报销：直接官网付</h3>
+          <p class="desc" style="margin-bottom:0;">
+            如果你本身持有稳定的海外实体信用卡与干净网络环境、且不需要国内增值税发票，直接在官方后台绑定实体卡续费即可，无需经过中间环节。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="pitfalls">
+    <div class="prereq-box">
+      <span class="kicker">03 · RISK CHECKLIST</span>
+      <h3>国内找代订阅怎么避开常见坑？</h3>
+      <ul class="prereq-list">
+        <li><strong>警惕远低于官方汇率的“低价陷阱”</strong>：明显低于官方定价成本的渠道大概率涉及盗刷黑卡或违规退款，轻则几天掉会员，重则直接导致整号封禁。</li>
+        <li><strong>拒绝索要官方账号密码的渠道</strong>：ChatGPT 原号代订阅完全可以通过临时 Session 凭证完成升级，没有必要交出邮箱密码或修改安全设置。</li>
+        <li><strong>分清“原号独享”与“合租拼车”，并提前看清质保边界</strong>：拼车号看似便宜，但聊天记录和额度都不独立；正规原号通道会在下单前写明前置条件（如 Claude 先过 KYC、Gemini 关闭旧付款资料）以及质保范围。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="platforms">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">04 · PLATFORMS</span>
+        <h2>选好方式后，直接查看四大平台档位</h2>
+        <p>站内不收款、无下单表单；点击「立即购买」新窗口跳独立卡网单品页，价格与库存以卡网为准。</p>
+      </div>
+      <a href="/services/" class="go" style="font-size:13px;">全部 17 档总览 →</a>
+    </div>
+    <ProductCards items={PRODUCTS} variant="showcase" />
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">05 · FAQ</span>
+        <h2>代订阅安全与合规常见问题</h2>
+      </div>
+      <a href="/faq/" class="go" style="font-size:13px;">查看全站 FAQ →</a>
+    </div>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import { PRODUCTS } from '../../data/products';
+
+const updatedDate = '2026-12-17';
+
+const chatgpt = PRODUCTS.find((p) => p.id === 'chatgpt')!;
+
+const faqs = [
+  {
+    q: 'ChatGPT / Claude / Gemini 官网真的不能用支付宝或微信吗？',
+    a: '是的。OpenAI、Anthropic 与 Google 的海外官方订阅支付网关仅支持海外发行的国际信用卡（Visa / Mastercard / Amex）或对应地区的应用商店余额，不接入支付宝与微信支付，大陆发行的双币卡也常因发卡地区校验被拒。'
+  },
+  {
+    q: '通过代订阅通道开通需要提供官方账号密码吗？',
+    a: '不需要。ChatGPT 等原号自助代订阅仅需你登录官网后复制临时会话凭证（Session JSON）配合卡密完成激活，全程不触碰登录密码，你原有的历史对话、项目与自定义设置都会完整保留。'
+  },
+  {
+    q: '支付宝或微信付款后多久到账？需要等人工吗？',
+    a: '个人自助通道（shop.zgatri.com）支持 24 小时自动发卡密与兑换链接，付款后立刻拿到卡密，对照站内教程通常几分钟内即可完成激活生效，无需等待人工值守。'
+  },
+  {
+    q: '用支付宝 / 微信付款能开具国内增值税发票吗？',
+    a: '可以，但请认准可开票通道（zgatri.trade）下单。支持增值税普通发票（加 3%）与专用发票（加 4%），保留支付凭证与订单号后通常 1–2 个工作日出电子发票；个人自助通道不可开票。详见 /invoice/。'
+  },
+  {
+    q: '公司或团队批量采购多个会员可以用支付宝、微信或对公付款吗？',
+    a: '可以。团队一次性开通多账号多档位、采购批量成品号或安排定期续费，可走对公转账或在开票通道结算，并支持普票 3% / 专票 4%，详情见 /enterprise/。'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout
+  title="ChatGPT / Claude / Gemini 支付宝、微信怎么充值？（2026 国内付款教程）"
+  description="ChatGPT Plus、Claude Pro、Gemini 官网不支持支付宝和微信，国内最稳妥的方式是通过代订阅通道。在独立卡网选档位→支付宝/微信扫码付款→24h 自动发卡，免提供密码，支持可开票通道（普票 3% / 专票 4%）。"
+  activeNav="alipay"
+  canonicalPath="/pay/alipay/"
+  jsonLd={jsonLd}
+>
+  <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <a href="/" class="go" style="font-size:13px;">← 返回首页</a>
+    <span class="domain">/pay/alipay/ · 更新于 {updatedDate}</span>
+  </div>
+
+  <div class="page-hero">
+    <div class="meta-bar">
+      <span class="pill ok">国内付款教程</span>
+      <span class="pill accent">支付宝 · 微信支付</span>
+      <span class="domain">最后更新：{updatedDate}</span>
+    </div>
+    <h1>ChatGPT / Claude / Gemini 支付宝、微信怎么充值？</h1>
+    <div class="direct-answer">
+      <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
+      <p>
+        ChatGPT、Claude、Gemini 官网只收海外信用卡，不收支付宝和微信。国内省事的做法是走代订阅通道：在独立卡网用支付宝或微信扫码付款，24 小时自动发卡，按教程充入你自己的账号，免交密码。
+      </p>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href={chatgpt.defaultShopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        立即购买 →
+      </a>
+      {chatgpt.defaultTradeUrl && (
+        <a href={chatgpt.defaultTradeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          立即购买（可开票）→
+        </a>
+      )}
+      <a href="#platforms" class="go" style="font-size:13px;">或先选下方四大平台 ↓</a>
+    </div>
+  </div>
+
+  <section id="why">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">01 · PAYMENT GATEWAY</span>
+        <h2>为什么官网用不了支付宝和微信？</h2>
+        <p>核心原因不是账号本身，而是海外订阅支付网关对发卡地区、账单地址和风控的硬性限制。</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <span class="kicker">01 · CARD REGION</span>
+          <h3>只接海外国际信用卡</h3>
+          <p class="desc" style="margin-bottom:0;">
+            OpenAI、Anthropic 与 Google 订阅网关默认屏蔽大陆发行的银联卡与多数双币卡，也不接入支付宝、微信支付通道。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">02 · VIRTUAL CARD</span>
+          <h3>海外虚拟卡段频繁被拒</h3>
+          <p class="desc" style="margin-bottom:0;">
+            常见虚拟卡不仅开卡与充值损耗高，发卡 BIN 段也经常被 Stripe / 官方风控批量拉黑，导致扣款失败或余额滞留。
+          </p>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">03 · RISK CONTROL</span>
+          <h3>反复试卡反而触发风控</h3>
+          <p class="desc" style="margin-bottom:0;">
+            同一账号短时间换多张卡反复提交付款，极易触发支付风控甚至封号；换正规代订阅渠道比硬试卡更稳妥。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">02 · 3-STEP FLOW</span>
+        <h2>支付宝 / 微信代订阅怎么三步完成？</h2>
+        <p>本站不收款、不设站内下单表单，所有付款与发卡都在独立卡网完成，流程公开透明。</p>
+      </div>
+      <a href="/guides/" class="go" style="font-size:13px;">先看前置门槛攻略 →</a>
+    </div>
+    <div class="grid-3">
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">01</div>
+          <span class="kicker" style="display:block;">STEP 01 · SELECT</span>
+          <h3>选定平台档位跳卡网</h3>
+          <p class="desc" style="margin-bottom:0;">
+            在下方选定 ChatGPT / Claude / Gemini / Codex 档位并点击「立即购买」：个人自用走自助卡网，公司报销走可开票通道（zgatri.trade）。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">02</div>
+          <span class="kicker" style="display:block;">STEP 02 · PAY</span>
+          <h3>支付宝 / 微信扫码付款</h3>
+          <p class="desc" style="margin-bottom:0;">
+            在独立卡网单品页直接用支付宝或微信扫码结算，个人自助通道 24 小时自动发放卡密与激活地址，无需等人工。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">03</div>
+          <span class="kicker" style="display:block;">STEP 03 · ACTIVATE</span>
+          <h3>按教程免密码完成激活</h3>
+          <p class="desc" style="margin-bottom:0;">
+            ChatGPT 复制 Session JSON 自助激活；Claude 需先用护照过 KYC；Gemini 需先关闭旧 Google 付款资料，几分钟生效。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="channels">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">03 · COMPARISON</span>
+        <h2>六种充值与订阅渠道有什么区别？</h2>
+        <p>从支付方式、账号归属与能否开具国内发票三个维度快速对比，更详细的风控拆解可看 <a href="/compare/" class="go">完整渠道对比页</a>。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>订阅渠道</th>
+            <th>支持支付宝 / 微信</th>
+            <th>账号归属</th>
+            <th>能否开国内发票</th>
+            <th>适合人群</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>官网直付</strong></td>
+            <td class="cell-no">否（仅海外卡）</td>
+            <td class="cell-yes">本人原号</td>
+            <td class="cell-no">否（仅英文收据）</td>
+            <td>已有海外实体卡且不需报销</td>
+          </tr>
+          <tr>
+            <td><strong>海外虚拟卡</strong></td>
+            <td>充值环节部分可用</td>
+            <td class="cell-yes">本人原号</td>
+            <td class="cell-no">否</td>
+            <td>能接受拒付损耗与折腾成本</td>
+          </tr>
+          <tr>
+            <td><strong>礼品卡（App Store）</strong></td>
+            <td>购卡环节可用</td>
+            <td class="cell-yes">本人原号</td>
+            <td class="cell-no">否</td>
+            <td>有美区 Apple ID 的 iOS 用户</td>
+          </tr>
+          <tr>
+            <td><strong>合租 / 拼车</strong></td>
+            <td>视平台而定</td>
+            <td class="cell-warn">否（多人共享）</td>
+            <td class="cell-no">否</td>
+            <td>仅临时体验，不介意记录外泄</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>本站导流代订阅（个人自助）</strong></td>
+            <td class="cell-yes">是（24h 自动发卡）</td>
+            <td class="cell-yes">本人原号 · 免密码</td>
+            <td class="cell-no">不可开票</td>
+            <td>个人自用，追求省心与稳定</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>本站导流代订阅（可开票通道）</strong></td>
+            <td class="cell-yes">是（企业可对公）</td>
+            <td class="cell-yes">本人原号 / API</td>
+            <td class="cell-yes">是（普票 3% / 专票 4%）</td>
+            <td>个人公司报销、企业批量采购</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="platforms">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">04 · PLATFORMS</span>
+        <h2>支持支付宝 / 微信付款的四大平台入口</h2>
+        <p>点进对应平台页查看全部细分档位与前置条件，或直接点击「立即购买」新窗口进入独立卡网单品页（价格与库存以卡网为准）。</p>
+      </div>
+      <a href="/services/" class="go" style="font-size:13px;">查看全部 17 档明细 →</a>
+    </div>
+    <ProductCards items={PRODUCTS} variant="showcase" />
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">05 · FAQ</span>
+        <h2>支付宝 / 微信充值常见问题</h2>
+        <p>付款方式、免密机制、到账时效、开票与企业批量采购的高频解答。</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="/invoice/" class="go" style="font-size:13px;">开票报销说明 →</a>
+        <a href="/enterprise/" class="go" style="font-size:13px;">企业批量采购 →</a>
+      </div>
+    </div>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

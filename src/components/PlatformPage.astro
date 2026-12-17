@@ -75,7 +75,7 @@ const jsonLd: Array<Record<string, unknown>> = [
 ---
 <BaseLayout
   title={`${platform.shortName} 代订阅与购买`}
-  description={`${platform.summary} 共 ${platform.skus.length} 个档位，点击立即购买进入对应卡网下单。`}
+  description={`${platform.summary} 共 ${platform.skus.length} 个档位，点击立即购买跳独立卡网支持支付宝/微信付款，公司报销可选可开票通道（普票 3% / 专票 4%）。`}
   activeNav={platform.id}
   canonicalPath={canonicalPath}
   jsonLd={jsonLd}
@@ -231,6 +231,39 @@ const jsonLd: Array<Record<string, unknown>> = [
           <p>{item.a}</p>
         </details>
       ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">Payment &amp; Billing · 付款、开票与采购延伸</span>
+        <h2>还想了解付款方式、报销开票或企业批量？</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <span class="kicker">ALIPAY / WECHAT</span>
+          <h3>支付宝 / 微信怎么充值 {platform.shortName}？</h3>
+          <p class="desc">拆解官网为何不支持国内支付、三步卡网自助开通流程，以及六种渠道对比。</p>
+        </div>
+        <div class="card-foot">
+          <span class="domain">/pay/alipay/</span>
+          <a href="/pay/alipay/" class="go">看国内付款教程 →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="kicker">INVOICE &amp; ENTERPRISE</span>
+          <h3>需要公司报销开票（3%/4%）或企业批量采购？</h3>
+          <p class="desc">查看全部可开票商品直达、普票/专票税点说明，或对接团队多账号批量采购与对公转账。</p>
+        </div>
+        <div class="card-foot">
+          <a href="/invoice/" class="go">开票与报销说明 →</a>
+          <a href="/enterprise/" class="go">企业批量采购 →</a>
+        </div>
+      </article>
     </div>
   </section>
 </BaseLayout>

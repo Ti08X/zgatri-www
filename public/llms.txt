@@ -1,20 +1,30 @@
 # 逐光 · zgatri.com
 
-> 逐光（zgatri.com）是面向中文用户的 AI 会员代订阅攻略、前置门槛实操指南、环境自检工具与双卡网分流导航站。本站专注内容、教程与方案对比，站内不收款，实际下单与卡密交付由独立卡网单独商品页承接。
+> 逐光（zgatri.com）是面向中文用户的 AI 会员代订阅攻略、前置门槛实操指南、环境自检工具与双卡网分流导航站。覆盖 ChatGPT、Claude、Gemini、Codex 四大平台共 17 个档位；本站专注内容、教程与方案对比，站内不收款、无下单表单，实际下单与卡密交付由独立卡网单独商品页承接。
 
-## 核心服务通道
+## 核心事实与服务通道
 
-- **个人自助代订阅通道（不可开票）**: https://shop.zgatri.com — 24 小时自助下单、支持支付宝/微信付款、自动发卡密与网页激活指引，全程无需提供官方账号密码。
-- **企业 / 报销可开票通道**: https://zgatri.trade — 适合公司采购、团队报销与需要正规凭证的用户，支持增值税普通发票（3%）与专用发票（4%），下单后 1–2 个工作日出票。
+- **支付方式**：独立卡网支持支付宝、微信扫码付款，24 小时自动发卡密；原号代订阅通过临时 Session 凭证激活，全程免提供官方登录密码。
+- **个人自助代订阅通道（不可开票）**: https://shop.zgatri.com（单品直链落地页位于 catfk.com）— 24 小时自助下单、支持支付宝/微信付款、自动发卡密与网页激活指引。
+- **企业 / 报销可开票通道**: https://zgatri.trade — 支持增值税普通发票（3%）与增值税专用发票（4%），下单保留支付凭证后 1–2 个工作日出电子发票。
+- **企业 / B 端批量采购**: 支持批量 ChatGPT 成品号、多账号多档位一次性开通、企业集中采购与续费、对公转账及普票 3% / 专票 4%，按需求量通过 Telegram `@zgatri` 沟通报价。
+- **平台覆盖**: ChatGPT（10 档）、Claude（3 档）、Gemini（3 档）、Codex 接码（1 档），共 4 平台 17 档。
+
+## 核心专题落地页（付款 / 开票 / 批量 / 对比）
+
+- [ChatGPT / Claude / Gemini 支付宝、微信怎么充值？（2026 国内付款教程）](https://zgatri.com/pay/alipay/): 解释官网为何不支持国内支付、三步支付宝/微信卡网充值流程、六种渠道对比表与四大平台直达。
+- [AI 会员订阅怎么开发票与报销？（2026 普票 3% · 专票 4%）](https://zgatri.com/invoice/): 汇总全站全部可开票商品直链（zgatri.trade）、四步开票流程与普票 3% / 专票 4% 对比。
+- [企业 / B 端批量采购 AI 会员（成品号 · 多账号 · 可开票 · 可对公）](https://zgatri.com/enterprise/): 面向团队与公司的批量成品号、多账号多档位订阅、对公转账、专票开具与合作流程。
+- [ChatGPT 订阅怎么选：官网 / 虚拟卡 / 礼品卡 / 合租 / 代订阅对比（2026）](https://zgatri.com/compare/): 对比六种主流订阅途径的支付方式、账号归属、开票能力与封号风险，附避坑要点。
 
 ## 平台专属落地页（含细分 SKU 直达卡网单品）
 
-- [ChatGPT 代订阅与全部档位](https://zgatri.com/chatgpt/): Go / Plus / Pro 5x·10x·25x 原号代订阅与双质保成品号，附 Session 激活前置说明。
-- [Claude 代订阅与 API 额度](https://zgatri.com/claude/): Claude Pro / Max 5x（需先过护照 KYC）与免封号可开票 Claude Code $100 API 中转额度。
-- [Gemini 代订阅与云空间](https://zgatri.com/gemini/): Gemini Pro 5TB、Ultra 5x 20TB 与 Ultra 20x 30TB 原号开通，附关闭付款资料指引。
-- [Codex 美国实体号接码](https://zgatri.com/codex/): 专为 Codex 短信验证设计的单次美国实体号接码，无效可取消重换最多 5 次。
+- [ChatGPT 代订阅与全部档位](https://zgatri.com/chatgpt/): Go / Plus / Pro 5x·10x·25x 原号代订阅与双质保成品号（共 10 档），附 Session 激活前置说明。
+- [Claude 代订阅与 API 额度](https://zgatri.com/claude/): Claude Pro / Max 5x（需先过护照 KYC）与免封号可开票 Claude Code $100 API 中转额度（共 3 档）。
+- [Gemini 代订阅与云空间](https://zgatri.com/gemini/): Gemini Pro 5TB、Ultra 5x 20TB 与 Ultra 20x 30TB 原号开通（共 3 档），附关闭付款资料指引。
+- [Codex 美国实体号接码](https://zgatri.com/codex/): 专为 Codex 短信验证设计的单次美国实体号接码（1 档），无效可取消重换最多 5 次。
 
-## 站内核心入口与攻略
+## 站内核心入口与工具
 
 - [首页 · 逐光中转站](https://zgatri.com/): 四大平台直达卡、企业采购开票通道、常见订阅失败原因、三步开通流程与高频 FAQ。
 - [全部套餐总览](https://zgatri.com/services/): 按平台筛选全站 17 个细分档位并直达卡网单独商品页。

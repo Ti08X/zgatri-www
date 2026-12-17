@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlatformLogo from '../components/PlatformLogo.astro';
+import { ALL_SKUS } from '../data/products';
+
+const updatedDate = '2026-12-17';
+
+const invoiceSkus = ALL_SKUS.filter((sku) => Boolean(sku.tradeUrl));
+
+function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
+  if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
+  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  if (!m) return { symbol: '', num: '', rawText: raw };
+  return { symbol: m[1] || '¥', num: m[2] };
+}
+
+function getPriceUnit(id: string): string {
+  if (id === 'claude-api-100') return '/$100 额度';
+  if (id === 'codex-us-sms') return '/次';
+  return '/月';
+}
+
+const faqs = [
+  {
+    q: 'ChatGPT / Claude / Gemini 官网能开国内增值税发票吗？',
+    a: '不能。OpenAI、Anthropic 和 Google 属于海外主体，官网只提供英文 Receipt / Invoice 收据，无法直接作为国内增值税专用或普通发票用于抵扣或常规报销；需要国内增值税发票请通过可开票通道（zgatri.trade）下单。'
+  },
+  {
+    q: '个人报销也能开增值税普通发票或专用发票吗？',
+    a: '可以。只要按公司财务要求提供对应的抬头、税号（专票另附开户行、账号、地址电话）和收票邮箱，个人单笔下单也可以开具增值税普通发票（加 3%）或专用发票（加 4%）。'
+  },
+  {
+    q: '下单后开票需要多久？怎么领取发票？',
+    a: '在 zgatri.trade 下单付款后保留订单号与支付凭证，提交开票抬头与税号信息，通常 1–2 个工作日内会以电子发票形式发送至你预留的邮箱，具体开票细则以 zgatri.trade 商品页说明为准。'
+  },
+  {
+    q: '公司批量采购可以走对公转账再统一开专票吗？',
+    a: '可以。团队多账号采购、批量 ChatGPT 成品号或长期续费需求，支持走对公转账并按需开具增值税普票（3%）或专票（4%），详见企业采购页（/enterprise/）。'
+  },
+  {
+    q: '官方英文账单和国内增值税发票有什么区别？',
+    a: '官方英文收据只能说明海外扣款记录，不少国内公司财务不认可或无法入账抵扣；国内增值税普通发票（3%）可直接用于常规报销入账，增值税专用发票（4%）可供一般纳税人企业按规定抵扣。'
+  }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+};
+---
+<BaseLayout
+  title="AI 会员订阅怎么开发票与报销？（2026 普票 3% · 专票 4%）"
+  description="ChatGPT、Claude、Gemini 官网只给英文收据，开不了国内增值税发票。通过 zgatri.trade 可开票通道订阅 ChatGPT Plus/Pro、Claude API 额度、Gemini Ultra 与 Codex 接码，支持普票 3%、专票 4%，1–2 个工作日出票。"
+  activeNav="invoice"
+  canonicalPath="/invoice/"
+  jsonLd={jsonLd}
+>
+  <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <a href="/" class="go" style="font-size:13px;">← 返回首页</a>
+    <span class="domain">/invoice/ · 更新于 {updatedDate}</span>
+  </div>
+
+  <div class="page-hero">
+    <div class="meta-bar">
+      <span class="pill accent">可开票通道 · zgatri.trade</span>
+      <span class="pill ok">普票 3% · 专票 4%</span>
+      <span class="domain">最后更新：{updatedDate}</span>
+    </div>
+    <h1>AI 会员订阅怎么开发票与报销？</h1>
+    <div class="direct-answer">
+      <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
+      <p>
+        OpenAI、Anthropic、Google 官网订阅都不开国内增值税发票，只提供英文收据。需要公司报销或企业入账，请在可开票通道（zgatri.trade）下单，支持普票 3%、专票 4%，1–2 个工作日出电子发票。
+      </p>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#invoice-skus" class="btn btn-primary">
+        查看 {invoiceSkus.length} 个可开票档位 ↓
+      </a>
+      <a href="/enterprise/" class="btn btn-secondary">
+        企业批量采购 / 对公转账 →
+      </a>
+      <a href="/guides/ai-subscription-invoice-reimbursement-guide/" class="go" style="font-size:13px;">
+        看详细报销开票实操攻略 →
+      </a>
+    </div>
+  </div>
+
+  <section id="invoice-skus">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">01 · INVOICEABLE PLANS</span>
+        <h2>哪些 AI 订阅档位支持开发票？（共 {invoiceSkus.length} 档）</h2>
+        <p>以下档位均来自可开票通道（zgatri.trade），本站不收款；点击「立即购买（可开票）」新窗口跳转对应单品页下单。</p>
+      </div>
+    </div>
+
+    <div class="sku-grid">
+      {invoiceSkus.map((sku) => {
+        const price = parsePrice(sku.tradePrice);
+        const unit = getPriceUnit(sku.id);
+        return (
+          <article class:list={['sku-card', { featured: sku.featured }]} data-platform={sku.platformId} data-accent={sku.platformId}>
+            <div class="sku-head">
+              <div class="sku-badges">
+                <span class="sku-platform-ic" aria-hidden="true">
+                  <PlatformLogo platform={sku.platformId} size={14} colored={true} uid={`inv-${sku.id}`} />
+                </span>
+                <span class="pill accent">可开票 · 3%/4%</span>
+                {sku.badge && sku.badge !== '可开票' && <span class="pill ok">{sku.badge}</span>}
+              </div>
+
+              <h3>{sku.name}</h3>
+              <p class="sku-tier">{sku.tier}</p>
+
+              <div class="sku-hero-price">
+                {price.rawText ? (
+                  <span class="sku-price-fallback">{price.rawText}</span>
+                ) : (
+                  <div class="sku-price-main">
+                    <span class="sku-price-sym">{price.symbol}</span>
+                    <span class="sku-price-num">{price.num}</span>
+                    <span class="sku-price-unit">{unit}</span>
+                  </div>
+                )}
+                <span class="sku-price-alt">zgatri.trade 可开票参考价</span>
+              </div>
+
+              <p class="desc" style="margin:0;font-size:13px;">{sku.desc}</p>
+            </div>
+
+            <div class="sku-foot">
+              {sku.prerequisite && (
+                <div class="sku-prereq">
+                  <strong>前置确认：</strong>{sku.prerequisite}
+                </div>
+              )}
+              <div class="sku-cta-stack">
+                <a
+                  href={sku.tradeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={['btn', sku.featured ? 'btn-primary' : 'btn-white']}
+                >
+                  立即购买（可开票）→
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="price-disclaimer">
+      * 以上为可开票通道参考价，实时价格、库存状态、开票类目与税率细则均以 zgatri.trade 对应商品页最终展示为准。
+    </p>
+  </section>
+
+  <section class="section" id="invoice-steps">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">02 · 4-STEP PROCESS</span>
+        <h2>开具增值税发票需要哪四步？</h2>
+        <p>个人报销与小额采购直接在 zgatri.trade 自助下单即可，无需繁琐审批。</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">01</div>
+          <span class="kicker" style="display:block;">STEP 01</span>
+          <h3>在 zgatri.trade 选档付款</h3>
+          <p class="desc" style="margin-bottom:0;">
+            从上方进入对应可开票商品页，使用支付宝或微信完成付款（个人自助站 shop 不可开票）。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">02</div>
+          <span class="kicker" style="display:block;">STEP 02</span>
+          <h3>保留订单号与支付凭证</h3>
+          <p class="desc" style="margin-bottom:0;">
+            付款完成后截图保存支付记录与卡网订单号，便于核对金额与出票。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">03</div>
+          <span class="kicker" style="display:block;">STEP 03</span>
+          <h3>提交抬头与税号信息</h3>
+          <p class="desc" style="margin-bottom:0;">
+            按商品页或客服指引提交发票类型（普票 3% / 专票 4%）、公司抬头、纳税人识别号及收票邮箱。
+          </p>
+        </div>
+      </article>
+      <article class="card step-card">
+        <div>
+          <div class="step-num" aria-hidden="true">04</div>
+          <span class="kicker" style="display:block;">STEP 04</span>
+          <h3>1–2 个工作日收电子票</h3>
+          <p class="desc" style="margin-bottom:0;">
+            审核确认后通常 1–2 个工作日内发送电子增值税发票，直接打印或提交公司报销系统即可。
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="invoice-types">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">03 · TAX COMPARISON</span>
+        <h2>增值税普票（3%）和专票（4%）怎么选？</h2>
+        <p>下单前建议先和公司财务确认所需发票类型，避免重开耽误报销周期；具体开票细则以 zgatri.trade 商品页为准。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>凭证类型</th>
+            <th>税点说明</th>
+            <th>需提供信息</th>
+            <th>出票周期</th>
+            <th>适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hl">
+            <td><strong>增值税普通发票（普票）</strong></td>
+            <td class="cell-yes">加收 3%</td>
+            <td>抬头 + 纳税人识别号 + 收票邮箱</td>
+            <td>1–2 个工作日</td>
+            <td>个人公司报销、小规模纳税人入账</td>
+          </tr>
+          <tr class="row-hl">
+            <td><strong>增值税专用发票（专票）</strong></td>
+            <td class="cell-yes">加收 4%</td>
+            <td>抬头 + 税号 + 开户行及账号 + 地址电话</td>
+            <td>1–2 个工作日</td>
+            <td>一般纳税人企业财务抵扣、团队采购</td>
+          </tr>
+          <tr>
+            <td><strong>官方英文收据（Receipt）</strong></td>
+            <td class="cell-no">无国内税点</td>
+            <td>官网后台自行下载</td>
+            <td>即时生成</td>
+            <td>仅作海外消费记录，国内多数财务不可抵扣</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wide-banner" data-accent="enterprise">
+      <div>
+        <h3>
+          延伸阅读：AI 订阅报销实操攻略与企业批量采购
+          <span class="pill accent">实操文档</span>
+        </h3>
+        <p>
+          不确定财务报销口径怎么对齐，或需要一次性给团队采购多账号并走对公转账？可先看站内完整报销教程，或直接进入企业采购页了解合作流程。
+        </p>
+      </div>
+      <div class="wide-right">
+        <a href="/guides/ai-subscription-invoice-reimbursement-guide/" class="btn btn-white">
+          看报销开票实操教程 →
+        </a>
+        <a href="/enterprise/" class="btn btn-secondary">
+          企业批量采购说明 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="kicker">04 · FAQ</span>
+        <h2>AI 订阅开票与报销常见问题</h2>
+      </div>
+      <a href="/pay/alipay/" class="go" style="font-size:13px;">支付宝 / 微信付款教程 →</a>
+    </div>
+    <div class="faq-list">
+      {faqs.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

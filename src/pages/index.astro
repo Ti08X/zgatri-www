@@ -84,7 +84,7 @@ const homeFaqs = [
   },
   {
     q: '企业批量采购或多账号长期续费可以谈吗？',
-    a: '可以。团队、工作室或公司有批量采购、多平台组合或定期续费需求，可直接通过 Telegram（@zgatri）联系沟通档位配置、交付方式与开票安排。'
+    a: '可以。团队、工作室或公司有批量 ChatGPT 成品号、多账号多档位一次性开通、对公转账、长期续费或开具增值税普票（3%）/ 专票（4%）的需求，可先查看企业批量采购说明（/enterprise/），或直接通过 Telegram（@zgatri）按需求量沟通方案。'
   },
   {
     q: '付款后多久到账？需要等人工值守吗？',
@@ -114,8 +114,8 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title="逐光 · AI 会员代订阅指南、卡网分流与实操记录"
-  description="逐光（zgatri.com）：ChatGPT Plus/Pro、Claude Pro/Max、Gemini AI Pro/Ultra 订阅教程与防风控指南，支持个人自助卡网 shop.zgatri.com 与企业可开票通道 zgatri.trade。"
+  title="逐光 · AI 会员代订阅｜支付宝付款 · 可开票 3%/4% · 企业批量采购"
+  description="逐光（zgatri.com）：ChatGPT Plus/Pro、Claude Pro/Max、Gemini AI Pro/Ultra 及 Codex 接码原号代订阅指南，支持跳独立卡网用支付宝/微信付款、免提供密码、开具增值税普票 3% / 专票 4% 与企业批量采购。"
   jsonLd={jsonLd}
 >
   <section class="hero-center">
@@ -197,8 +197,11 @@ const jsonLd = {
         <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="btn btn-white">
           立即购买（可开票）→
         </a>
-        <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          批量采购咨询 ↗
+        <a href="/enterprise/" class="btn btn-secondary">
+          企业批量采购 →
+        </a>
+        <a href="/invoice/" class="btn btn-secondary">
+          开票说明 →
         </a>
       </div>
     </div>
@@ -318,20 +321,28 @@ const jsonLd = {
           </p>
           <div class="list-rows" style="margin-top:4px;">
             <div class="list-row">
+              <a href="/pay/alipay/">支付宝 / 微信怎么充值 AI 会员？（国内付款教程）</a>
+              <span class="meta">/pay/alipay</span>
+            </div>
+            <div class="list-row">
+              <a href="/invoice/">AI 订阅怎么开发票与报销？（普票 3% · 专票 4%）</a>
+              <span class="meta">/invoice</span>
+            </div>
+            <div class="list-row">
+              <a href="/enterprise/">企业 / B 端批量采购（成品号 · 多账号 · 可对公）</a>
+              <span class="meta">/enterprise</span>
+            </div>
+            <div class="list-row">
+              <a href="/compare/">六种 ChatGPT 订阅渠道安全与成本对比</a>
+              <span class="meta">/compare</span>
+            </div>
+            <div class="list-row">
               <a href="/env-check/">AI 访问环境自检（纯本地不上传）</a>
               <span class="meta">/env-check</span>
             </div>
             <div class="list-row">
               <a href="/faq/">全站常见问题 FAQ（通用 + 各平台）</a>
               <span class="meta">/faq</span>
-            </div>
-            <div class="list-row">
-              <a href="/help/">帮助中心：选档 · 付款 · 激活 · 开票</a>
-              <span class="meta">/help</span>
-            </div>
-            <div class="list-row">
-              <a href="/order/">订单查询说明（双卡网查单入口）</a>
-              <span class="meta">/order</span>
             </div>
           </div>
         </div>
