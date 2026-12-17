@@ -1,5 +1,6 @@
 ---
 import type { SkuItem } from '../data/products';
+import PlatformLogo from './PlatformLogo.astro';
 
 interface Props {
   skus: SkuItem[];
@@ -148,9 +149,12 @@ function getFeatures(sku: SkuItem): string[] {
     const secondaryBadge = sku.featured && sku.badge && sku.badge !== '最热门' ? sku.badge : undefined;
 
     return (
-      <article class:list={['sku-card', { featured: sku.featured }]} data-platform={sku.platformId}>
+      <article class:list={['sku-card', { featured: sku.featured }]} data-platform={sku.platformId} data-accent={sku.platformId}>
         <div class="sku-head">
           <div class="sku-badges">
+            <span class="sku-platform-ic" aria-hidden="true">
+              <PlatformLogo platform={sku.platformId} size={14} colored={true} uid={`sku-${sku.id}`} />
+            </span>
             {topBadge && <span class:list={['pill', sku.featured ? 'accent' : 'ok']}>{topBadge}</span>}
             {secondaryBadge && <span class="pill">{secondaryBadge}</span>}
             {!hasShop && hasTrade && topBadge !== '可开票' && <span class="pill">可开票</span>}

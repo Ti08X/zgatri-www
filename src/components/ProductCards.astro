@@ -1,5 +1,6 @@
 ---
 import SkuGrid from './SkuGrid.astro';
+import PlatformLogo from './PlatformLogo.astro';
 import type { PlatformProduct, SkuItem } from '../data/products';
 
 interface Props {
@@ -9,13 +10,6 @@ interface Props {
 }
 
 const { items = [], skus = [], variant = 'showcase' } = Astro.props;
-
-const iconGlyph: Record<PlatformProduct['iconKey'], string> = {
-  gpt: '✦',
-  claude: 'A\\',
-  gemini: '◈',
-  codex: '</>'
-};
 
 const iconClass: Record<PlatformProduct['iconKey'], string> = {
   gpt: 'ic-gpt',
@@ -27,11 +21,11 @@ const iconClass: Record<PlatformProduct['iconKey'], string> = {
 {variant === 'showcase' ? (
   <div class="cards-4">
     {items.map((item) => (
-      <article class:list={['pcard', { primary: item.featured }]}>
+      <article class:list={['pcard', { primary: item.featured }]} data-accent={item.id}>
         {item.badge && <span class="corner-tag">{item.badge}</span>}
         <div>
           <div class:list={['icon-box', iconClass[item.iconKey]]} aria-hidden="true">
-            {iconGlyph[item.iconKey]}
+            <PlatformLogo platform={item.id} size={22} colored={true} uid={`pc-${item.id}`} />
           </div>
           <div class="vendor">{item.vendor}</div>
           <h3>{item.shortName}</h3>

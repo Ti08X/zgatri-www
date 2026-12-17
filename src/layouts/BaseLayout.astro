@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PlatformLogo from '../components/PlatformLogo.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -89,7 +90,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   ))}
 </head>
-<body>
+<body data-accent={activeNav}>
   <header class="site-header">
     <div class="shell nav-inner">
       <a href="/" class="brand" title="逐光 · 返回首页">
@@ -101,15 +102,27 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
         <span class="brand-name">逐光</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="/chatgpt/" class:list={['nav-link', { active: activeNav === 'chatgpt' }]}>ChatGPT</a>
-        <a href="/claude/" class:list={['nav-link', { active: activeNav === 'claude' }]}>Claude</a>
-        <a href="/gemini/" class:list={['nav-link', { active: activeNav === 'gemini' }]}>Gemini</a>
-        <a href="/codex/" class:list={['nav-link', { active: activeNav === 'codex' }]}>Codex</a>
-        <a href="/#enterprise" class="nav-link">企业采购</a>
-        <a href="/guides/" class:list={['nav-link', { active: activeNav === 'guides' }]}>攻略</a>
-        <a href="/env-check/" class:list={['nav-link', { active: activeNav === 'env-check' }]}>环境自检</a>
-        <a href="/faq/" class:list={['nav-link', { active: activeNav === 'faq' }]}>FAQ</a>
-        <a href="/help/" class:list={['nav-link', { active: activeNav === 'help' }]}>帮助</a>
+        <a href="/chatgpt/" data-accent="chatgpt" class:list={['nav-link nav-link-icon', { active: activeNav === 'chatgpt' }]}>
+          <PlatformLogo platform="chatgpt" size={14} uid="nav-gpt" />
+          <span>ChatGPT</span>
+        </a>
+        <a href="/claude/" data-accent="claude" class:list={['nav-link nav-link-icon', { active: activeNav === 'claude' }]}>
+          <PlatformLogo platform="claude" size={14} uid="nav-claude" />
+          <span>Claude</span>
+        </a>
+        <a href="/gemini/" data-accent="gemini" class:list={['nav-link nav-link-icon', { active: activeNav === 'gemini' }]}>
+          <PlatformLogo platform="gemini" size={14} colored={true} uid="nav-gemini" />
+          <span>Gemini</span>
+        </a>
+        <a href="/codex/" data-accent="codex" class:list={['nav-link nav-link-icon', { active: activeNav === 'codex' }]}>
+          <PlatformLogo platform="codex" size={14} uid="nav-codex" />
+          <span>Codex</span>
+        </a>
+        <a href="/#enterprise" data-accent="enterprise" class="nav-link">企业采购</a>
+        <a href="/guides/" data-accent="guides" class:list={['nav-link', { active: activeNav === 'guides' }]}>攻略</a>
+        <a href="/env-check/" data-accent="env-check" class:list={['nav-link', { active: activeNav === 'env-check' }]}>环境自检</a>
+        <a href="/faq/" data-accent="faq" class:list={['nav-link', { active: activeNav === 'faq' }]}>FAQ</a>
+        <a href="/help/" data-accent="help" class:list={['nav-link', { active: activeNav === 'help' }]}>帮助</a>
       </nav>
       <div class="nav-actions">
         <button

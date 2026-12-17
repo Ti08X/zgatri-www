@@ -1,9 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SkuGrid from './SkuGrid.astro';
+import PlatformLogo from './PlatformLogo.astro';
 import { SITE } from '../data/site';
 import { type PlatformProduct } from '../data/products';
 import { getCollection } from 'astro:content';
+
+const iconClassMap: Record<PlatformProduct['iconKey'], string> = {
+  gpt: 'ic-gpt',
+  claude: 'ic-claude',
+  gemini: 'ic-gemini',
+  codex: 'ic-codex'
+};
 
 interface Props {
   platform: PlatformProduct;
@@ -78,10 +86,15 @@ const jsonLd: Array<Record<string, unknown>> = [
   </div>
 
   <div class="page-hero">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-      <span class="kicker" style="margin:0;">{platform.vendor} · {platform.shortName}</span>
-      {platform.badge && <span class="pill accent">{platform.badge}</span>}
-      <span class="pill ok">{platform.delivery}</span>
+    <div class="platform-hero-top">
+      <div class:list={['icon-box', iconClassMap[platform.iconKey]]} style="margin-bottom:0;" aria-hidden="true">
+        <PlatformLogo platform={platform.id} size={22} colored={true} uid={`hero-${platform.id}`} />
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="kicker" style="margin:0;">{platform.vendor} · {platform.shortName}</span>
+        {platform.badge && <span class="pill accent">{platform.badge}</span>}
+        <span class="pill ok">{platform.delivery}</span>
+      </div>
     </div>
     <h1>{platform.name}</h1>
     <p>{platform.summary}</p>

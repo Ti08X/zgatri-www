@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PlatformLogo from '../components/PlatformLogo.astro';
 import { SITE } from '../data/site';
 ---
 <BaseLayout
@@ -26,10 +27,10 @@ import { SITE } from '../data/site';
     </div>
 
     <div class="grid-2">
-      <article class="card">
+      <article class="card" data-accent="chatgpt">
         <div>
           <div class="card-top">
-            <span class="pill accent">OpenAI</span>
+            <span class="pill ok" style="gap:6px;"><PlatformLogo platform="chatgpt" size={13} uid="help-gpt" />OpenAI</span>
             <span class="domain">/chatgpt/</span>
           </div>
           <h3>ChatGPT Go / Plus / Pro 5x·10x·25x</h3>
@@ -41,10 +42,10 @@ import { SITE } from '../data/site';
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-accent="claude">
         <div>
           <div class="card-top">
-            <span class="pill accent">Anthropic</span>
+            <span class="pill ok" style="gap:6px;"><PlatformLogo platform="claude" size={13} uid="help-claude" />Anthropic</span>
             <span class="domain">/claude/</span>
           </div>
           <h3>Claude Pro / Max 5x / API $100 额度</h3>
@@ -56,10 +57,10 @@ import { SITE } from '../data/site';
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-accent="gemini">
         <div>
           <div class="card-top">
-            <span class="pill accent">Google</span>
+            <span class="pill ok" style="gap:6px;"><PlatformLogo platform="gemini" size={13} colored={true} uid="help-gemini" />Google</span>
             <span class="domain">/gemini/</span>
           </div>
           <h3>Gemini Pro 5TB / Ultra 5x·20x</h3>
@@ -71,10 +72,10 @@ import { SITE } from '../data/site';
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-accent="codex">
         <div>
           <div class="card-top">
-            <span class="pill accent">Developer</span>
+            <span class="pill ok" style="gap:6px;"><PlatformLogo platform="codex" size={13} uid="help-codex" />Developer</span>
             <span class="domain">/codex/</span>
           </div>
           <h3>Codex 美国实体号单次接码</h3>

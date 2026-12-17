@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlatformLogo from '../../components/PlatformLogo.astro';
+import { getProductsByIds } from '../../data/products';
 import { getCollection } from 'astro:content';
 
 const guides = (await getCollection('guides')).sort((a, b) =>
@@ -26,24 +28,34 @@ const guides = (await getCollection('guides')).sort((a, b) =>
   </div>
 
   <div class="grid-2" id="guides-grid">
-    {guides.map((guide) => (
-      <article class="card" data-cat={guide.data.category}>
-        <div>
-          <div class="card-top">
-            <span class:list={['pill', { accent: guide.data.featured }]}>{guide.data.categoryLabel}</span>
-            <span class="domain">{guide.data.updatedDate ?? guide.data.date}</span>
+    {guides.map((guide) => {
+      const relatedPlatforms = guide.data.products?.length ? getProductsByIds(guide.data.products) : [];
+      return (
+        <article class="card" data-cat={guide.data.category}>
+          <div>
+            <div class="card-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class:list={['pill', { accent: guide.data.featured }]}>{guide.data.categoryLabel}</span>
+                {relatedPlatforms.map((p) => (
+                  <span class="sku-platform-ic" data-accent={p.id} title={p.shortName} aria-hidden="true">
+                    <PlatformLogo platform={p.id} size={13} colored={true} uid={`g-${guide.id}-${p.id}`} />
+                  </span>
+                ))}
+              </div>
+              <span class="domain">{guide.data.updatedDate ?? guide.data.date}</span>
+            </div>
+            <h3>
+              <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
+            </h3>
+            <p class="desc">{guide.data.description}</p>
           </div>
-          <h3>
-            <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
-          </h3>
-          <p class="desc">{guide.data.description}</p>
-        </div>
-        <div class="card-foot">
-          <span class="domain">阅读约 {guide.data.readTime}</span>
-          <a href={`/guides/${guide.id}/`} class="go">阅读全文 →</a>
-        </div>
-      </article>
-    ))}
+          <div class="card-foot">
+            <span class="domain">阅读约 {guide.data.readTime}</span>
+            <a href={`/guides/${guide.id}/`} class="go">阅读全文 →</a>
+          </div>
+        </article>
+      );
+    })}
   </div>
 
   <script>
