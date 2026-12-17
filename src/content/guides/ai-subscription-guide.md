@@ -4,8 +4,19 @@ description: 说明个人自助通道与开票通道的区别，以及拿到卡�
 category: tutorial
 categoryLabel: 使用教程
 date: "2026-12-12"
+updatedDate: "2026-12-17"
 readTime: 3 分钟
 featured: true
+products:
+  - chatgpt-plus
+  - gemini-pro
+faqs:
+  - q: "原号自助代订阅需要提供 ChatGPT 登录密码吗？"
+    a: "不需要。自助激活仅使用官方登录后的临时 Session JSON 与卡密，全程不触碰你的密码，激活后保留全部历史聊天记录。"
+  - q: "个人自助和企业开票通道有什么区别？"
+    a: "个人日常自用选 shop.zgatri.com（24 小时自动发卡、不可开票）；需要公司报销或正规发票选 zgatri.trade（支持普票 3% / 专票 4%，1-2 个工作日出票）。"
+  - q: "打开 api/auth/session 页面返回空括号 {} 怎么办？"
+    a: "说明当前浏览器窗口未登录官方账号或会话已过期，先在同一浏览器正常登录官网后再刷新 session 页面即可。"
 ---
 
 ## 先选对通道

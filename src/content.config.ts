@@ -9,8 +9,18 @@ const guides = defineCollection({
     category: z.enum(['tutorial', 'practice', 'pitfall']),
     categoryLabel: z.string(),
     date: z.string(),
+    updatedDate: z.string().optional(),
     readTime: z.string().default('3 分钟'),
-    featured: z.boolean().default(false)
+    featured: z.boolean().default(false),
+    products: z.array(z.string()).optional(),
+    faqs: z
+      .array(
+        z.object({
+          q: z.string(),
+          a: z.string()
+        })
+      )
+      .optional()
   })
 });
 

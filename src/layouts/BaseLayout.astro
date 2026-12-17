@@ -6,15 +6,41 @@ interface Props {
   title?: string;
   description?: string;
   activeNav?: 'services' | 'stack' | 'guides' | 'about';
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
-  activeNav
+  activeNav,
+  ogType = 'website',
+  jsonLd
 } = Astro.props;
 
 const fullTitle = title === SITE.title ? title : `${title} · 逐光`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? `https://${SITE.domain}`).toString();
+
+const baseSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '逐光 · ZGATRI',
+    url: `https://${SITE.domain}`,
+    sameAs: [SITE.links.github, SITE.links.telegram, SITE.links.blog]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '逐光 · zgatri.com',
+    url: `https://${SITE.domain}`,
+    inLanguage: 'zh-CN',
+    description: SITE.description
+  }
+];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -23,12 +49,20 @@ const fullTitle = title === SITE.title ? title : `${title} · 逐光`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
   <meta name="theme-color" content="#f7f4ee" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="逐光 · zgatri.com" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  {allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
 </head>
 <body>
   <header class="site-header">

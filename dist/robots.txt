@@ -1,3 +1,29 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.zgatri.com/sitemap.xml
+
+# Explicitly allow AI search & citation crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+Sitemap: https://zgatri.com/sitemap-index.xml

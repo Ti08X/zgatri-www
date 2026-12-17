@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import { SITE } from '../../data/site';
+import { getProductsByIds } from '../../data/products';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -12,11 +15,53 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
+const relatedProducts = getProductsByIds(guide.data.products);
+const articleUrl = new URL(`/guides/${guide.id}/`, Astro.site ?? `https://${SITE.domain}`).toString();
+
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.data.title,
+    description: guide.data.description,
+    datePublished: guide.data.date,
+    dateModified: guide.data.updatedDate ?? guide.data.date,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: articleUrl,
+    author: {
+      '@type': 'Person',
+      name: '逐光',
+      url: `https://${SITE.domain}/about/`
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: '逐光 · ZGATRI',
+      url: `https://${SITE.domain}`
+    }
+  }
+];
+
+if (guide.data.faqs && guide.data.faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.data.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  });
+}
 ---
 <BaseLayout
   title={guide.data.title}
   description={guide.data.description}
   activeNav="guides"
+  ogType="article"
+  jsonLd={jsonLd}
 >
   <div style="margin-bottom:18px;">
     <a href="/guides/" class="go" style="font-size:13px;">← 返回教程与实操</a>
@@ -25,7 +70,9 @@ const { Content } = await render(guide);
   <div class="page-hero">
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
       <span class="pill accent">{guide.data.categoryLabel}</span>
-      <span class="domain">{guide.data.date} · 阅读约 {guide.data.readTime}</span>
+      <span class="domain">
+        {guide.data.updatedDate ? `更新于 ${guide.data.updatedDate}` : guide.data.date} · 阅读约 {guide.data.readTime}
+      </span>
     </div>
     <h1>{guide.data.title}</h1>
     <p>{guide.data.description}</p>
@@ -34,4 +81,30 @@ const { Content } = await render(guide);
   <article class="prose">
     <Content />
   </article>
+
+  {guide.data.faqs && guide.data.faqs.length > 0 && (
+    <section class="section" style="max-width:780px;">
+      <div class="section-head">
+        <span class="kicker">FAQ · 延伸问答</span>
+        <h2>常见问题速查</h2>
+      </div>
+      <div class="faq-list">
+        {guide.data.faqs.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Quick Access · 相关代订阅卡网直达</span>
+      <h2>省去外卡风控，按需直达对应卡网</h2>
+      <p>本站仅提供实操指引，点击下方卡片直接跳转至自助或可开票卡网下单。</p>
+    </div>
+    <ProductCards items={relatedProducts} compact />
+  </section>
 </BaseLayout>
