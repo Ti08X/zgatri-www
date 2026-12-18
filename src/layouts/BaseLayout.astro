@@ -94,6 +94,14 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
   {allSchemas.map((schema) => (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   ))}
+  <!-- Cloudflare Web Analytics -->
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "ba3bb11a63194b31974d1bc62bd392f5"}'
+  ></script>
+  <!-- End Cloudflare Web Analytics -->
 </head>
 <body data-accent={activeNav}>
   <header class="site-header">
