@@ -13,10 +13,12 @@ export const SITE = {
   }
 } as const;
 
+export const INVOICE_ITEM = '*生产生活服务*技术服务费';
+
 export const SERVICE_COPY = {
   fullRefund: '经核实未成功开通（含卡密未兑换或因渠道原因开通失败）的订单，全额退款，款项原路退回。',
   subscriptionRefund: '原号在订阅周期内发生非违规异常掉订阅，经核实按剩余天数折算退款。因账号自身违规、环境异常等引发的官方封号不在掉订阅保障范围内。',
-  invoice: '可开票通道 zgatri.trade 支持增值税普通发票（3%）与增值税专用发票（4%），开票类目为「技术服务费」。',
+  invoice: `可开票通道 zgatri.trade 支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「${INVOICE_ITEM}」。`,
   invoiceDetails: '提交抬头、税号和收票邮箱（专票另附开户行及账号）后，通常 1–2 个工作日出具电子发票。',
   enterprise: '支持企业对公转账和大批量采购，包括多账号原号代订阅、批量成品号和集中续费。',
 } as const;

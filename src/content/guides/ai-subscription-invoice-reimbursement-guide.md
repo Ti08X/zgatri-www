@@ -1,10 +1,10 @@
 ---
-title: 能开发票的 AI 代充有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）
+title: 能开发票的 AI 代订阅有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）
 description: 海外 AI 官方只给英文收据，开不了国内增值税发票？本文整理 zgatri.trade 可开票通道的 10 个档位、普票 3% / 专票 4% 区别，以及 ChatGPT、Claude、Gemini 订阅开票与公司报销的四步流程。
 category: tutorial
 categoryLabel: 使用教程
 date: "2026-12-17"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 readTime: 5 分钟
 featured: true
 products:
@@ -20,7 +20,7 @@ faqs:
   - q: "个人自助小店 catfk.com/shop/zgatri 可以补开发票吗？"
     a: "不可以。catfk.com/shop/zgatri 和 zgatri.trade 是两套独立结算体系，需要报销发票请务必直接在 zgatri.trade 下单。"
   - q: "可开票通道支持什么类型的发票？税点是多少？"
-    a: "支持增值税普通发票（3%）和增值税专用发票（4%），下单后保留支付截图联系客服即可办理，一般 1–2 个工作日内出票。"
+    a: "支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「*生产生活服务*技术服务费」。下单后保留支付截图联系客服即可办理，一般 1–2 个工作日内出票。"
   - q: "哪些品类目前支持在可开票通道下单？"
     a: "目前已覆盖 ChatGPT Plus / Pro（5x·10x·25x）原号代订阅与 iOS 礼品卡开票版、Gemini Ultra 5x / 20x、Claude API $100 中转额度以及 Codex 接码，共 10 个可开票档位。"
   - q: "能开增值税专用发票吗？需要提供什么资料？"
@@ -33,12 +33,12 @@ faqs:
 
 **直接结论**：OpenAI、Anthropic、Google 官网只给英文收据，开不了国内增值税发票。需报销入账走 zgatri.trade 可开票通道，普票 3% / 专票 4%，1–2 个工作日出票。
 
-## 哪些 AI 代充渠道能开发票？
+## 哪些 AI 订阅渠道能开发票？
 
 国内常见的代充或合租渠道大多无法开具公司认可的中国增值税发票，官网订阅也只提供英文 Receipt。逐光目前有两个独立通道：
 
 - **个人自助小店（catfk.com/shop/zgatri）**：只能用支付宝/微信自助下单，发货快，但**不可开票**，也不支持事后补开。
-- **可开票专用通道（zgatri.trade）**：支持增值税普通发票（3%）与增值税专用发票（4%），覆盖 4 个平台共 10 个档位，适合个人报销、企业采购与团队续费。
+- **可开票专用通道（zgatri.trade）**：支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「`*生产生活服务*技术服务费`」。覆盖 4 个平台共 10 个档位，适合个人报销、企业采购与团队续费。
 
 > 两个卡网账务完全独立，需要发票请在 zgatri.trade 下单。
 
@@ -92,6 +92,7 @@ faqs:
 ## 下一步
 
 - [查看全部可开票档位与开票说明](/invoice/)
+- [查看已脱敏电子发票样张](/invoice/#invoice-sample)
 - [企业批量采购与对公流程](/enterprise/)
 - [ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
 - [Claude 代订阅与 API 额度](/claude/)

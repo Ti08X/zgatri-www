@@ -81,7 +81,7 @@ OpenAI 官方订阅支付只接海外发行的信用卡与对应地区的应用�
 - [支付宝 / 微信充值教程](/pay/alipay/)
 - [查看 ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
 - [六种订阅方式横向对比](/compare/)
-- [能开发票的 AI 代充与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
+- [能开发票的 AI 代订阅与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
 - [企业批量采购与开票流程](/guides/qiye-piliang-caigou-chatgpt-2026/)
 
 > 提示：本站不收款，点击「立即购买」会跳转至独立卡网单品页；参考价、实时价格与库存以卡网页面为准。

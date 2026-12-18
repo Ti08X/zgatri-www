@@ -6,7 +6,7 @@
 
 - **支付方式**：独立卡网支持支付宝、微信扫码付款，24 小时自动发卡密；原号代订阅通过临时 Session 凭证激活，全程免提供官方登录密码。
 - **个人自助代订阅通道（不可开票）**: https://catfk.com/shop/zgatri— 24 小时自助下单、支持支付宝/微信付款、自动发卡密与网页激活指引。
-- **开票**：可开票通道 zgatri.trade 支持增值税普通发票（3%）与增值税专用发票（4%），开票类目为「技术服务费」。提交抬头、税号和收票邮箱（专票另附开户行及账号）后，通常 1–2 个工作日出具电子发票。
+- **开票**：可开票通道 zgatri.trade 支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「`*生产生活服务*技术服务费`」。提交抬头、税号和收票邮箱（专票另附开户行及账号）后，通常 1–2 个工作日出具电子发票。
 - **企业采购**：支持企业对公转账和大批量采购，包括多账号原号代订阅、批量成品号和集中续费。报价与交付请联系下列客服渠道。
 - **客服与企业对接**：[support@zgatri.com](mailto:support@zgatri.com) 或 [Telegram @zgatri](https://t.me/zgatri)。
 - **未成功开通**：经核实未成功开通（含卡密未兑换或因渠道原因开通失败）的订单，全额退款，款项原路退回。
@@ -51,6 +51,6 @@
 - [ChatGPT 成品号能买吗？和原号代订阅差在哪、风险与适合谁（2026）](https://zgatri.com/guides/chatgpt-chengpinhao-neng-mai-ma/): 成品号参考价 ¥75 起与双质保说明，对比原号代订阅的账号归属、开票与风险，给出到手后的换绑与安全建议。
 - [企业批量采购 ChatGPT 怎么买？成品号批量、多账号订阅、对公与专票流程（2026）](https://zgatri.com/guides/qiye-piliang-caigou-chatgpt-2026/): 企业批量成品号、多账号多档位、对公转账与普票 3% / 专票 4% 的四步采购流程与可开票档位参考价。
 - [国内怎么订阅 ChatGPT（2026）：官网、礼品卡、虚拟卡、合租、代充 6 种方式对比](https://zgatri.com/guides/guonei-zenme-dingyue-chatgpt-2026/): 官网不收支付宝微信，横向对比 6 种订阅方式的支付、账号归属、开票与风险，附支付宝/微信三步开通流程。
-- [能开发票的 AI 代充有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/): 10 个可开票档位参考价、普票 3% / 专票 4% 对比与四步报销流程。
+- [能开发票的 AI 代订阅有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/): 10 个可开票档位参考价、普票 3% / 专票 4% 对比与四步报销流程。
 - [AI 会员自助代订阅完整操作指引](https://zgatri.com/guides/ai-subscription-guide/)
 - [海外 AI 账号防风控与分流规则实战](https://zgatri.com/guides/ai-network-routing-pitfalls/)

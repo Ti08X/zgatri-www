@@ -93,6 +93,6 @@ faqs:
 - [查看全部可开票档位与开票说明](/invoice/)
 - [查看 ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
 - [六种订阅方式横向对比](/compare/)
-- [能开发票的 AI 代充与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
+- [能开发票的 AI 代订阅与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
 
 > 提示：zgatri.com 站内不收款、不提供下单表单；点击「立即购买」会跳转至独立卡网单品页，批量采购请通过 Telegram @zgatri 对接。

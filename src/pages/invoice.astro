@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
 import { ALL_SKUS } from '../data/products';
-import { SERVICE_COPY, SITE } from '../data/site';
+import { INVOICE_ITEM, SERVICE_COPY, SITE } from '../data/site';
 
-const updatedDate = '2026-12-17';
+const updatedDate = '2026-12-19';
 
 const invoiceSkus = ALL_SKUS.filter((sku) => Boolean(sku.tradeUrl));
 
@@ -95,7 +95,28 @@ const jsonLd = {
     </div>
   </div>
 
-  <section id="invoice-skus">
+  <section class="section" id="invoice-sample" aria-labelledby="invoice-sample-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <h2 id="invoice-sample-title">真实电子发票样张（已脱敏）</h2>
+      </div>
+    </div>
+    <figure class="invoice-sample">
+      <img
+        src="/images/invoice-sample-redacted.png"
+        alt={`逐光 zgatri.com 电子发票（普通发票）脱敏样张 — 项目名称 ${INVOICE_ITEM}`}
+        width="1600"
+        height="1067"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        客户抬头、销售方主体、税号、发票号码、开票月日、二维码与开票人均已用不透明色块遮盖。样张仅用于展示正规数电票版式及开票项目名称「{INVOICE_ITEM}」。
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="invoice-skus">
     <div class="section-head">
       <div class="section-head-copy">
         <span class="kicker">01 · INVOICEABLE PLANS</span>
@@ -303,3 +324,24 @@ const jsonLd = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .invoice-sample {
+    max-width: 800px;
+    margin: 0;
+  }
+
+  .invoice-sample img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+  }
+
+  .invoice-sample figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
