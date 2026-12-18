@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import { SERVICE_COPY, SITE } from '../data/site';
 ---
 <BaseLayout
   title="服务条款与第三方免责声明"
@@ -18,7 +18,7 @@ import { SITE } from '../data/site';
       zgatri.com（下称“本站”）为独立第三方 AI 订阅教程、前置门槛指引、环境自检工具与分流导航站。本站<strong>不直接收取任何款项</strong>，不提供站内充值或下单表单。
     </p>
     <p>
-      点击本站商品卡片或购买链接后，将在新窗口跳转至独立运营的卡网单品页（个人自助通道 <code>catfk.com/shop/zgatri</code> 或企业可开票通道 <code>zgatri.trade</code>），实际下单、支付结算、自动发卡、开票与售后均以对应卡网商品页公示的实时价格与规则为准。
+      点击本站商品卡片或购买链接后，将在新窗口跳转至独立运营的卡网单品页（个人自助通道 <code>catfk.com/shop/zgatri</code> 或企业可开票通道 <code>zgatri.trade</code>），对应卡网承接实际下单、支付结算、自动发卡与开票，价格以对应商品页为准。
     </p>
 
     <h2>2. 第三方非官方免责声明</h2>
@@ -38,14 +38,18 @@ import { SITE } from '../data/site';
 
     <h2>4. 质保与退款边界</h2>
     <ul>
-      <li>卡密未兑换或因渠道原因导致无法开通的订单，按对应卡网商品页规则支持补发或退款。</li>
-      <li>不同平台官方风控策略存在差异：标明“双质保”的商品按约定保障订阅与封号；Claude、Gemini 等高风控平台原号代订阅通常仅“质保订阅周期不保封号”，具体以卡网单品页说明为准。</li>
-      <li>因用户自行违规使用、共享账号或频繁切换高风险公共节点触发的官方风控封禁，不在渠道质保范围内。</li>
+      <li>{SERVICE_COPY.fullRefund}</li>
+      <li>{SERVICE_COPY.subscriptionRefund}</li>
+      <li>标明「双质保」的成品号按对应商品页约定提供保障。</li>
     </ul>
 
-    <h2>5. 联系方式</h2>
+    <h2>5. 开票与企业采购</h2>
+    <p>{SERVICE_COPY.invoice}{SERVICE_COPY.invoiceDetails}</p>
+    <p>{SERVICE_COPY.enterprise}</p>
+
+    <h2>6. 联系方式</h2>
     <p>
-      如对本条款、企业批量采购或开票事宜有疑问，请通过 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系。
+      如对本条款、企业批量采购或开票事宜有疑问，请通过 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系。
     </p>
   </article>
 </BaseLayout>

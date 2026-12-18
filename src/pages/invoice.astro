@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
 import { ALL_SKUS } from '../data/products';
+import { SERVICE_COPY, SITE } from '../data/site';
 
 const updatedDate = '2026-12-17';
 
@@ -27,15 +28,15 @@ const faqs = [
   },
   {
     q: '个人报销也能开增值税普通发票或专用发票吗？',
-    a: '可以。只要按公司财务要求提供对应的抬头、税号（专票另附开户行、账号、地址电话）和收票邮箱，个人单笔下单也可以开具增值税普通发票（加 3%）或专用发票（加 4%）。'
+    a: `可以。个人单笔订单也适用。${SERVICE_COPY.invoice}${SERVICE_COPY.invoiceDetails}`
   },
   {
     q: '下单后开票需要多久？怎么领取发票？',
-    a: '在 zgatri.trade 下单付款后保留订单号与支付凭证，提交开票抬头与税号信息，通常 1–2 个工作日内会以电子发票形式发送至你预留的邮箱，具体开票细则以 zgatri.trade 商品页说明为准。'
+    a: `在 zgatri.trade 下单付款后请保留订单号与支付凭证。${SERVICE_COPY.invoiceDetails}`
   },
   {
     q: '公司批量采购可以走对公转账再统一开专票吗？',
-    a: '可以。团队多账号采购、批量 ChatGPT 成品号或长期续费需求，支持走对公转账并按需开具增值税普票（3%）或专票（4%），详见企业采购页（/enterprise/）。'
+    a: `${SERVICE_COPY.enterprise}可按需开具普票（3%）或专票（4%），详见企业采购页（/enterprise/）。`
   },
   {
     q: '官方英文账单和国内增值税发票有什么区别？',
@@ -78,7 +79,7 @@ const jsonLd = {
     <div class="direct-answer">
       <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
       <p>
-        OpenAI、Anthropic、Google 官网订阅都不开国内增值税发票，只提供英文收据。需要公司报销或企业入账，请在可开票通道（zgatri.trade）下单，支持普票 3%、专票 4%，1–2 个工作日出电子发票。
+        {SERVICE_COPY.invoice}{SERVICE_COPY.invoiceDetails}
       </p>
     </div>
     <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
@@ -159,7 +160,7 @@ const jsonLd = {
       })}
     </div>
     <p class="price-disclaimer">
-      * 以上为可开票通道参考价，实时价格、库存状态、开票类目与税率细则均以 zgatri.trade 对应商品页最终展示为准。
+      * 以上为可开票通道参考价，实时价格和库存状态均以 zgatri.trade 对应商品页最终展示为准。
     </p>
   </section>
 
@@ -198,7 +199,7 @@ const jsonLd = {
           <span class="kicker" style="display:block;">STEP 03</span>
           <h3>提交抬头与税号信息</h3>
           <p class="desc" style="margin-bottom:0;">
-            按商品页或客服指引提交发票类型（普票 3% / 专票 4%）、公司抬头、纳税人识别号及收票邮箱。
+            通过 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系客服，提交发票类型、抬头、税号及收票邮箱，专票另附开户行及账号。
           </p>
         </div>
       </article>
@@ -239,14 +240,14 @@ const jsonLd = {
             <td><strong>增值税普通发票（普票）</strong></td>
             <td class="cell-yes">加收 3%</td>
             <td>抬头 + 纳税人识别号 + 收票邮箱</td>
-            <td>1–2 个工作日</td>
+            <td>通常 1–2 个工作日</td>
             <td>个人公司报销、小规模纳税人入账</td>
           </tr>
           <tr class="row-hl">
             <td><strong>增值税专用发票（专票）</strong></td>
             <td class="cell-yes">加收 4%</td>
-            <td>抬头 + 税号 + 开户行及账号 + 地址电话</td>
-            <td>1–2 个工作日</td>
+            <td>抬头 + 税号 + 收票邮箱 + 开户行及账号</td>
+            <td>通常 1–2 个工作日</td>
             <td>一般纳税人企业财务抵扣、团队采购</td>
           </tr>
           <tr>
@@ -288,6 +289,7 @@ const jsonLd = {
       <div class="section-head-copy">
         <span class="kicker">04 · FAQ</span>
         <h2>AI 订阅开票与报销常见问题</h2>
+        <p>{SERVICE_COPY.fullRefund}{SERVICE_COPY.subscriptionRefund}详见 <a href="/terms/" class="go">售后条款</a>。</p>
       </div>
       <a href="/pay/alipay/" class="go" style="font-size:13px;">支付宝 / 微信付款教程 →</a>
     </div>

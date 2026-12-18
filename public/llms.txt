@@ -6,8 +6,11 @@
 
 - **支付方式**：独立卡网支持支付宝、微信扫码付款，24 小时自动发卡密；原号代订阅通过临时 Session 凭证激活，全程免提供官方登录密码。
 - **个人自助代订阅通道（不可开票）**: https://catfk.com/shop/zgatri— 24 小时自助下单、支持支付宝/微信付款、自动发卡密与网页激活指引。
-- **企业 / 报销可开票通道**: https://zgatri.trade — 支持增值税普通发票（3%）与增值税专用发票（4%），下单保留支付凭证后 1–2 个工作日出电子发票。
-- **企业 / B 端批量采购**: 支持批量 ChatGPT 成品号、多账号多档位一次性开通、企业集中采购与续费、对公转账及普票 3% / 专票 4%，按需求量通过 Telegram `@zgatri` 沟通报价。
+- **开票**：可开票通道 zgatri.trade 支持增值税普通发票（3%）与增值税专用发票（4%），开票类目为「技术服务费」。提交抬头、税号和收票邮箱（专票另附开户行及账号）后，通常 1–2 个工作日出具电子发票。
+- **企业采购**：支持企业对公转账和大批量采购，包括多账号原号代订阅、批量成品号和集中续费。报价与交付请联系下列客服渠道。
+- **客服与企业对接**：[support@zgatri.com](mailto:support@zgatri.com) 或 [Telegram @zgatri](https://t.me/zgatri)。
+- **未成功开通**：经核实未成功开通（含卡密未兑换或因渠道原因开通失败）的订单，全额退款，款项原路退回。
+- **掉订阅保障**：原号在订阅周期内发生非违规异常掉订阅，经核实按剩余天数折算退款。因账号自身违规、环境异常等引发的官方封号不在掉订阅保障范围内。
 - **平台覆盖**: ChatGPT（10 档）、Claude（3 档）、Gemini（3 档）、Codex 接码（1 档），共 4 平台 17 档。
 
 ## 核心专题落地页（付款 / 开票 / 批量 / 对比）
@@ -38,7 +41,7 @@
 ## 重点攻略文章
 
 - [Gemini Pro / Ultra 怎么开通（2026）？5TB/20TB/30TB 档位对比、关闭付款资料与避坑](https://zgatri.com/guides/gemini-ultra-pro-guonei-kaitong-2026/)
-- [Claude Pro / Max 国内怎么订阅（2026）？KYC 护照要求、封号风险与免封号 API 对比](https://zgatri.com/guides/claude-pro-max-guonei-dingyue-2026/)
+- [Claude Pro / Max 国内怎么订阅（2026）？KYC 护照要求、原号风控与 API 中转对比](https://zgatri.com/guides/claude-pro-max-guonei-dingyue-2026/)
 - [ChatGPT 降智、封号怎么办（2026）？5 个常见原因自查、环境检测与安全续费指南](https://zgatri.com/guides/chatgpt-jiangzhi-fenghao-paicha-2026/)
 - [ChatGPT Session 怎么获取？api/auth/session 复制与报错排查（2026）](https://zgatri.com/guides/chatgpt-session-token-guide/)
 - [Claude Pro / Max 订阅前必看：KYC 护照验证流程与避坑指南](https://zgatri.com/guides/claude-kyc-verification-guide/)

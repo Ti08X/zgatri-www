@@ -24,6 +24,13 @@ const {
 const fullTitle = title.includes('逐光') ? title : `${title} · 逐光`;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site ?? `https://${SITE.domain}`).toString();
 
+const supportContactPoint = {
+  '@type': 'ContactPoint',
+  email: SITE.supportEmail,
+  contactType: 'customer support',
+  availableLanguage: ['zh-CN', 'en']
+};
+
 const baseSchemas: Array<Record<string, unknown>> = [
   {
     '@context': 'https://schema.org',
@@ -31,6 +38,7 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '逐光',
     url: `https://${SITE.domain}`,
     logo: 'https://zgatri.com/favicon.svg',
+    contactPoint: supportContactPoint,
     sameAs: [SITE.links.github, SITE.links.telegram, 'https://github.com/Ti08X/chatgpt-plus-china-guide']
   },
   {
@@ -39,7 +47,8 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '逐光',
     url: `https://${SITE.domain}`,
     inLanguage: 'zh-CN',
-    description: SITE.description
+    description: SITE.description,
+    contactPoint: supportContactPoint
   }
 ];
 
@@ -185,6 +194,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           </p>
           <div class="footer-contact">
             <span>联系客服 / 企业对接：</span>
+            <a href={`mailto:${SITE.supportEmail}`} class="go">{SITE.supportEmail}</a>
             <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">
               Telegram @zgatri ↗
             </a>

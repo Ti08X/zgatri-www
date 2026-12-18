@@ -209,15 +209,15 @@ export const PRODUCTS: PlatformProduct[] = [
     badge: '开发主力',
     startingPrice: '¥100',
     priceUnit: '起',
-    delivery: '原号 KYC 自助 / API 免封号',
+    delivery: '原号 KYC 自助 / API 中转',
     summary:
-      '提供个人原号 Claude Pro / Max 5x 自助代订阅（需先过护照 KYC），以及无需官方账号、无封号风险的 Claude Code $100 中转额度（可开票）。',
-    highlights: ['原号升级不拼车，拒绝共享号', '先过 KYC 再拍不踩雷', '提供无封号风险 API 中转备选'],
+      '提供个人原号 Claude Pro / Max 5x 自助代订阅（需先过护照 KYC），以及无需个人 Claude 官方账号的 Claude Code $100 中转额度（可开票）。',
+    highlights: ['原号升级不拼车，拒绝共享号', '先过 KYC 再拍不踩雷', '提供 API 中转备选'],
     prerequisites: [
       '拍 Claude Pro 或 Max 5x 原号代订阅前，账号必须先完成 KYC（地区选中国大陆并用护照验证），未过 KYC 无法开通。',
       'Anthropic 近期风控较严，原号卡密商品「质保订阅周期不保封号」（遇掉订阅按规则售后，封号不在质保范围）。',
       '日常使用务必固定干净的家宽或独立住宅出口，避免频繁跨区跳 IP。',
-      '如果不想折腾 KYC 或担心封号影响代码开发，推荐直接选择 $100 API 中转额度（¥100，支持开票、免封号）。'
+      '如果不想折腾 KYC 或担心封号影响代码开发，推荐直接选择 $100 API 中转额度（¥100，可开票，无需个人 Claude 官方账号）。'
     ],
     defaultShopUrl: 'https://catfk.com/item/ve83qw',
     defaultTradeUrl: 'https://zgatri.trade/products/Claude-100',
@@ -265,8 +265,8 @@ export const PRODUCTS: PlatformProduct[] = [
         platformId: 'claude',
         name: 'Claude API 中转 $100 额度（满血 CC）',
         tier: 'API $100 额度',
-        badge: '免封号 · 可开票',
-        desc: '面向 Claude Code 与 API 开发场景，支持满血高阶模型按量扣费，无需官方账号 KYC、无封号风险。',
+        badge: '可开票',
+        desc: '面向 Claude Code 与 API 开发场景，支持满血高阶模型按量扣费，无需个人 Claude 官方账号。',
         tradePrice: '¥100',
         tradeUrl: 'https://zgatri.trade/products/Claude-100',
         prerequisite: '本商品为中转站 $100 使用额度，非官方网页 Pro 会员，支持企业报销开票。'

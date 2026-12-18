@@ -72,7 +72,7 @@ import { SITE } from '../data/site';
       <ul class="prereq-list">
         <li><strong>先核对付款账单</strong>：打开支付宝或微信账单，确认商户/商品名称与支付时间，复制对应的商户订单号或交易单号。</li>
         <li><strong>确认走的是哪家卡网</strong>：个人自助单品统一在 <code>catfk.com/shop/zgatri</code>查单，可开票单品统一在 <code>zgatri.trade</code> 查单。</li>
-        <li><strong>人工协助处理</strong>：如果忘记下单邮箱、卡密兑换报错或需要补开发票，请带上支付截图与订单号直接联系 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a>。</li>
+        <li><strong>人工协助处理</strong>：如果忘记下单邮箱、卡密兑换报错或需要补开发票，请带上支付截图与订单号直接联系 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a>。</li>
       </ul>
     </div>
   </section>

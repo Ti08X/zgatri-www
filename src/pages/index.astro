@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCards from '../components/ProductCards.astro';
-import { SITE } from '../data/site';
+import { SERVICE_COPY, SITE } from '../data/site';
 import { ALL_SKUS, PRODUCTS } from '../data/products';
 import { getCollection } from 'astro:content';
 
@@ -76,7 +76,7 @@ const homeFaqs = [
   },
   {
     q: '能开增值税发票吗？税点和出票时间怎么算？',
-    a: '可以。需要公司报销或企业采购请走开票通道 zgatri.trade，支持增值税普通发票（3%）与增值税专用发票（4%），下单后保留支付截图联系开票，通常 1–2 个工作日出票；个人自助站 catfk.com/shop/zgatri 不可开票。'
+    a: `${SERVICE_COPY.invoice}${SERVICE_COPY.invoiceDetails}个人自助站 catfk.com/shop/zgatri 不可开票。`
   },
   {
     q: '原号代订阅需要提供账号密码吗？',
@@ -84,7 +84,7 @@ const homeFaqs = [
   },
   {
     q: '企业批量采购或多账号长期续费可以谈吗？',
-    a: '可以。团队、工作室或公司有批量 ChatGPT 成品号、多账号多档位一次性开通、对公转账、长期续费或开具增值税普票（3%）/ 专票（4%）的需求，可先查看企业批量采购说明（/enterprise/），或直接通过 Telegram（@zgatri）按需求量沟通方案。'
+    a: `${SERVICE_COPY.enterprise}请通过客服邮箱 ${SITE.supportEmail} 或 Telegram @zgatri 对接报价与交付。`
   },
   {
     q: '付款后多久到账？需要等人工值守吗？',
@@ -92,7 +92,7 @@ const homeFaqs = [
   },
   {
     q: '质保和退款边界是什么？',
-    a: '所有单品页均明示质保边界：未兑换或开通失败按规则处理或退款；ChatGPT 原号月卡与双质保成品号按对应商品页周期质保；Claude、Gemini 等官方风控较严的平台通常「质保订阅周期不保封号」。下单前请先核对前置条件。'
+    a: `${SERVICE_COPY.fullRefund}${SERVICE_COPY.subscriptionRefund}标明「双质保」的成品号按对应商品页约定提供保障。`
   },
   {
     q: 'zgatri.com 和两个卡网是什么关系？',
@@ -174,7 +174,8 @@ const jsonLd = {
 
     <div class="trust-bar" aria-label="服务保障">
       <span class="trust-chip">不收密码 · Session 安全授权</span>
-      <span class="trust-chip">支持企业对公可开发票（3% / 4%）</span>
+      <span class="trust-chip">未成功开通 · 经核实全额退款</span>
+      <span class="trust-chip">非违规异常掉订阅 · 核实后按剩余天数退款</span>
       <span class="trust-chip">跳卡网支付宝 / 微信付款 · 站内不收款</span>
       <span class="trust-chip">站内配套防封与实操文档</span>
     </div>
@@ -186,8 +187,9 @@ const jsonLd = {
           <span class="pill accent">zgatri.trade</span>
         </h3>
         <p>
-          需要公司报销凭证、团队多账号批量采购或正规增值税发票？走专属开票通道下单，支持普票（3%）与专票（4%），保留支付截图 1–2 个工作日出票；批量需求也可直接联系 Telegram @zgatri 对接。
+          {SERVICE_COPY.invoice}{SERVICE_COPY.invoiceDetails}
         </p>
+        <p>{SERVICE_COPY.enterprise}报价与交付请联系 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a>。</p>
       </div>
       <div class="wide-right">
         <div class="wide-meta">

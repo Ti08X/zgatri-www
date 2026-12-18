@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
-import { SITE } from '../data/site';
+import { SERVICE_COPY, SITE } from '../data/site';
 ---
 <BaseLayout
   title="帮助中心 · 选档、付款、激活与开票全流程"
@@ -215,11 +215,12 @@ import { SITE } from '../data/site';
       <article class="card">
         <div>
           <span class="kicker">INVOICE</span>
-          <h3>普票 3% / 专票 4%，1–2 个工作日出票</h3>
+          <h3>开票类目为「技术服务费」</h3>
+          <p class="desc">{SERVICE_COPY.invoice}</p>
           <p class="desc">
             1. 前往 <a href={SITE.links.trade} target="_blank" rel="noopener noreferrer" class="go">zgatri.trade ↗</a> 选择对应可开票单品完成付款。<br />
             2. 保存支付成功截图与订单号。<br />
-            3. 联系客服提供发票抬头、税号（专票附开户行与账号）及收票邮箱，通常 1–2 个工作日内发电子发票。
+            3. {SERVICE_COPY.invoiceDetails}
           </p>
         </div>
       </article>
@@ -229,12 +230,11 @@ import { SITE } from '../data/site';
           <span class="kicker">ENTERPRISE</span>
           <h3>企业多账号 / 批量采购对接</h3>
           <p class="desc">
-            团队、工作室或公司需要批量采购多平台会员、组合配置或按月统一续费开票，可直接通过 Telegram 联系沟通需求与交付安排。
+            {SERVICE_COPY.enterprise}请联系客服对接报价与交付。
           </p>
         </div>
         <div class="card-foot">
-          <span class="domain">一对一沟通</span>
-          <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a>
+          <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a>
         </div>
       </article>
     </div>
@@ -245,9 +245,9 @@ import { SITE } from '../data/site';
       <span class="kicker">05 · 售后与质保边界</span>
       <h3>把能保和不能保的边界提前写清楚</h3>
       <ul class="prereq-list">
-        <li><strong>未兑换 / 开通失败</strong>：卡密未兑换或因渠道原因开通失败，按对应商品页规则处理补发或退款。</li>
+        <li><strong>未兑换 / 开通失败</strong>：{SERVICE_COPY.fullRefund}</li>
         <li><strong>ChatGPT 原号与成品号</strong>：原号月卡按商品页约定质保 30 天订阅周期；标明「双质保」的成品号按商品页约定保订阅与封号。</li>
-        <li><strong>Claude / Gemini 原号风控边界</strong>：Anthropic 与 Google 近期风控较严，原号商品通常「质保订阅周期不保封号」，请务必使用干净固定节点并先完成前置操作；如介意风控，Claude 开发场景建议选 $100 API 中转额度。</li>
+        <li><strong>掉订阅保障</strong>：{SERVICE_COPY.subscriptionRefund}</li>
         <li><strong>前置条件未满足</strong>：下单前请先确认账号无在途订阅、已过 KYC 或已关闭旧付款资料，避免卡单耽误时间。</li>
       </ul>
     </div>

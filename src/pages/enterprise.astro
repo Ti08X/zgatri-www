@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
-import { SITE } from '../data/site';
+import { SERVICE_COPY, SITE } from '../data/site';
 import { ALL_SKUS } from '../data/products';
 
 const updatedDate = '2026-12-17';
@@ -27,11 +27,11 @@ function getPriceUnit(id: string): string {
 const faqs = [
   {
     q: '企业批量采购最少多少起订？有阶梯折扣吗？',
-    a: '不设僵硬门槛，具体起订数量与组合报价按实际需求量（平台、档位、采购数量及是否长期续费）沟通确认。直接联系 Telegram @zgatri 说明需求即可获取方案。'
+    a: `具体起订数量与组合报价按平台、档位、采购数量与续费周期沟通确认。请联系 ${SITE.supportEmail} 或 Telegram @zgatri 获取方案。`
   },
   {
     q: '企业采购能开增值税专用发票吗？税点怎么算？',
-    a: '可以。支持增值税普通发票（3%）与增值税专用发票（4%），下单或对公结算确认后通常 1–2 个工作日内出具电子发票，具体细则以对接确认及 zgatri.trade 说明为准。'
+    a: `${SERVICE_COPY.invoice}${SERVICE_COPY.invoiceDetails}`
   },
   {
     q: '批量 ChatGPT 成品号怎么交付？质保多久？',
@@ -82,13 +82,14 @@ const jsonLd = {
     <div class="direct-answer">
       <span class="direct-answer-label">DIRECT ANSWER · 一句话直答</span>
       <p>
-        团队需要批量 ChatGPT 成品号、一次性开通多个 AI 会员或企业集中采购续费？可直接联系沟通方案：支持多账号多档位、对公转账、增值税普票 3% / 专票 4%，按需求量报价，站内不收款。
+        {SERVICE_COPY.enterprise}可按平台、档位、数量和周期对接报价与交付。
       </p>
     </div>
     <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
       <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
         联系洽谈（Telegram @zgatri）↗
       </a>
+      <a href={`mailto:${SITE.supportEmail}`} class="btn btn-secondary">{SITE.supportEmail}</a>
       <a href="/invoice/" class="btn btn-secondary">
         查看全部可开票商品 →
       </a>
@@ -170,7 +171,7 @@ const jsonLd = {
           <span class="kicker" style="display:block;">STEP 01</span>
           <h3>联系说明采购需求</h3>
           <p class="desc" style="margin-bottom:0;">
-            通过 Telegram @zgatri 说明平台、档位、数量、交付形态（原号/成品号/API）及开票与对公需求。
+            通过 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 说明平台、档位、数量、交付形态（原号/成品号/API）及开票与对公需求。
           </p>
         </div>
       </article>
@@ -200,7 +201,7 @@ const jsonLd = {
           <span class="kicker" style="display:block;">STEP 04</span>
           <h3>批量交付与开具发票</h3>
           <p class="desc" style="margin-bottom:0;">
-            按约定完成账号/卡密/额度交付与专人售后对接，并在 1–2 个工作日内出具普票（3%）或专票（4%）。
+            按约定完成账号、卡密或额度交付。{SERVICE_COPY.invoice}{SERVICE_COPY.invoiceDetails}
           </p>
         </div>
       </article>
@@ -228,7 +229,7 @@ const jsonLd = {
           <tr>
             <td><strong>下单入口</strong></td>
             <td>卡网单品页自助下单</td>
-            <td class="cell-yes">Telegram @zgatri 方案对接，或 zgatri.trade 下单</td>
+            <td class="cell-yes">邮件或 Telegram 方案对接，或 zgatri.trade 下单</td>
           </tr>
           <tr>
             <td><strong>采购数量与起订</strong></td>
@@ -312,7 +313,6 @@ const jsonLd = {
       <div>
         <h3>
           准备好了？直接联系洽谈团队方案
-          <span class="pill accent">Telegram @zgatri</span>
         </h3>
         <p>
           留言时附上「平台 + 档位 + 数量 + 普票/专票 + 是否需要对公」，可最快获得准确报价与交付安排；小额自测也可直接进可开票通道下单。
@@ -322,6 +322,7 @@ const jsonLd = {
         <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-white">
           Telegram @zgatri 洽谈 ↗
         </a>
+        <a href={`mailto:${SITE.supportEmail}`} class="btn btn-secondary">{SITE.supportEmail}</a>
         <a href="/invoice/" class="btn btn-secondary">
           看开票细则 →
         </a>
@@ -334,6 +335,7 @@ const jsonLd = {
       <div class="section-head-copy">
         <span class="kicker">05 · FAQ</span>
         <h2>企业采购与批量合作常见问题</h2>
+        <p>{SERVICE_COPY.fullRefund}{SERVICE_COPY.subscriptionRefund}详见 <a href="/terms/" class="go">售后条款</a>。</p>
       </div>
       <a href="/compare/" class="go" style="font-size:13px;">看六种充值渠道对比 →</a>
     </div>

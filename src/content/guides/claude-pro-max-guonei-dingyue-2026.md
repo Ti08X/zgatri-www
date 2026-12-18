@@ -1,5 +1,5 @@
 ---
-title: Claude Pro / Max 国内怎么订阅（2026）？KYC 护照要求、封号风险与免封号 API 对比
+title: Claude Pro / Max 国内怎么订阅（2026）？KYC 护照要求、原号风控与 API 中转对比
 description: 对比 Claude Pro、Max 5x 原号代订阅与 Claude Code API 额度，说明护照 KYC、订阅质保、参考价和开票条件。
 category: tutorial
 categoryLabel: 使用教程
