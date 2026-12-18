@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 ---
 <BaseLayout
   title="订单查询说明 · 双卡网查单入口"
-  description="zgatri.com 站内不收款、不保存订单数据；付款记录、卡密与订单状态请前往下单对应的独立卡网（shop.zgatri.com 或 zgatri.trade）查询。"
+  description="zgatri.com 站内不收款、不保存订单数据；付款记录、卡密与订单状态请前往下单对应的独立卡网（catfk.com/shop/zgatri 或 zgatri.trade）查询。"
   activeNav="order"
 >
   <div class="page-hero">
@@ -29,17 +29,17 @@ import { SITE } from '../data/site';
         <div>
           <div class="card-top">
             <span class="pill accent">个人自助通道</span>
-            <span class="domain">shop.zgatri.com</span>
+            <span class="domain">catfk.com/shop/zgatri</span>
           </div>
           <h3>逐光自助小店查单</h3>
           <p class="desc">
-            适用于通过个人自助单品（catfk / shop.zgatri.com）下单的用户。进入网站后点击顶部「订单查询」，输入下单时填写的联系方式/邮箱或支付单号即可重新查看卡密与激活网址。
+            适用于通过个人自助单品（catfk.com/shop/zgatri）下单的用户。进入网站后点击顶部「订单查询」，输入下单时填写的联系方式/邮箱或支付单号即可重新查看卡密与激活网址。
           </p>
         </div>
         <div class="card-foot">
           <span class="domain">24h 自助发卡 · 不可开票</span>
           <a href={SITE.links.shop} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            前往 shop.zgatri.com 查单 ↗
+            前往 catfk.com/shop/zgatri 查单 ↗
           </a>
         </div>
       </article>
@@ -71,7 +71,7 @@ import { SITE } from '../data/site';
       <h3>按这三步快速定位</h3>
       <ul class="prereq-list">
         <li><strong>先核对付款账单</strong>：打开支付宝或微信账单，确认商户/商品名称与支付时间，复制对应的商户订单号或交易单号。</li>
-        <li><strong>确认走的是哪家卡网</strong>：个人自助单品统一在 <code>shop.zgatri.com</code>（catfk）查单，可开票单品统一在 <code>zgatri.trade</code> 查单。</li>
+        <li><strong>确认走的是哪家卡网</strong>：个人自助单品统一在 <code>catfk.com/shop/zgatri</code>查单，可开票单品统一在 <code>zgatri.trade</code> 查单。</li>
         <li><strong>人工协助处理</strong>：如果忘记下单邮箱、卡密兑换报错或需要补开发票，请带上支付截图与订单号直接联系 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri ↗</a>。</li>
       </ul>
     </div>

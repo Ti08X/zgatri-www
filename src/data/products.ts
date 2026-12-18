@@ -64,6 +64,7 @@ export const PRODUCTS: PlatformProduct[] = [
     defaultShopUrl: 'https://catfk.com/item/2kpxaj',
     defaultTradeUrl: 'https://zgatri.trade/products/chatgpt-plus',
     guideSlugs: [
+      'chatgpt-jiangzhi-fenghao-paicha-2026',
       'chatgpt-session-token-guide',
       'ai-subscription-guide',
       'ai-subscription-invoice-reimbursement-guide'
@@ -79,7 +80,7 @@ export const PRODUCTS: PlatformProduct[] = [
       },
       {
         q: '个人自助站和可开票通道价格有什么区别？',
-        a: '两个卡网独立结算：shop.zgatri.com 面向个人快速自助（不可开票），zgatri.trade 支持企业采购与个人报销开票（普票 3% / 专票 4%），实时价与库存以对应商品页为准。'
+        a: '两个卡网独立结算：catfk.com/shop/zgatri 面向个人快速自助（不可开票），zgatri.trade 支持企业采购与个人报销开票（普票 3% / 专票 4%），实时价与库存以对应商品页为准。'
       }
     ],
     skus: [
@@ -221,6 +222,7 @@ export const PRODUCTS: PlatformProduct[] = [
     defaultShopUrl: 'https://catfk.com/item/ve83qw',
     defaultTradeUrl: 'https://zgatri.trade/products/Claude-100',
     guideSlugs: [
+      'claude-pro-max-guonei-dingyue-2026',
       'claude-kyc-verification-guide',
       'ai-network-routing-pitfalls',
       'ai-subscription-invoice-reimbursement-guide'
@@ -294,6 +296,7 @@ export const PRODUCTS: PlatformProduct[] = [
     defaultShopUrl: 'https://catfk.com/item/vwqegm',
     defaultTradeUrl: 'https://zgatri.trade/products/gemini-ultra-5x-ios',
     guideSlugs: [
+      'gemini-ultra-pro-guonei-kaitong-2026',
       'gemini-close-payments-profile-guide',
       'ai-network-routing-pitfalls',
       'ai-subscription-invoice-reimbursement-guide'
