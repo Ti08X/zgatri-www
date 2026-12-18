@@ -41,6 +41,10 @@
 - [Claude Pro / Max 订阅前必看：KYC 护照验证流程与避坑指南](https://zgatri.com/guides/claude-kyc-verification-guide/)
 - [开通 Gemini Pro / Ultra 前必做：关闭 Google 付款资料与退出家庭组教程](https://zgatri.com/guides/gemini-close-payments-profile-guide/)
 - [Codex 收不到短信验证码怎么办？美国实体号单次接码实操](https://zgatri.com/guides/codex-sms-verification-guide/)
-- [ChatGPT / Claude / Gemini 订阅怎么开发票与公司报销？（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/)
+- [2026 国内 ChatGPT Plus 代充怎么选？价格区间、Session 安全与 6 条避坑标准](https://zgatri.com/guides/chatgpt-daichong-zenme-xuan-2026/): 没有官方认证的第三方代充，用价格参考表、六种方式对比与 6 条避坑标准说明如何选平台，含代充违法与封号风险边界。
+- [ChatGPT 成品号能买吗？和原号代订阅差在哪、风险与适合谁（2026）](https://zgatri.com/guides/chatgpt-chengpinhao-neng-mai-ma/): 成品号参考价 ¥75 起与双质保说明，对比原号代订阅的账号归属、开票与风险，给出到手后的换绑与安全建议。
+- [企业批量采购 ChatGPT 怎么买？成品号批量、多账号订阅、对公与专票流程（2026）](https://zgatri.com/guides/qiye-piliang-caigou-chatgpt-2026/): 企业批量成品号、多账号多档位、对公转账与普票 3% / 专票 4% 的四步采购流程与可开票档位参考价。
+- [国内怎么订阅 ChatGPT（2026）：官网、礼品卡、虚拟卡、合租、代充 6 种方式对比](https://zgatri.com/guides/guonei-zenme-dingyue-chatgpt-2026/): 官网不收支付宝微信，横向对比 6 种订阅方式的支付、账号归属、开票与风险，附支付宝/微信三步开通流程。
+- [能开发票的 AI 代充有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/): 10 个可开票档位参考价、普票 3% / 专票 4% 对比与四步报销流程。
 - [AI 会员自助代订阅完整操作指引](https://zgatri.com/guides/ai-subscription-guide/)
 - [海外 AI 账号防风控与分流规则实战](https://zgatri.com/guides/ai-network-routing-pitfalls/)
