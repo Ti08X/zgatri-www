@@ -282,6 +282,47 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
         });
       }
     })();
+
+    (function () {
+      const endpoint = 'https://o.zgatri.com/e';
+
+      function trackOutbound(e) {
+        try {
+          if (e.type === 'auxclick' && e.button !== 1) return;
+          const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!link) return;
+
+          const href = link.getAttribute('href');
+          const url = new URL(href, document.baseURI);
+          let to_host = url.host;
+          let to_path = url.pathname || '/';
+          let channel;
+          if (href.startsWith('mailto:')) {
+            channel = 'email';
+            to_host = 'mailto';
+            to_path = href.slice(7).split('?')[0];
+          } else if (to_host === 'zgatri.trade' || to_host === 'www.zgatri.trade') {
+            channel = 'trade';
+          } else if (to_host === 'catfk.com' || to_host === 'www.catfk.com' || to_host === 'shop.zgatri.com') {
+            channel = 'shop';
+          } else if (to_host === 't.me') {
+            channel = 'telegram';
+          } else {
+            return;
+          }
+
+          const text = link.textContent.replace(/\s+/g, ' ').trim();
+          const label = (text || link.getAttribute('aria-label') || link.getAttribute('title') || '')
+            .replace(/\s+/g, ' ').trim().slice(0, 64);
+          const payload = JSON.stringify({ channel, from_path: location.pathname, to_host, to_path, label });
+          if (navigator.sendBeacon && navigator.sendBeacon(endpoint, payload)) return;
+          fetch(endpoint, { method: 'POST', body: payload, mode: 'no-cors', keepalive: true }).catch(() => {});
+        } catch (e) {}
+      }
+
+      document.addEventListener('click', trackOutbound, { passive: true });
+      document.addEventListener('auxclick', trackOutbound, { passive: true });
+    })();
   </script>
 </body>
 </html>
