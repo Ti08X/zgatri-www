@@ -1,6 +1,6 @@
 ---
-title: ChatGPT Session 怎么获取？api/auth/session 复制与报错排查（2026）
-description: 详解 ChatGPT 原号自助代订阅为什么不用交出密码、如何三步复制 chatgpt.com/api/auth/session 凭证，以及返回空括号 {} 和 iOS 过期等待等常见卡点排查。
+title: api/auth/session 安全吗？ChatGPT 充值代码获取、风险与报错排查（2026）
+description: 让你复制 chatgpt.com/api/auth/session 一大串代码安全吗？会泄露密码吗？一文讲清 Session 凭证权限、风险边界、正确复制与返回 {} 排查，并附免人工发码的自助原号代订阅入口。
 category: tutorial
 categoryLabel: 使用教程
 date: "2026-12-17"
