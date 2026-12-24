@@ -129,7 +129,7 @@ export const PRODUCTS: PlatformProduct[] = [
         tier: 'Pro 5x · 100 档',
         desc: '适合重度研究与开发入门，比 Plus 提供更高额度与算力上限，自助发卡密或走开票通道均可。',
         shopPrice: '¥680',
-        shopUrl: 'https://catfk.com/item/7d6gkw',
+        shopUrl: 'https://catfk.com/item/80la44',
         tradePrice: '¥690',
         tradeUrl: 'https://zgatri.trade/products/chatgpt-pro-5x-chile',
         prerequisite: '仅限无未到期订阅的 Free 账号，不建议新注册空号直接拍 Pro。'
