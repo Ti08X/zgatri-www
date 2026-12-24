@@ -40,4 +40,4 @@ Pro 和 Max 5x 的质保覆盖约定的订阅周期，官方封号不在质保�
 
 API 中转使用独立额度，支持 Claude Code，不依赖你的个人 Claude 官方账号，因此没有这类官方账号封号导致额度中断的风险。额度按调用消耗扣费，网关可用性与售后按商品页约定执行。要用 Claude 网页会员功能，请选择 Pro 或 Max。
 
-需要报销时，通过 [zgatri.trade](https://zgatri.trade/products/Claude-100) 下单并保留支付凭证。支持增值税普票 3% 或专票 4%，办理步骤见[开票说明](/invoice/)。
+需要报销时，可购买[Claude API 满血中转 $100 额度（¥100）](https://zgatri.trade/products/Claude-100)并保留支付凭证。这是 API 用量额度，非 Claude Pro/Max 官方会员订阅。支持增值税普票 3% 或专票 4%，办理步骤见[开票说明](/invoice/)。

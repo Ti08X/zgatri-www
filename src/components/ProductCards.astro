@@ -57,7 +57,7 @@ const iconClass: Record<PlatformProduct['iconKey'], string> = {
               </a>
               {item.defaultTradeUrl ? (
                 <a href={item.defaultTradeUrl} target="_blank" rel="noopener noreferrer">
-                  立即购买（可开票）
+                  {item.defaultTradeLabel ?? '立即购买（可开票）'}
                 </a>
               ) : (
                 <span>仅个人自助</span>

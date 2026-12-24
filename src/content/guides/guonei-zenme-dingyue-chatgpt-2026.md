@@ -14,7 +14,6 @@ skus:
   - chatgpt-plus-ios
   - chatgpt-pro-5x
   - chatgpt-pro-10x
-  - chatgpt-plus-ready-1m
 faqs:
   - q: "国内怎么订阅 ChatGPT？"
     a: "ChatGPT 官网没有大陆入口，也不支持支付宝或微信。常见做法有 6 种：官网直付、虚拟卡、礼品卡、合租、个人自助代订阅与可开票通道代订阅。想用支付宝/微信并保留自己的账号，可在卡网选档后按 Session 教程激活，Plus 月卡参考价 ¥125/月。"
@@ -23,9 +22,9 @@ faqs:
   - q: "ChatGPT Plus 怎么购买？"
     a: "确认账号当前没有未到期订阅，准备好支付宝或微信，进入 /chatgpt/ 选择 Plus 月卡（个人自助参考价 ¥125，可开票 ¥135），跳转卡网付款后拿到卡密，复制 chatgpt.com/api/auth/session 的 JSON 按教程激活即可，全程无需提供密码。"
   - q: "ChatGPT Go / Plus / Pro 怎么选？"
-    a: "轻度使用选 Go（参考价 ¥50/月）；日常写作与资料整理选 Plus（¥125–¥135/月）；高频编程与长任务按预算选 Pro 5x（¥680–¥690）、Pro 10x（¥1280）或 Pro 25x（¥3250–¥3400）。"
+    a: "轻度使用选 Go（参考价 ¥50/月）；日常写作与资料整理选 Plus（¥125–¥135/月）；高频编程与长任务按预算选 Pro 5x（¥680–¥690）、个人自助 Pro 10x（¥1,280）或 Pro 25x（¥3,250）；可开票通道还有 Pro 20x（¥1,280）与 Pro 50x（¥3,400）。"
   - q: "没有海外手机号和信用卡能订阅 ChatGPT 吗？"
-    a: "可以。原号代订阅不需要海外信用卡，也不需要另注册账号；如果完全没有 OpenAI 账号，可以先买 1 个月双质保成品号（参考价 ¥75），或自行注册后走原号代订阅。"
+    a: "可以。原号代订阅不需要海外信用卡，也不需要另注册账号；如果还没有 OpenAI 账号，可以先注册再走原号代订阅。"
   - q: "订阅 ChatGPT 后能开发票报销吗？"
     a: "可以，但需要走可开票通道 zgatri.trade：支持增值税普通发票（3%）与专用发票（4%），保留支付截图与订单号，通常 1–2 个工作日出票；catfk.com/shop/zgatri 个人自助通道不可开票。"
 ---
@@ -67,19 +66,20 @@ OpenAI 官方订阅支付只接海外发行的信用卡与对应地区的应用�
 | 档位 | 个人自助参考价 | 可开票参考价 |
 | --- | --- | --- |
 | ChatGPT Go 月卡 | ¥50 | — |
-| ChatGPT Plus 月卡（原号） | ¥125 | ¥135 |
-| ChatGPT Plus 月卡（iOS 礼品卡开票版） | — | ¥150 |
+| ChatGPT Plus 月卡 · 菲区 | ¥125 | ¥135 |
+| ChatGPT Plus 美区 iOS 礼品卡 | — | ¥150 |
 | ChatGPT Pro 5x（官方 Pro 100 档） | ¥680 | ¥690 |
-| ChatGPT Pro 10x（官方 Pro 200 档） | ¥1280 | ¥1280 |
-| ChatGPT Pro 25x（官方 Pro 500 档） | ¥3250 | ¥3400 |
-| ChatGPT Plus 成品号（1 个月） | ¥75 | — |
+| ChatGPT Pro 10x（官方 Pro 200 档） | ¥1,280 | — |
+| ChatGPT Pro 25x（官方 Pro 500 档） | ¥3,250 | — |
+| ChatGPT Pro 20x（菲区新开/升级，$200/月） | — | ¥1,280 |
+| ChatGPT Pro 50x（智利，仅限 Free 号，$500/月） | — | ¥3,400 |
 
 以上为参考价，实时价格与库存以卡网商品页为准；本站不收款，仅提供教程与跳转。
 
 ## 下一步
 
 - [支付宝 / 微信充值教程](/pay/alipay/)
-- [查看 ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
+- [查看 ChatGPT 全部在售档位](/chatgpt/)
 - [六种订阅方式横向对比](/compare/)
 - [能开发票的 AI 代订阅与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
 - [企业批量采购与开票流程](/guides/qiye-piliang-caigou-chatgpt-2026/)

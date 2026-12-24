@@ -22,7 +22,7 @@ faqs:
   - q: "可开票通道支持什么类型的发票？税点是多少？"
     a: "支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「*生产生活服务*技术服务费」。下单后保留支付截图联系客服即可办理，一般 1–2 个工作日内出票。"
   - q: "哪些品类目前支持在可开票通道下单？"
-    a: "目前已覆盖 ChatGPT Plus / Pro（5x·10x·25x）原号代订阅与 iOS 礼品卡开票版、Gemini Ultra 5x / 20x、Claude API $100 中转额度以及 Codex 接码，共 10 个可开票档位。"
+    a: "目前已覆盖 ChatGPT Plus / Pro（5x·20x·50x）原号代订阅与 iOS 礼品卡开票版、Gemini Ultra 5x / 20x、Claude API $100 中转额度以及 Codex 接码，共 10 个可开票档位。"
   - q: "能开增值税专用发票吗？需要提供什么资料？"
     a: "可以。专用发票（4%）需要提供公司抬头、税号、开户行、账号、地址电话与接收邮箱；普通发票（3%）只需抬头、税号与接收邮箱。资料齐全后通常 1–2 个工作日出电子发票。"
   - q: "公司可以走对公转账吗？"
@@ -35,7 +35,7 @@ faqs:
 
 ## 哪些 AI 订阅渠道能开发票？
 
-国内常见的代充或合租渠道大多无法开具公司认可的中国增值税发票，官网订阅也只提供英文 Receipt。逐光目前有两个独立通道：
+国内常见的代订阅或合租渠道大多无法开具公司认可的中国增值税发票，官网订阅也只提供英文 Receipt。逐光目前有两个独立通道：
 
 - **个人自助小店（catfk.com/shop/zgatri）**：只能用支付宝/微信自助下单，发货快，但**不可开票**，也不支持事后补开。
 - **可开票专用通道（zgatri.trade）**：支持增值税电子普通发票（3%）与电子专用发票（4%），开票项目名称为「`*生产生活服务*技术服务费`」。覆盖 4 个平台共 10 个档位，适合个人报销、企业采购与团队续费。
@@ -58,18 +58,18 @@ faqs:
 
 | 平台 | 档位 | 可开票参考价（zgatri.trade） |
 | --- | --- | --- |
-| ChatGPT | Plus 月卡（原号菲区） | ¥135 |
-| ChatGPT | Plus 月卡（iOS 礼品卡开票版） | ¥150 |
+| ChatGPT | Plus 月卡 · 菲区 | ¥135 |
+| ChatGPT | Plus 美区 iOS 礼品卡 | ¥150 |
 | ChatGPT | Pro 5x（官方 Pro 100 档） | ¥690 |
 | ChatGPT | Pro 5x（iOS 礼品卡开票版） | ¥700 |
-| ChatGPT | Pro 10x（官方 Pro 200 档） | ¥1280 |
-| ChatGPT | Pro 25x（官方 Pro 500 档） | ¥3400 |
-| Claude | API 中转 $100 额度（满血 CC） | ¥100 |
+| ChatGPT | Pro 20x（菲区新开/升级，$200/月） | ¥1,280 |
+| ChatGPT | Pro 50x（智利，仅限 Free 号，$500/月） | ¥3,400 |
+| Claude | API 满血中转 $100 额度（非 Pro/Max 官方会员） | ¥100 |
 | Gemini | Ultra 5x + 20TB 云空间 | ¥800 |
 | Gemini | Ultra 20x + 30TB 云空间 | ¥1500 |
 | Codex | 美国实体号单次接码 | ¥6 |
 
-以上为参考价，实时价格与库存以 zgatri.trade 商品页为准；完整可开票清单见 [开票专页](/invoice/)。ChatGPT 成品号目前只在个人自助店提供、不可开票；Claude 原号 Pro / Max 5x 同样不在可开票单品内，若需开票可改选 Claude API $100 额度。
+以上为参考价，实时价格与库存以 zgatri.trade 商品页为准；完整可开票清单见 [开票专页](/invoice/)。原有个人自助成品号已下架；Claude 原号 Pro / Max 5x 同样不在可开票单品内，若需开票可改选 Claude API $100 额度。
 
 ## 个人自助店和可开票通道有什么区别？
 
@@ -77,7 +77,7 @@ faqs:
 | --- | --- | --- |
 | 适用人群 | 个人自用，图方便最快开通 | 企业采购、工作室、个人公司报销 |
 | 发票支持 | **不可开票** | **普票 3% / 专票 4%** |
-| 覆盖商品 | Go / Plus / Pro、Claude Pro/Max、Gemini Pro/Ultra、成品号、接码 | ChatGPT Plus/Pro（含 iOS 通道）、Gemini Ultra 5x/20x、Claude API $100、Codex 接码（共 10 档） |
+| 覆盖商品 | Go / Plus / Pro、Claude Pro/Max、Gemini Pro/Ultra、接码 | ChatGPT Plus/Pro（含 iOS 通道）、Gemini Ultra 5x/20x、Claude API $100、Codex 接码（共 10 档） |
 | 出票时效 | — | 保留支付截图联系客服，1–2 个工作日内出票 |
 
 ## 四步怎么拿到发票并完成报销？
@@ -94,7 +94,7 @@ faqs:
 - [查看全部可开票档位与开票说明](/invoice/)
 - [查看已脱敏电子发票样张](/invoice/#invoice-sample)
 - [企业批量采购与对公流程](/enterprise/)
-- [ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
+- [ChatGPT 全部在售档位](/chatgpt/)
 - [Claude 代订阅与 API 额度](/claude/)
 - [Gemini 代订阅与云空间](/gemini/)
 - [六种订阅方式横向对比](/compare/)

@@ -13,8 +13,7 @@ products:
   - gemini
 skus:
   - chatgpt-plus-ph
-  - chatgpt-pro-10x
-  - chatgpt-plus-ready-1m
+  - chatgpt-pro-20x
   - claude-api-100
   - gemini-ultra-20x
 faqs:
@@ -23,7 +22,7 @@ faqs:
   - q: "企业采购能开增值税专用发票吗？"
     a: "可以。zgatri.trade 可开票通道支持增值税普通发票（3%）和专用发票（4%），通常 1–2 个工作日出电子发票；专票需提供抬头、税号、开户行、账号、地址电话与接收邮箱。"
   - q: "批量 ChatGPT 成品号质保怎么算？"
-    a: "按对应商品页与采购前约定执行：个人成品号 1/2/3 个月标注双质保（保订阅与保封号），批量采购的质保周期、售后方式与交付节奏在报价时一并确认。"
+    a: "按对应商品页与采购前约定执行：原有个人成品号已下架，批量采购的质保周期、售后方式与交付节奏在报价时一并确认。"
   - q: "企业采购可以走对公转账吗？"
     a: "可以。批量采购、企业集中续费等可按约定对公转账；常规单品也可以在 zgatri.trade 直接用支付宝或微信付款后申请开票。"
   - q: "联系洽谈前需要准备哪些信息？"
@@ -58,13 +57,13 @@ faqs:
 
 | 平台 | 档位 | 可开票参考价（zgatri.trade） |
 | --- | --- | --- |
-| ChatGPT | Plus 月卡（原号） | ¥135 |
-| ChatGPT | Plus 月卡（iOS 礼品卡开票版） | ¥150 |
+| ChatGPT | Plus 月卡 · 菲区 | ¥135 |
+| ChatGPT | Plus 美区 iOS 礼品卡 | ¥150 |
 | ChatGPT | Pro 5x（官方 Pro 100 档） | ¥690 |
 | ChatGPT | Pro 5x（iOS 礼品卡开票版） | ¥700 |
-| ChatGPT | Pro 10x（官方 Pro 200 档） | ¥1280 |
-| ChatGPT | Pro 25x（官方 Pro 500 档） | ¥3400 |
-| Claude | API 中转 $100 额度 | ¥100 |
+| ChatGPT | Pro 20x（菲区新开/升级，$200/月） | ¥1,280 |
+| ChatGPT | Pro 50x（智利，仅限 Free 号，$500/月） | ¥3,400 |
+| Claude | API 满血中转 $100 额度（非 Pro/Max 官方会员） | ¥100 |
 | Gemini | Ultra 5x + 20TB 云空间 | ¥800 |
 | Gemini | Ultra 20x + 30TB 云空间 | ¥1500 |
 | Codex | 美国实体号单次接码 | ¥6 |
@@ -91,7 +90,7 @@ faqs:
 
 - [进入企业采购页了解批量方案](/enterprise/)
 - [查看全部可开票档位与开票说明](/invoice/)
-- [查看 ChatGPT 全部 10 个档位并立即购买](/chatgpt/)
+- [查看 ChatGPT 全部在售档位](/chatgpt/)
 - [六种订阅方式横向对比](/compare/)
 - [能开发票的 AI 代订阅与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
 

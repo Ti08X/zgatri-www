@@ -14,6 +14,7 @@ export interface SkuItem {
   shopUrl?: string;
   tradePrice?: string;
   tradeUrl?: string;
+  tradeLabel?: string;
   prerequisite?: string;
 }
 
@@ -34,6 +35,7 @@ export interface PlatformProduct {
   prerequisites: string[];
   defaultShopUrl: string;
   defaultTradeUrl?: string;
+  defaultTradeLabel?: string;
   guideSlugs: string[];
   faqs: Array<{ q: string; a: string }>;
   skus: SkuItem[];
@@ -44,8 +46,8 @@ export const PRODUCTS: PlatformProduct[] = [
     id: 'chatgpt',
     vendor: 'OpenAI',
     shortName: 'ChatGPT',
-    name: 'ChatGPT Plus / Pro 原号代订阅与成品方案',
-    subtitle: 'Go / Plus / Pro 5x·10x·25x 全档位',
+    name: 'ChatGPT Plus / Pro 原号代订阅',
+    subtitle: 'Go / Plus / Pro 自助与可开票档位',
     iconKey: 'gpt',
     badge: '最热门',
     featured: true,
@@ -53,16 +55,17 @@ export const PRODUCTS: PlatformProduct[] = [
     priceUnit: '/月起',
     delivery: '自助发卡 · Session 激活',
     summary:
-      '覆盖入门 Go、主力 Plus 与高阶 Pro 5x/10x/25x 原号代订阅，以及双质保成品号；全程免提供官方密码，保留原号历史对话与自定义 GPT。',
+      '覆盖入门 Go、主力 Plus 与高阶 Pro 原号代订阅；全程免提供官方密码，保留原号历史对话与自定义 GPT。',
     highlights: ['原账号升级，保留历史对话', 'Session 激活，不碰登录密码', '24 小时自动发卡密即用'],
     prerequisites: [
-      '原号代订阅仅适用于当前无未到期订阅（Go / Plus / Pro）的普通账号，不可叠加覆盖。',
+      '普通原号自助档位仅适用于当前无未到期订阅的账号；菲区 Pro 20x 的升级条件见商品页。',
       '若账号此前通过 iOS App Store 或 Google Play 订阅过，需等官方彻底过期 2–5 天后再提交激活。',
       '获取 Session 时在同一浏览器访问 chatgpt.com/api/auth/session 复制完整 JSON，激活过程中切勿退出登录。',
-      '不建议全新注册空号直接上 Pro 高倍率档位；成品号收到后建议尽快在设置里换绑自己的邮箱。'
+      '不建议全新注册空号直接上 Pro 高倍率档位。'
     ],
     defaultShopUrl: 'https://catfk.com/item/2kpxaj',
     defaultTradeUrl: 'https://zgatri.trade/products/chatgpt-plus',
+    defaultTradeLabel: 'Plus 月卡 · 菲区 ¥135（可开票）',
     guideSlugs: [
       'chatgpt-jiangzhi-fenghao-paicha-2026',
       'chatgpt-session-token-guide',
@@ -76,7 +79,7 @@ export const PRODUCTS: PlatformProduct[] = [
       },
       {
         q: 'Plus 和 Pro 5x / 10x / 25x 该怎么选？',
-        a: '日常写作、整理资料、轻度编程选 Plus（自助参考价 ¥125/月）即可；高频写代码与长任务按预算选 Pro 5x（100 档）、10x（200 档）或顶配 25x（500 档）。'
+        a: '日常写作、整理资料、轻度编程选 Plus（自助参考价 ¥125/月）即可；高频写代码与长任务按预算选 Pro 5x（100 档）、10x（200 档）或 25x（500 档）。可开票通道的对应高配档位为菲区 Pro 20x（$200/月）与智利 Pro 50x（$500/月）。'
       },
       {
         q: '个人自助站和可开票通道价格有什么区别？',
@@ -87,7 +90,7 @@ export const PRODUCTS: PlatformProduct[] = [
       {
         id: 'chatgpt-plus-ph',
         platformId: 'chatgpt',
-        name: 'ChatGPT Plus 月卡（原号菲区）',
+        name: 'ChatGPT Plus 月卡 · 菲区',
         tier: 'Plus 月卡 · 主推',
         badge: '最热门',
         featured: true,
@@ -101,8 +104,8 @@ export const PRODUCTS: PlatformProduct[] = [
       {
         id: 'chatgpt-plus-ios',
         platformId: 'chatgpt',
-        name: 'ChatGPT Plus 月卡（iOS 礼品卡开票版）',
-        tier: 'Plus 月卡 · iOS 通道',
+        name: 'ChatGPT Plus 美区 iOS 礼品卡',
+        tier: 'Plus 月卡 · 美区 App Store',
         badge: '可开票',
         desc: '通过正规 iOS 礼品卡渠道完成官方订阅，适合需要公司报销或偏好 App Store 渠道的个人原号。',
         tradePrice: '¥150',
@@ -148,11 +151,9 @@ export const PRODUCTS: PlatformProduct[] = [
         name: 'ChatGPT Pro 10x（官方 Pro 200 档）',
         tier: 'Pro 10x · 200 档',
         badge: '主力高配',
-        desc: '写代码与长任务主力档位，大幅提升高阶模型与 Codex 使用上限，自助与开票通道同价。',
+        desc: '写代码与长任务主力档位，大幅提升高阶模型与 Codex 使用上限，通过个人自助通道开通。',
         shopPrice: '¥1280',
         shopUrl: 'https://catfk.com/item/8o22fx',
-        tradePrice: '¥1280',
-        tradeUrl: 'https://zgatri.trade/products/chatgpt%20pro%2010x',
         prerequisite: '原号直接开通，下单前请确保账号当前无未到期会员。'
       },
       {
@@ -160,42 +161,28 @@ export const PRODUCTS: PlatformProduct[] = [
         platformId: 'chatgpt',
         name: 'ChatGPT Pro 25x（官方 Pro 500 档）',
         tier: 'Pro 25x · 顶配 500',
-        desc: '官方旗舰最高倍率额度，面向全天候高强度工程任务与团队科研场景，支持个人自助与企业开票。',
+        desc: '官方旗舰最高倍率额度，面向全天候高强度工程任务与团队科研场景，通过个人自助通道开通。',
         shopPrice: '¥3250',
         shopUrl: 'https://catfk.com/item/h8nuzm',
-        tradePrice: '¥3400',
-        tradeUrl: 'https://zgatri.trade/products/chatgpt-pro-25x-chile',
         prerequisite: '顶配档位建议用常用老号开通，确认无在途订阅后再下单。'
       },
       {
-        id: 'chatgpt-plus-ready-1m',
+        id: 'chatgpt-pro-20x',
         platformId: 'chatgpt',
-        name: 'ChatGPT Plus 成品号（1 个月 · 双质保）',
-        tier: '成品号 · 1 个月',
-        desc: '包含独立账号与官方激活卡密，下单现开有账单，支持后续续费与换绑自己邮箱，质保订阅+封号。',
-        shopPrice: '¥75',
-        shopUrl: 'https://catfk.com/item/rjx2rp',
-        prerequisite: '收到后建议踢出其他设备并尽快在设置里换绑自己邮箱，勿随意关闭 MFA。'
+        name: 'ChatGPT Pro 20x（菲区新开/升级）',
+        tier: 'Pro 20x · $200/月',
+        desc: '菲区 ChatGPT Pro 20x 月订阅，支持新开或升级，官方档位 $200/月。',
+        tradePrice: '¥1,280',
+        tradeUrl: 'https://zgatri.trade/products/chatgpt%20pro%2020x'
       },
       {
-        id: 'chatgpt-plus-ready-2m',
+        id: 'chatgpt-pro-50x',
         platformId: 'chatgpt',
-        name: 'ChatGPT Plus 成品号（2 个月 · 双质保）',
-        tier: '成品号 · 2 个月',
-        desc: '正规月卡连充 2 个月成品号方案，含双质保（保订阅+保封号），支持换绑与后续续费。',
-        shopPrice: '¥160',
-        shopUrl: 'https://catfk.com/item/98tbgs',
-        prerequisite: '收到后按指引完成激活与邮箱换绑，保持稳定网络环境使用。'
-      },
-      {
-        id: 'chatgpt-plus-ready-3m',
-        platformId: 'chatgpt',
-        name: 'ChatGPT Plus 成品号（3 个月 · 双质保）',
-        tier: '成品号 · 3 个月',
-        desc: '适合一季度省心自用，含账号与卡密、官方账单可查、支持换绑邮箱与双质保。',
-        shopPrice: '¥280',
-        shopUrl: 'https://catfk.com/item/e37il4',
-        prerequisite: '收到后尽快换绑为本人常用邮箱并妥善保存 2FA 信息。'
+        name: 'ChatGPT Pro 50x（智利，仅限 Free 号）',
+        tier: 'Pro 50x · $500/月',
+        desc: '智利 ChatGPT Pro 50x 月订阅，官方档位 $500/月，仅限当前处于 Free 档位的账号。',
+        tradePrice: '¥3,400',
+        tradeUrl: 'https://zgatri.trade/products/chatgpt-pro-50x-chile'
       }
     ]
   },
@@ -221,6 +208,7 @@ export const PRODUCTS: PlatformProduct[] = [
     ],
     defaultShopUrl: 'https://catfk.com/item/ve83qw',
     defaultTradeUrl: 'https://zgatri.trade/products/Claude-100',
+    defaultTradeLabel: 'Claude API 中转 $100 额度 · ¥100（可开票）',
     guideSlugs: [
       'claude-pro-max-guonei-dingyue-2026',
       'claude-kyc-verification-guide',
@@ -263,13 +251,14 @@ export const PRODUCTS: PlatformProduct[] = [
       {
         id: 'claude-api-100',
         platformId: 'claude',
-        name: 'Claude API 中转 $100 额度（满血 CC）',
+        name: 'Claude API 满血中转 $100 额度',
         tier: 'API $100 额度',
         badge: '可开票',
-        desc: '面向 Claude Code 与 API 开发场景，支持满血高阶模型按量扣费，无需个人 Claude 官方账号。',
+        desc: '面向 Claude Code 与 API 开发场景，支持满血高阶模型按量扣费，非 Claude Pro/Max 官方会员订阅。',
         tradePrice: '¥100',
         tradeUrl: 'https://zgatri.trade/products/Claude-100',
-        prerequisite: '本商品为中转站 $100 使用额度，非官方网页 Pro 会员，支持企业报销开票。'
+        tradeLabel: '购买 Claude API 中转额度（可开票）',
+        prerequisite: '无需个人 Claude 官方账号，支持企业报销开票。'
       }
     ]
   },
@@ -281,7 +270,7 @@ export const PRODUCTS: PlatformProduct[] = [
     subtitle: 'Pro 5TB / Ultra 5x 20TB / Ultra 20x 30TB',
     iconKey: 'gemini',
     badge: '高配云空间',
-    startingPrice: '¥138',
+    startingPrice: '¥150',
     priceUnit: '/月起',
     delivery: '官方渠道原号开通',
     summary:
@@ -293,7 +282,7 @@ export const PRODUCTS: PlatformProduct[] = [
       '关闭付款资料前，请先取消活跃的 Play / Google One 订阅、结清未付订单并花完 Play 余额。',
       '使用时避开香港及大陆直连 IP，固定美/日/新/台等官方支持地区的干净节点。'
     ],
-    defaultShopUrl: 'https://catfk.com/item/vwqegm',
+    defaultShopUrl: 'https://catfk.com/item/yy9ndb',
     defaultTradeUrl: 'https://zgatri.trade/products/gemini-ultra-5x-ios',
     guideSlugs: [
       'gemini-ultra-pro-guonei-kaitong-2026',
@@ -320,8 +309,8 @@ export const PRODUCTS: PlatformProduct[] = [
         badge: '高性价比',
         featured: true,
         desc: '充入本人谷歌账号，个人独享非家庭组拼车，含最新 Gemini 高阶模型与 5TB 云空间，质保 1 个月订阅。',
-        shopPrice: '¥138',
-        shopUrl: 'https://catfk.com/item/vwqegm',
+        shopPrice: '¥150',
+        shopUrl: 'https://catfk.com/item/yy9ndb',
         prerequisite: '仅限无会员 Free 账号；下单前须关闭 payments.google.com 付款资料并退出家庭组。'
       },
       {

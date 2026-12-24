@@ -10,7 +10,7 @@ const invoiceSkus = ALL_SKUS.filter((sku) => Boolean(sku.tradeUrl));
 
 function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
   if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
-  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  const m = raw.trim().match(/^([¥$￥]?)([\d,.]+)(.*)$/);
   if (!m) return { symbol: '', num: '', rawText: raw };
   return { symbol: m[1] || '¥', num: m[2] };
 }
@@ -59,7 +59,7 @@ const jsonLd = {
 ---
 <BaseLayout
   title="AI 会员订阅怎么开发票与报销？（2026 普票 3% · 专票 4%）"
-  description="ChatGPT、Claude、Gemini 官网只给英文收据，开不了国内增值税发票。通过 zgatri.trade 可开票通道订阅 ChatGPT Plus/Pro、Claude API 额度、Gemini Ultra 与 Codex 接码，支持普票 3%、专票 4%，1–2 个工作日出票。"
+  description="ChatGPT、Claude、Gemini 官网只给英文收据，开不了国内增值税发票。通过 zgatri.trade 可开票通道购买 ChatGPT Plus/Pro、Claude API 中转额度、Gemini Ultra 与 Codex 接码，支持普票 3%、专票 4%，1–2 个工作日出票。"
   activeNav="invoice"
   canonicalPath="/invoice/"
   jsonLd={jsonLd}
@@ -172,7 +172,7 @@ const jsonLd = {
                   rel="noopener noreferrer"
                   class:list={['btn', sku.featured ? 'btn-primary' : 'btn-white']}
                 >
-                  立即购买（可开票）→
+                  {sku.tradeLabel ?? '立即购买（可开票）'} →
                 </a>
               </div>
             </div>

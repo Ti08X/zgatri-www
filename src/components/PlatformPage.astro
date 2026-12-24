@@ -104,7 +104,7 @@ const jsonLd: Array<Record<string, unknown>> = [
       </a>
       {platform.defaultTradeUrl && (
         <a href={platform.defaultTradeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          立即购买（可开票）→
+          {platform.defaultTradeLabel ?? '立即购买（可开票）'} →
         </a>
       )}
       <span class="domain">起步参考价：{platform.startingPrice}{platform.priceUnit} · 共 {platform.skus.length} 档</span>

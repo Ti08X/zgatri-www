@@ -11,7 +11,7 @@ const { skus, gridId } = Astro.props;
 
 function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
   if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
-  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  const m = raw.trim().match(/^([¥$￥]?)([\d,.]+)(.*)$/);
   if (!m) return { symbol: '', num: '', rawText: raw };
   return { symbol: m[1] || '¥', num: m[2] };
 }
@@ -19,8 +19,6 @@ function parsePrice(raw?: string): { symbol: string; num: string; rawText?: stri
 function getPriceUnit(sku: SkuItem): string {
   if (sku.id === 'claude-api-100') return '/$100 额度';
   if (sku.id === 'codex-us-sms') return '/次';
-  if (sku.id === 'chatgpt-plus-ready-2m') return '/2 个月';
-  if (sku.id === 'chatgpt-plus-ready-3m') return '/3 个月';
   return '/月';
 }
 
@@ -58,32 +56,14 @@ const SKU_FEATURES: Record<string, string[]> = {
   'chatgpt-pro-10x': [
     '官方 Pro 200 档，写代码与长任务主力',
     '大幅提升高阶模型与 Codex 使用上限',
-    '个人自助与可开票通道同价',
+    '个人自助卡网开通',
     '原号直接开通，保留原有工作区'
   ],
   'chatgpt-pro-25x': [
     '官方旗舰 Pro 500 档，最高倍率额度',
     '面向全天候工程任务与科研重度场景',
     '原号独享升级，建议常用老号开通',
-    '支持个人自助与企业开票双通道'
-  ],
-  'chatgpt-plus-ready-1m': [
-    '含独立账号与官方激活卡密，下单现开',
-    '官方账单可查，支持换绑本人邮箱',
-    '双质保：保订阅周期 + 保封号',
-    '支持后续正常续费使用'
-  ],
-  'chatgpt-plus-ready-2m': [
-    '正规月卡连充 2 个月独立成品号',
-    '双质保：保订阅周期 + 保封号',
-    '支持换绑自己邮箱与后续续费',
-    '含官方账单，省心即买即用'
-  ],
-  'chatgpt-plus-ready-3m': [
-    '一季度省心成品号，含账号与激活卡密',
-    '双质保：保订阅周期 + 保封号',
-    '官方账单可查，支持换绑常用邮箱',
-    '适合长期自用，减少月度续费折腾'
+    '通过个人自助通道开通'
   ],
   'claude-pro': [
     '充入本人 Claude 原号，非共享非镜像',
@@ -100,7 +80,7 @@ const SKU_FEATURES: Record<string, string[]> = {
   'claude-api-100': [
     '中转站 $100 使用额度，支持满血模型',
     '适配 Claude Code 与 API 开发按量扣费',
-    '无需官方账号 KYC，无官方封号风险',
+    '无需个人官方账号，非 Claude Pro/Max 会员',
     '支持开具增值税发票报销'
   ],
   'gemini-pro-5tb': [
@@ -228,7 +208,7 @@ function getFeatures(sku: SkuItem): string[] {
                 rel="noopener noreferrer"
                 class:list={['btn', sku.featured ? 'btn-primary' : 'btn-white']}
               >
-                立即购买 →
+                {sku.tradeLabel ?? '立即购买'} →
               </a>
             )}
           </div>

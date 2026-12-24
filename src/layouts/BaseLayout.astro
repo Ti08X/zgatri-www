@@ -285,6 +285,17 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
 
     (function () {
       const endpoint = 'https://o.zgatri.com/e';
+      const pageUrl = new URL(location.href);
+      const ignore = new URLSearchParams(location.search).get('zgatri_ignore');
+      if (ignore === '1') {
+        try { localStorage.setItem('zgatri_ignore', '1'); } catch {}
+      } else if (ignore === '0') {
+        try { localStorage.removeItem('zgatri_ignore'); } catch {}
+      }
+      if (ignore !== null) {
+        pageUrl.searchParams.delete('zgatri_ignore');
+        history.replaceState(history.state, '', pageUrl);
+      }
 
       function trackOutbound(e) {
         try {
@@ -315,6 +326,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           const label = (text || link.getAttribute('aria-label') || link.getAttribute('title') || '')
             .replace(/\s+/g, ' ').trim().slice(0, 64);
           const payload = JSON.stringify({ channel, from_path: location.pathname, to_host, to_path, label });
+          try { if (localStorage.getItem('zgatri_ignore') === '1') return; } catch {}
           if (navigator.sendBeacon && navigator.sendBeacon(endpoint, payload)) return;
           fetch(endpoint, { method: 'POST', body: payload, mode: 'no-cors', keepalive: true }).catch(() => {});
         } catch (e) {}

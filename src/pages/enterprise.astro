@@ -6,14 +6,14 @@ import { ALL_SKUS } from '../data/products';
 
 const updatedDate = '2026-12-17';
 
-const featuredTradeIds = ['chatgpt-plus-ph', 'chatgpt-pro-10x', 'claude-api-100', 'gemini-ultra-20x'];
+const featuredTradeIds = ['chatgpt-plus-ph', 'chatgpt-pro-20x', 'claude-api-100', 'gemini-ultra-20x'];
 const featuredTradeSkus = featuredTradeIds
   .map((id) => ALL_SKUS.find((s) => s.id === id))
   .filter((s): s is NonNullable<typeof s> => Boolean(s && s.tradeUrl));
 
 function parsePrice(raw?: string): { symbol: string; num: string; rawText?: string } {
   if (!raw) return { symbol: '', num: '', rawText: '见卡网' };
-  const m = raw.trim().match(/^([¥$￥]?)([\d.]+)(.*)$/);
+  const m = raw.trim().match(/^([¥$￥]?)([\d,.]+)(.*)$/);
   if (!m) return { symbol: '', num: '', rawText: raw };
   return { symbol: m[1] || '¥', num: m[2] };
 }
@@ -125,7 +125,7 @@ const jsonLd = {
           </div>
           <h3>多账号 / 多档位一次性开通</h3>
           <p class="desc" style="margin-bottom:0;">
-            覆盖 ChatGPT Go / Plus / Pro 5x·10x·25x、Claude Pro / Max / $100 API 中转、Gemini Pro / Ultra 5x·20x 与 Codex 美国实体接码。
+            覆盖 ChatGPT Go / Plus / Pro（含可开票 Pro 20x / 50x）、Claude Pro / Max / $100 API 中转、Gemini Pro / Ultra 5x·20x 与 Codex 美国实体接码。
           </p>
         </div>
       </article>
@@ -298,7 +298,7 @@ const jsonLd = {
             <div class="sku-foot">
               <div class="sku-cta-stack">
                 <a href={sku.tradeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-white">
-                  立即购买（可开票）→
+                  {sku.tradeLabel ?? '立即购买（可开票）'} →
                 </a>
               </div>
             </div>
