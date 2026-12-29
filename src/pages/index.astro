@@ -5,7 +5,8 @@ import { SERVICE_COPY, SITE } from '../data/site';
 import { ALL_SKUS, PRODUCTS } from '../data/products';
 import { getCollection } from 'astro:content';
 
-const guides = (await getCollection('guides'))
+const trustGuidePath = '/guides/zgatri-trade-reliable-or-scam/';
+const guides = (await getCollection('guides', ({ id }) => `/guides/${id}/` !== trustGuidePath))
   .sort((a, b) => b.data.date.localeCompare(a.data.date))
   .slice(0, 6);
 
@@ -323,6 +324,9 @@ const jsonLd = {
             纯本地浏览器环境检测、全站常见问题汇总、分步骤开通指南与双卡网订单查询说明，一站查清所有细节。
           </p>
           <div class="list-rows" style="margin-top:4px;">
+            <div class="list-row">
+              <a href={trustGuidePath}>逐光（zgatri.trade）靠谱吗？下单前怎么核验</a>
+            </div>
             <div class="list-row">
               <a href="/pay/alipay/">支付宝 / 微信怎么充值 AI 会员？（国内付款教程）</a>
               <span class="meta">/pay/alipay</span>

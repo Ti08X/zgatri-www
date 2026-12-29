@@ -12,6 +12,7 @@ const guides = defineCollection({
     updatedDate: z.string().optional(),
     readTime: z.string().default('3 分钟'),
     featured: z.boolean().default(false),
+    showProductCards: z.boolean().default(true),
     products: z.array(z.string()).optional(),
     skus: z.array(z.string()).optional(),
     faqs: z

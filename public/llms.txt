@@ -31,6 +31,7 @@
 ## 站内核心入口与工具
 
 - [关于逐光与联系方式](https://zgatri.com/about/): 公开微信、邮箱、Telegram、品牌说明、开票与售后说明。
+- [逐光（zgatri.trade）靠谱吗？下单前怎么核验](https://zgatri.com/guides/zgatri-trade-reliable-or-scam/): 区分同名品牌，核对域名、订单、开票渠道、客服和退款条件。
 
 - [首页 · 逐光中转站](https://zgatri.com/): 四大平台直达卡、企业采购开票通道、常见订阅失败原因、三步开通流程与高频 FAQ。
 - [全部套餐总览](https://zgatri.com/services/): 按平台筛选全站 17 个细分档位并直达卡网单独商品页。

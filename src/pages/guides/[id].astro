@@ -17,7 +17,8 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await render(guide);
 const isEnterprise = guide.data.category === 'enterprise';
-const relatedSkus = isEnterprise ? [] : getRelatedSkus(guide.data.skus, guide.data.products);
+const showProductCards = !isEnterprise && guide.data.showProductCards;
+const relatedSkus = showProductCards ? getRelatedSkus(guide.data.skus, guide.data.products) : [];
 const articleUrl = new URL(`/guides/${guide.id}/`, Astro.site ?? `https://${SITE.domain}`).toString();
 
 const jsonLd: Array<Record<string, unknown>> = [
@@ -114,7 +115,7 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
         <a href="/enterprise/" class="btn btn-primary">企业采购与对公开票 →</a>
       </div>
     </section>
-  ) : (
+  ) : showProductCards && (
     <section class="section">
       <div class="section-head">
         <div class="section-head-copy">
