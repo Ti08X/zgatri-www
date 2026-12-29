@@ -23,7 +23,7 @@ faqs:
 | --- | --- | --- | --- |
 | 计费 | 按席位类型和月付或年付账期计算 | 联系官方销售，报价按合同 | 按平台、档位、数量及周期询价 |
 | 开通与管理 | 自助开通工作区，集中管理席位和账单 | 销售对接，评估组织规模及高级管理需求 | 按账号和档位核对开通前置条件 |
-| 财务凭证 | 自助方案的账单以官方结算页面为准 | 发票结算、转账等条款向官方销售核实 | 逐光支持对公，普票加收 3%、专票加收 4% |
+| 财务凭证 | 自助方案的账单以官方结算页面为准 | 发票结算、转账等条款向官方销售核实 | 支持对公，可签合同、出具报价单，普票加收 3%、专票加收 4% |
 | 风险与责任 | 公司管理成员访问，按官方服务及席位政策执行 | 核实企业合同、权限及支持约定 | 原号订阅受平台规则约束，官方封号不保 |
 
 OpenAI 对 Business 按席位和账期分别定价，同一种席位的月付和年付折算价不同。对比时建议把承诺周期统一，分别列出席位费用、账期、税费和可能的额外用量，再核对人数变化时的调整规则。Enterprise 的预算应以官方销售为准。官方套餐和账单安排可查 [OpenAI Business 定价](https://openai.com/business/pricing/)及 [Business 使用说明](https://help.openai.com/en/articles/8792828-chatgpt-business-overview)。
@@ -36,4 +36,4 @@ OpenAI 对 Business 按席位和账期分别定价，同一种席位的月付和
 
 ## 付款前把开票要求写进同一份清单
 
-采购申请中，把对公、票种、开票项目和适用周期与交付方式放在一起核对。用[发票说明](/invoice/)和[公司批量采购开专票流程](/guides/company-chatgpt-bulk-vat-invoice/)跟财务确认。需要团队报价可走[企业采购](/enterprise/)，已有少量档位需求可先看 [zgatri.trade 开票通道](https://zgatri.trade)。员工个人少量试用且无需发票时，也可以到 [catfk 自助小店](https://catfk.com/shop/zgatri)核对实时档位。
+采购申请中，把对公、票种、开票项目和适用周期与交付方式放在一起核对。用[发票说明](/invoice/)和[公司批量采购开专票流程](/guides/company-chatgpt-bulk-vat-invoice/)跟财务确认。通过[企业采购](/enterprise/)可对接批量采购，按公司流程签署合同、出具报价单。请联系 support@zgatri.com 或 Telegram @zgatri 确认报价与条款，再按约定对公付款、验收交付并通过 [zgatri.trade 开票通道](https://zgatri.trade)申请发票。员工个人少量试用且无需发票时，也可以到 [catfk 自助小店](https://catfk.com/shop/zgatri)核对实时档位。

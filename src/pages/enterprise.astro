@@ -5,7 +5,7 @@ import { ALL_SKUS } from '../data/products';
 import { SERVICE_COPY, SITE } from '../data/site';
 
 const title = '企业批量采购 AI 会员｜ChatGPT、Gemini、Claude、Codex 可对公开专票';
-const description = '逐光支持企业批量采购 ChatGPT、Gemini、Claude 和 Codex 接码，按档位与数量报价，支持对公转账、普票 3%、专票 4%，资料确认后通常 1–2 个工作日开票。';
+const description = '逐光支持企业批量采购 ChatGPT、Gemini、Claude 和 Codex 接码，支持对公转账，可按公司采购流程签合同、出具报价单。普票 3%、专票 4%，资料确认后通常 1–2 个工作日开票。';
 const updatedDate = '2026-12-29';
 const refund = SERVICE_COPY.fullRefund + SERVICE_COPY.subscriptionRefund + 'Claude 未通过 KYC 的退款扣 10% 手续费。';
 
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: '支持公司对公转账吗？',
-    a: `支持企业对公转账和大批量采购。请联系 ${SITE.supportEmail} 或 Telegram @zgatri，确认报价、收款信息、开票要求和交付安排。`,
+    a: `支持企业对公转账和大批量采购。请联系 ${SITE.supportEmail} 或 Telegram @zgatri，确认报价单、合同条款、收款信息、开票要求和交付安排。`,
   },
   {
     q: '提交资料后多久能开票？',
@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: '批量采购怎么报价？能提供合同或报价单吗？',
-    a: '报价按平台、档位、数量、周期和当日库存沟通。需要合同、盖章报价单或其他材料时，请在付款前明确需求并确认能否提供。',
+    a: `可以按公司采购流程签署合同、出具报价单。具体条款和报价请联系 ${SITE.supportEmail} 或 Telegram @zgatri 确认。`,
   },
 ];
 
@@ -90,7 +90,7 @@ const jsonLd = [
   <section class="page-hero enterprise-hero" aria-labelledby="enterprise-title">
     <h1 id="enterprise-title">企业批量采购 AI 会员</h1>
     <p class="enterprise-platforms">ChatGPT / Gemini / Claude / Codex</p>
-    <p>支持企业对公转账与批量报价，可开增值税专票（加收 4%）。资料确认后通常 1–2 个工作日开票。</p>
+    <p>支持企业对公转账与批量采购，可按公司流程签合同、出具报价单。可开增值税专票（加收 4%），资料确认后通常 1–2 个工作日开票。</p>
     <div class="enterprise-actions">
       <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent('企业 AI 会员批量询价')}`} class="btn btn-primary">邮件获取批量报价</a>
       <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram @zgatri</a>
@@ -113,9 +113,9 @@ const jsonLd = [
     <div class="section-head"><h2 id="process-title">批量采购怎么走？</h2></div>
     <ol class="grid-4 enterprise-steps">
       <li class="card"><h3>联系并报需求</h3><p class="desc">邮件联系 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 Telegram @zgatri，写明平台、档位、数量、周期和期望交付日期。</p></li>
-      <li class="card"><h3>确认报价和开票</h3><p class="desc">核对当日报价、交付批次、开票类型及所需材料，把合同或报价单要求一并提出来。</p></li>
-      <li class="card"><h3>对公转账或支付</h3><p class="desc">按确认的收款信息对公转账，或按确认方案在可开票通道付款，保留订单与付款凭证。</p></li>
-      <li class="card"><h3>验收交付并收票</h3><p class="desc">按约定批次核对交付，提交开票资料。资料确认后通常 1–2 个工作日收到电子发票。</p></li>
+      <li class="card"><h3>确认报价单与合同</h3><p class="desc">核对报价、交付批次和票种。按采购流程确认报价单与合同条款，并按需完成签署。</p></li>
+      <li class="card"><h3>对公付款</h3><p class="desc">确认报价单与适用的合同后，按约定的收款信息对公转账，保留订单与付款凭证。</p></li>
+      <li class="card"><h3>交付与开票</h3><p class="desc">按约定批次核对交付，通过 <a href={SITE.links.trade}>zgatri.trade</a> 开票通道提交资料。资料确认后通常 1–2 个工作日出票。</p></li>
     </ol>
   </section>
 
