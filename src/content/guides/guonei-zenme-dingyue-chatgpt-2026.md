@@ -78,6 +78,7 @@ OpenAI 官方订阅支付只接海外发行的信用卡与对应地区的应用�
 
 ## 下一步
 
+- [订阅后仍提示验证手机号？查看 Codex 手机号验证攻略](/guides/codex-phone-verification/)
 - [支付宝 / 微信充值教程](/pay/alipay/)
 - [查看 ChatGPT 全部在售档位](/chatgpt/)
 - [六种订阅方式横向对比](/compare/)

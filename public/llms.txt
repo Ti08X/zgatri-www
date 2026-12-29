@@ -46,6 +46,7 @@
 - [ChatGPT Session 怎么获取？api/auth/session 复制与报错排查（2026）](https://zgatri.com/guides/chatgpt-session-token-guide/)
 - [Claude Pro / Max 订阅前必看：KYC 护照验证流程与避坑指南](https://zgatri.com/guides/claude-kyc-verification-guide/)
 - [开通 Gemini Pro / Ultra 前必做：关闭 Google 付款资料与退出家庭组教程](https://zgatri.com/guides/gemini-close-payments-profile-guide/)
+- [Codex 手机号验证怎么过？绑手机号、接码与验证码收不到排查](https://zgatri.com/guides/codex-phone-verification/)：说明 Codex 何时会要求验证、可用号码与短信接码流程，及收不到验证码时如何换号。
 - [Codex 收不到短信验证码怎么办？美国实体号单次接码实操](https://zgatri.com/guides/codex-sms-verification-guide/)
 - [2026 国内 ChatGPT Plus 代充怎么选？价格区间、Session 安全与 6 条避坑标准](https://zgatri.com/guides/chatgpt-daichong-zenme-xuan-2026/): 没有官方认证的第三方代充，用价格参考表、六种方式对比与 6 条避坑标准说明如何选平台，含代充违法与封号风险边界。
 - [ChatGPT 成品号能买吗？和原号代订阅差在哪、风险与适合谁（2026）](https://zgatri.com/guides/chatgpt-chengpinhao-neng-mai-ma/): 成品号参考价 ¥75 起与双质保说明，对比原号代订阅的账号归属、开票与风险，给出到手后的换绑与安全建议。

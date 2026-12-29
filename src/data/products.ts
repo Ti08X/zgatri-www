@@ -348,12 +348,12 @@ export const PRODUCTS: PlatformProduct[] = [
     subtitle: '美国实体号码 · 自动发卡即用',
     iconKey: 'codex',
     badge: '开发者配套',
-    startingPrice: '¥5.1',
+    startingPrice: '¥5.6',
     priceUnit: '/次起',
     delivery: '自动发卡 · 在线接码',
     summary:
       '专为 OpenAI Codex 注册/使用过程中卡在海外手机号验证设计，提供美国实体手机号单次接码，自动发放卡密与在线取码。',
-    highlights: ['美国实体号码，通过率高', '自动发 CDK，在线刷新收码', '无效可取消重换最多 5 次'],
+    highlights: ['美国实体号码，单次短信验证', '自动发 CDK，在线刷新收码', '无效可取消重换最多 5 次'],
     prerequisites: [
       '该号码为短期单次接码，**只能用于绑定 Codex**，切勿用于其他平台或长期安全找回。',
       '若当前号码收不到短信，每领号等满 2 分钟并先取消旧号后，同一张卡最多可重换 5 次直到收到验证码。',
@@ -383,7 +383,7 @@ export const PRODUCTS: PlatformProduct[] = [
         badge: '开发者常用',
         featured: true,
         desc: '下单自动发 CDK，输入兑换后获取美国实体号码，填入 OpenAI 验证页发送短信并刷新取码。',
-        shopPrice: '¥5.1',
+        shopPrice: '¥5.6',
         shopUrl: 'https://catfk.com/item/78pa3l',
         tradePrice: '¥6',
         tradeUrl: 'https://zgatri.trade/products/us-sms-verification',
