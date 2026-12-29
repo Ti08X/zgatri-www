@@ -26,17 +26,17 @@ faqs:
 
 ## 三步速查
 
-1. **为什么会弹手机验证？** 在 ChatGPT 桌面端使用 Codex，或用 ChatGPT 账号登录 Codex CLI 时，OpenAI 可能要求验证手机号。看到提示就要验证后才能继续。
-2. **自己的手机号能用吗？** 先确认验证页是否接受你的区号。中国大陆不在 OpenAI 公布的 ChatGPT 支持地区名单内，若页面不提供或拒绝 `+86`，请选择页面接受的号码，例如美国 `+1`。
-3. **没有海外手机号怎么办？** 可以按下文选用一次性 Codex 短信接码服务，或在咨询代订阅、成品方案时先确认交付后是否仍需自行验证。
+1. **为什么会弹手机验证？** OpenAI 可能要求验证手机号后才能继续使用 Codex。
+2. **自己的手机号能用吗？** 看页面是否接受区号。`+86` 用不了时，可用受支持的号码，如美国 `+1`。
+3. **没有海外手机号怎么办？** 可选一次性短信接码，或咨询代订阅、成品方案的验证要求。
 
 ## Codex 手机号验证页面长什么样？
 
-页面会让你选择国家或地区区号（默认示例为美国 `+1`）、填手机号，再发送一次性验证码。选择「短信」。如果所选地区支持 WhatsApp 且页面提供该选项，也可以用 WhatsApp 接收。[OpenAI 手机验证说明与界面示例](https://help.openai.com/zh-hans-cn/articles/8983040-what-does-phone-verification-look-like) · [OpenAI 支持地区](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)。
+在 ChatGPT 桌面端使用 Codex，或用 ChatGPT 账号登录 Codex CLI 时，可能出现手机号验证提示。页面会让你选择国家或地区区号（默认示例为美国 `+1`）、填手机号，再发送一次性验证码。选择「短信」。如果所选地区支持 WhatsApp 且页面提供该选项，也可以用 WhatsApp 接收。[OpenAI 手机验证说明与界面示例](https://help.openai.com/zh-hans-cn/articles/8983040-what-does-phone-verification-look-like)。
 
 ## 用自己或朋友的手机号怎么验证？
 
-优先用自己能长期掌控、页面接受且能接收验证短信的手机号码。如果要用朋友的号码，先征得同意，并确认你日后仍能配合处理再次验证。固定电话、VoIP 网络电话和 Google Voice 号码不受支持。想先排查收码问题，可以从页面提供的短信方式试起。
+优先用自己能长期掌控、页面接受且能接收验证短信的手机号码。如果要用朋友的号码，先征得同意，并确认你日后仍能配合处理再次验证。固定电话、VoIP 网络电话和 Google Voice 号码不受支持。想先排查收码问题，可以从页面提供的短信方式试起。中国大陆不在 OpenAI 公布的 ChatGPT 支持地区名单内，号码能否使用请以验证页面为准。[OpenAI 支持地区](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)。
 
 ## 没有海外手机号，Codex 接码怎么用？
 
