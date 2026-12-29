@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportContacts from '../components/SupportContacts.astro';
+
+const title = '逐光安全说明｜无需账号密码与验证码，Session 是什么？';
+const description = '查看逐光本人原号充值的账号、卡密与 Session 使用说明，了解为什么无需将登录密码、短信或邮箱验证码交给客服，以及会话凭证泄露后如何处理。';
+---
+<BaseLayout {title} {description} canonicalPath="/security/">
+  <section class="page-hero" aria-labelledby="security-title">
+    <h1 id="security-title">逐光安全说明</h1>
+    <p>本人原号充值无需把账号密码、短信验证码或邮箱验证码交给逐光或客服。涉及 Session 的档位，请把会话内容视为敏感凭据。</p>
+  </section>
+
+  <article class="prose">
+    <h2>本人原号怎么充值？</h2>
+    <p>原号充值仅面向本人账号，交付内容是该账号的订阅，不提供共享号或成品号作为这项服务的交付。选购时请核对商品页的开通条件。</p>
+    <ol>
+      <li>在本人账号完成登录。登录和安全验证均由本人操作，客服不会索要登录密码、短信验证码或邮箱验证码。</li>
+      <li>付款走对应独立卡网，支付宝或微信是否可用以商品结算页为准。保留订单号和支付凭证，便于<a href="/order/">查单</a>。</li>
+      <li>仅在档位明确要求 Session 时，按商品说明在对应充值站自行输入卡密和本人账号的 Session，用于本次充值。先核实入口，再操作。</li>
+    </ol>
+
+    <h2>Session 是什么？退出登录有什么影响？</h2>
+    <p>Session 是登录会话信息，通常不含账号密码，但可能含有效访问令牌。有效令牌可能被其他人用来访问账号。请避免在聊天、邮件或截图中发送完整 Session。</p>
+    <p>退出当前设备会结束该设备的会话。如果怀疑会话已经泄露，请在 ChatGPT 的「设置 → 安全和登录 → 活跃会话」退出所有设备。其他设备退出可能需要最多 30 分钟，不能把当前设备退出等同于所有会话立即失效。<a href="https://help.openai.com/zh-hans-cn/articles/9243857-how-do-i-log-out-of-all-of-my-devices">ChatGPT 退出所有设备说明</a></p>
+    <p>可查看 <a href="/guides/chatgpt-session-token-guide/">Session 凭证与常见报错</a>及<a href="/help/">帮助中心</a>。要核对联系渠道可查看<a href="/about/">关于逐光</a>，交易异常可查看<a href="/guarantee/">售后保障与退款规则</a>。</p>
+  </article>
+
+  <section class="section" aria-labelledby="security-contact-title">
+    <div class="section-head"><h2 id="security-contact-title">核对入口或咨询客服</h2></div>
+    <SupportContacts />
+  </section>
+</BaseLayout>

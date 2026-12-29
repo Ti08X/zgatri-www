@@ -21,7 +21,11 @@ const guides = (await getCollection('guides')).sort((a, b) =>
     </p>
   </div>
 
-  <p><a class="go" href="/enterprise/">企业采购 AI 会员 · 对公、开票与批量报价 →</a></p>
+  <div class="guide-service-links">
+    <a class="go" href="/enterprise/">企业采购 AI 会员 · 对公、开票与批量报价 →</a>
+    <a class="go" href="/guarantee/">售后保障与退款规则 →</a>
+    <a class="go" href="/security/">账号与充值安全说明 →</a>
+  </div>
 
   <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
     <button class="filter-btn active" data-filter="all" type="button">全部（{guides.length}）</button>
@@ -76,3 +80,7 @@ const guides = (await getCollection('guides')).sort((a, b) =>
     });
   </script>
 </BaseLayout>
+
+<style>
+  .guide-service-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+</style>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportContacts from '../components/SupportContacts.astro';
+import { INVOICE_ITEM, SERVICE_COPY, SITE } from '../data/site';
+
+const title = '逐光售后保障与退款规则｜未开通全额退、异常掉订阅按剩余天数退（2026）';
+const headline = '逐光售后保障与退款规则';
+const description = '经核实未成功开通全额退款，订阅期内非违规异常掉订阅按剩余天数折算，封号不保。查看 Claude KYC 例外、已开票订单处理和退款申请方法。';
+const url = 'https://zgatri.com/guarantee/';
+const kycRefund = 'Claude 未通过 KYC 的退款扣除 10% 手续费。';
+const invoiceRefund = '已开票订单可提交售后申请，客服按订单核实退款条件，并确认已开具发票的处理方式。请提供订单号和发票信息。';
+const faqs = [
+  { q: '逐光订单什么时候能申请退款？', a: `发现未成功开通或订阅期内异常掉订阅时，可凭订单号申请核实。经核实未成功开通的订单全额原路退款。${kycRefund}` },
+  { q: '掉订阅怎么计算退款天数？', a: '订阅期内非违规异常掉订阅，按核实的异常掉订阅时间和该期原到期日之间的剩余天数折算。具体金额由客服核对订单后确认。' },
+  { q: '封号为什么不在保障内？', a: '掉订阅保障适用于订阅权益的非违规异常中断。账号被平台封禁属于平台对账号采取的措施，封号不在本页的原号订阅保障范围内。' },
+  { q: '开票后还能申请退款吗？', a: invoiceRefund },
+  { q: 'Claude 没通过 KYC 怎么退款？', a: kycRefund },
+  { q: '申请退款要怎么联系逐光？', a: `可联系微信 ${SITE.supportWechat}、邮箱 ${SITE.supportEmail} 或 Telegram @zgatri，提供订单号与问题说明。核对后由客服确认适用规则和处理安排。` },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    datePublished: '2026-12-30',
+    mainEntityOfPage: url,
+    image: SITE.ogImage,
+    inLanguage: 'zh-CN',
+    author: { '@id': 'https://zgatri.com/#organization' },
+    publisher: { '@id': 'https://zgatri.com/#organization' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+<BaseLayout {title} {description} canonicalPath="/guarantee/" ogType="article" {jsonLd}>
+  <section class="page-hero" aria-labelledby="guarantee-title">
+    <h1 id="guarantee-title">{headline}</h1>
+    <p>经核实未成功开通全额原路退款，订阅期内非违规异常掉订阅按剩余天数折算。官方封号不保，Claude 未通过 KYC 的退款有单独规则。</p>
+    <a href="#refund-request" class="btn btn-primary refund-link">申请退款或售后</a>
+  </section>
+
+  <article class="prose">
+    <h2>退款适用条件</h2>
+    <ul>
+      <li><strong>未成功开通。</strong> {SERVICE_COPY.fullRefund}</li>
+      <li><strong>非违规异常掉订阅。</strong> {SERVICE_COPY.subscriptionRefund} 退款按核实的异常掉订阅时间至该期原到期日之间的剩余天数折算，具体金额按订单核对。</li>
+      <li><strong>Claude KYC 例外。</strong> {kycRefund} 下单前请确认本人账号已满足商品页的身份验证条件。</li>
+    </ul>
+
+    <h2>发票与退款怎么处理？</h2>
+    <p>开票走 <a href={SITE.links.trade}>zgatri.trade</a>。普票加收 3%，专票加收 4%，开票项目为「<code>{INVOICE_ITEM}</code>」，资料确认后通常 1–2 个工作日出票。详见<a href="/invoice/">开票与报销说明</a>。</p>
+    <p>{invoiceRefund} 开票周期和退款处理是两项流程，退款安排请以客服核实该笔订单后的答复为准。</p>
+    <p>可查看<a href="/help/">帮助中心</a>或<a href="/enterprise/">企业采购说明</a>核对原订单的渠道和对接方式。品牌与其他联系方式见<a href="/about/">关于逐光</a>。</p>
+  </article>
+
+  <section class="section" id="refund-request" aria-labelledby="refund-request-title">
+    <div class="section-head"><h2 id="refund-request-title">如何申请退款或售后？</h2></div>
+    <ol class="refund-steps">
+      <li>从付款渠道或<a href="/order/">查单入口</a>找到原订单号，整理问题说明。掉订阅时请注明发现日期，已开票时请一并说明。</li>
+      <li>联系下方任一客服渠道，提供订单号与问题说明。请保留支付凭证以便核对。</li>
+      <li>客服按订单与实际开通状态核实，确认退款条件、金额与处理安排。</li>
+    </ol>
+    <SupportContacts />
+  </section>
+
+  <section class="section" aria-labelledby="refund-faq-title">
+    <div class="section-head"><h2 id="refund-faq-title">退款常见问题</h2></div>
+    <div class="faq-list">
+      {faqs.map(({ q, a }, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .refund-link { margin-top: 16px; }
+  .refund-steps { padding-inline-start: 1.4em; margin-bottom: 16px; }
+  .refund-steps li + li { margin-top: 8px; }
+</style>
