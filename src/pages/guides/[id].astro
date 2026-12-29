@@ -15,7 +15,8 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
-const relatedSkus = getRelatedSkus(guide.data.skus, guide.data.products);
+const isEnterprise = guide.data.category === 'enterprise';
+const relatedSkus = isEnterprise ? [] : getRelatedSkus(guide.data.skus, guide.data.products);
 const articleUrl = new URL(`/guides/${guide.id}/`, Astro.site ?? `https://${SITE.domain}`).toString();
 
 const jsonLd: Array<Record<string, unknown>> = [
@@ -102,14 +103,26 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
     </section>
   )}
 
-  <section class="section">
-    <div class="section-head">
-      <div class="section-head-copy">
-        <span class="kicker">Quick Access · 对应套餐与购买</span>
-        <h2>省去外卡风控，按需选购对应档位</h2>
-        <p>本站仅提供实操指引、不收款，点击下方「立即购买」进入对应独立卡网完成下单；实时价与库存以卡网为准。</p>
+  {isEnterprise ? (
+    <section class="section">
+      <div class="wide-banner" data-accent="enterprise">
+        <div>
+          <h2>需要企业批量报价？</h2>
+          <p>准备平台、档位、数量、采购周期与开票要求。</p>
+        </div>
+        <a href="/enterprise/" class="btn btn-primary">企业采购与对公开票 →</a>
       </div>
-    </div>
-    <ProductCards skus={relatedSkus} variant="compact" />
-  </section>
+    </section>
+  ) : (
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">Quick Access · 对应套餐与购买</span>
+          <h2>省去外卡风控，按需选购对应档位</h2>
+          <p>本站仅提供实操指引、不收款，点击下方「立即购买」进入对应独立卡网完成下单；实时价与库存以卡网为准。</p>
+        </div>
+      </div>
+      <ProductCards skus={relatedSkus} variant="compact" />
+    </section>
+  )}
 </BaseLayout>

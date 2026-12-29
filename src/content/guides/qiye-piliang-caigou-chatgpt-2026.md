@@ -95,3 +95,6 @@ faqs:
 - [能开发票的 AI 代订阅与报销流程](/guides/ai-subscription-invoice-reimbursement-guide/)
 
 > 提示：zgatri.com 站内不收款、不提供下单表单；点击「立即购买」会跳转至独立卡网单品页，批量采购请通过 Telegram @zgatri 对接。
+
+- [查看企业采购报价、对公与开票口径](/enterprise/)
+- [批量采购 ChatGPT 的专票与开票流程](/guides/company-chatgpt-bulk-vat-invoice/)

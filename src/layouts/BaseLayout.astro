@@ -124,6 +124,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
         <span class="brand-name">逐光</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
+        <a href="/enterprise/" data-accent="enterprise" class:list={['nav-link', { active: activeNav === 'enterprise' }]}>企业采购</a>
         <a href="/chatgpt/" data-accent="chatgpt" class:list={['nav-link nav-link-icon', { active: activeNav === 'chatgpt' }]}>
           <PlatformLogo platform="chatgpt" size={14} uid="nav-gpt" />
           <span>ChatGPT</span>
@@ -140,7 +141,6 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           <PlatformLogo platform="codex" size={14} uid="nav-codex" />
           <span>Codex</span>
         </a>
-        <a href="/enterprise/" data-accent="enterprise" class:list={['nav-link', { active: activeNav === 'enterprise' }]}>企业采购</a>
         <a href="/guides/" data-accent="guides" class:list={['nav-link', { active: activeNav === 'guides' }]}>攻略</a>
         <a href="/env-check/" data-accent="env-check" class:list={['nav-link', { active: activeNav === 'env-check' }]}>环境自检</a>
         <a href="/faq/" data-accent="faq" class:list={['nav-link', { active: activeNav === 'faq' }]}>FAQ</a>

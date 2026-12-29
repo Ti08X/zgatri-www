@@ -94,6 +94,8 @@ faqs:
 - [查看全部可开票档位与开票说明](/invoice/)
 - [查看已脱敏电子发票样张](/invoice/#invoice-sample)
 - [企业批量采购与对公流程](/enterprise/)
+- [公司批量采购 ChatGPT 开专票的材料与流程](/guides/company-chatgpt-bulk-vat-invoice/)
+- [代订阅发票入账和公司报销清单](/guides/ai-subscription-invoice-accounting/)
 - [ChatGPT 全部在售档位](/chatgpt/)
 - [Claude 代订阅与 API 额度](/claude/)
 - [Gemini 代订阅与云空间](/gemini/)

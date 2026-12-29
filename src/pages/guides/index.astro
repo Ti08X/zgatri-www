@@ -21,8 +21,11 @@ const guides = (await getCollection('guides')).sort((a, b) =>
     </p>
   </div>
 
+  <p><a class="go" href="/enterprise/">企业采购 AI 会员 · 对公、开票与批量报价 →</a></p>
+
   <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
     <button class="filter-btn active" data-filter="all" type="button">全部（{guides.length}）</button>
+    <button class="filter-btn" data-filter="enterprise" type="button">企业采购</button>
     <button class="filter-btn" data-filter="tutorial" type="button">使用教程</button>
     <button class="filter-btn" data-filter="pitfall" type="button">避坑记录</button>
   </div>
