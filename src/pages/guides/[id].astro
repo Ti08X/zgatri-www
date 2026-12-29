@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SupportContacts from '../../components/SupportContacts.astro';
 import ProductCards from '../../components/ProductCards.astro';
 import { SITE } from '../../data/site';
 import { getRelatedSkus } from '../../data/products';
@@ -125,4 +126,8 @@ if (guide.data.faqs && guide.data.faqs.length > 0) {
       <ProductCards skus={relatedSkus} variant="compact" />
     </section>
   )}
+  <section class="section" aria-labelledby="guide-contact-title">
+    <div class="section-head"><h2 id="guide-contact-title">订阅与开票咨询</h2></div>
+    <SupportContacts />
+  </section>
 </BaseLayout>

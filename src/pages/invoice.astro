@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportContacts from '../components/SupportContacts.astro';
 import PlatformLogo from '../components/PlatformLogo.astro';
 import { ALL_SKUS } from '../data/products';
-import { INVOICE_ITEM, SERVICE_COPY, SITE } from '../data/site';
+import { INVOICE_ITEM, SERVICE_COPY } from '../data/site';
 
 const updatedDate = '2026-12-19';
 
@@ -94,6 +95,11 @@ const jsonLd = {
       </a>
     </div>
   </div>
+
+  <section class="section" id="invoice-contact" aria-labelledby="invoice-contact-title">
+    <div class="section-head"><h2 id="invoice-contact-title">开票客服</h2></div>
+    <SupportContacts />
+  </section>
 
   <section class="section" id="invoice-sample" aria-labelledby="invoice-sample-title">
     <div class="section-head">
@@ -220,7 +226,7 @@ const jsonLd = {
           <span class="kicker" style="display:block;">STEP 03</span>
           <h3>提交抬头与税号信息</h3>
           <p class="desc" style="margin-bottom:0;">
-            通过 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> 或 <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">Telegram @zgatri</a> 联系客服，提交发票类型、抬头、税号及收票邮箱，专票另附开户行及账号。
+            通过微信、邮件或 Telegram <a href="#invoice-contact">联系开票客服</a>，提交发票类型、抬头、税号及收票邮箱，专票另附开户行及账号。
           </p>
         </div>
       </article>

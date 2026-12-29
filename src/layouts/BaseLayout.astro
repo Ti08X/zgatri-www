@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
 import PlatformLogo from '../components/PlatformLogo.astro';
+import SupportContacts from '../components/SupportContacts.astro';
 import { SITE } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'chatgpt' | 'claude' | 'gemini' | 'codex' | 'enterprise' | 'alipay' | 'invoice' | 'compare' | 'services' | 'guides' | 'env-check' | 'faq' | 'help' | 'order';
+  activeNav?: 'chatgpt' | 'claude' | 'gemini' | 'codex' | 'enterprise' | 'alipay' | 'invoice' | 'compare' | 'services' | 'guides' | 'env-check' | 'faq' | 'help' | 'order' | 'about';
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -27,6 +28,8 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site ?? 
 const supportContactPoint = {
   '@type': 'ContactPoint',
   email: SITE.supportEmail,
+  url: SITE.links.telegram,
+  description: `微信客服 ${SITE.supportWechat}，添加微信请注明来意。Telegram @zgatri。`,
   contactType: 'customer support',
   availableLanguage: ['zh-CN', 'en']
 };
@@ -35,7 +38,9 @@ const baseSchemas: Array<Record<string, unknown>> = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: '逐光',
+    '@id': `https://${SITE.domain}/#organization`,
+    name: SITE.brand,
+    description: `${SITE.brandDescription}${SITE.brandDistinction}`,
     url: `https://${SITE.domain}`,
     logo: 'https://zgatri.com/favicon.svg',
     contactPoint: supportContactPoint,
@@ -125,6 +130,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="/enterprise/" data-accent="enterprise" class:list={['nav-link', { active: activeNav === 'enterprise' }]}>企业采购</a>
+        <a href="/about/" class:list={['nav-link', { active: activeNav === 'about' }]} aria-current={activeNav === 'about' ? 'page' : undefined}>关于与联系</a>
         <a href="/chatgpt/" data-accent="chatgpt" class:list={['nav-link nav-link-icon', { active: activeNav === 'chatgpt' }]}>
           <PlatformLogo platform="chatgpt" size={14} uid="nav-gpt" />
           <span>ChatGPT</span>
@@ -192,13 +198,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           <p class="footer-tagline">
             独立第三方 AI 订阅教程、防风控文档与双卡网分流导航站。站内不收款，实际下单与交付由独立卡网承接。
           </p>
-          <div class="footer-contact">
-            <span>联系客服 / 企业对接：</span>
-            <a href={`mailto:${SITE.supportEmail}`} class="go">{SITE.supportEmail}</a>
-            <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">
-              Telegram @zgatri ↗
-            </a>
-          </div>
+          <SupportContacts />
         </div>
 
         <div class="footer-col">
@@ -231,7 +231,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
           <ul>
             <li><a href="/terms/">服务条款</a></li>
             <li><a href="/privacy/">隐私政策</a></li>
-            <li><a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer">联系客服（Telegram）↗</a></li>
+            <li><a href="/about/">关于逐光与联系方式</a></li>
             <li><a href="/services/">全部套餐总览</a></li>
           </ul>
         </div>

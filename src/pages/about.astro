@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportContacts from '../components/SupportContacts.astro';
+import { SERVICE_COPY, SITE } from '../data/site';
+
+const title = '关于逐光｜品牌说明、微信客服与开票';
+const description = `逐光（zgatri.com / zgatri.trade）提供 AI 会员代订阅与开票服务。客服微信 ${SITE.supportWechat}、邮箱 ${SITE.supportEmail}、Telegram @zgatri。查看个人自助与开票通道、发票及售后说明。`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: 'https://zgatri.com/about/',
+  mainEntity: { '@id': 'https://zgatri.com/#organization' }
+};
+---
+<BaseLayout {title} {description} activeNav="about" canonicalPath="/about/" {jsonLd}>
+  <section class="page-hero" aria-labelledby="about-title">
+    <h1 id="about-title">关于逐光与联系方式</h1>
+    <p>{SITE.brandDescription}</p>
+    <p>{SITE.brandDistinction}</p>
+  </section>
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="section-head"><h2 id="contact-title">联系客服</h2></div>
+    <div class="card about-card">
+      <SupportContacts />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="channels-title">
+    <div class="section-head"><h2 id="channels-title">个人订阅与开票通道</h2></div>
+    <div class="grid-2">
+      <div class="card about-card">
+        <h3>个人自助小店</h3>
+        <p>个人自用和小额订单可在自助小店购买，该通道不可开票。</p>
+        <a class="go" href={SITE.links.shop}>catfk.com/shop/zgatri →</a>
+      </div>
+      <div class="card about-card">
+        <h3>可开票通道</h3>
+        <p>需要国内增值税发票的订单请通过 zgatri.trade。企业批量采购请提前确认对公、报价和开票要求。</p>
+        <a class="go" href={SITE.links.trade}>zgatri.trade →</a>
+        <a class="go" href="/enterprise/">企业采购说明 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="receipt-title">
+    <div class="section-head"><h2 id="receipt-title">发票与售后</h2></div>
+    <div class="grid-2">
+      <div class="card about-card">
+        <h3>发票</h3>
+        <p>{SERVICE_COPY.invoice}{SERVICE_COPY.invoiceDetails}</p>
+        <a class="go" href="/invoice/">开票流程与脱敏样张 →</a>
+      </div>
+      <div class="card about-card">
+        <h3>售后</h3>
+        <p>{SERVICE_COPY.fullRefund}{SERVICE_COPY.subscriptionRefund}</p>
+        <a class="go" href="/terms/">售后与服务条款 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-card { display: grid; align-content: start; gap: 8px; }
+  .about-card h3, .about-card p { margin: 0; }
+  .about-card .go { width: fit-content; }
+</style>

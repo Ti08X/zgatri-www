@@ -1,0 +1,71 @@
+---
+import { SITE } from '../data/site';
+---
+
+<div class="support-contacts" role="group" aria-label="客服联系方式">
+  <div class="support-contact-links">
+    <span>微信号 <strong data-wechat-id>{SITE.supportWechat}</strong></span>
+    <button type="button" class="copy-wechat" data-copy-wechat hidden>复制微信号</button>
+    <a href={`mailto:${SITE.supportEmail}`} class="go">{SITE.supportEmail}</a>
+    <a href={SITE.links.telegram} target="_blank" rel="noopener noreferrer" class="go">Telegram @zgatri</a>
+  </div>
+  <small>添加微信请注明来意。</small>
+  <small role="status" class="copy-status"></small>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-wechat]')) {
+    const contacts = button.closest('.support-contacts');
+    const id = contacts?.querySelector('[data-wechat-id]');
+    const status = contacts?.querySelector('[role="status"]');
+    if (!id || !status) continue;
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(id.textContent ?? '');
+        status.textContent = '微信号已复制。';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(id);
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = '请手动复制微信号。';
+      }
+    });
+  }
+</script>
+
+<style>
+  .support-contacts {
+    min-width: 0;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .support-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .support-contact-links a { overflow-wrap: anywhere; }
+  .support-contact-links strong { color: var(--text-strong); user-select: all; }
+
+  .copy-wechat {
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 4px 9px;
+    background: transparent;
+    color: var(--text-strong);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .copy-wechat:hover { border-color: currentColor; }
+  .support-contacts small { display: inline-block; margin-top: 4px; color: var(--muted); }
+</style>
