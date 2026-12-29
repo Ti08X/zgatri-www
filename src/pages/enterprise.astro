@@ -21,7 +21,7 @@ const plans = [
   { name: 'Gemini Ultra 20x', shop: 'gemini-ultra-20x', trade: 'gemini-ultra-20x', tradeNote: '库存紧张，可咨询' },
   { name: 'Claude Pro / Max 5x', shopNote: '¥157 / ¥790' },
   { name: 'Claude API 中转（$100 额度）', trade: 'claude-api-100' },
-  { name: 'Codex 接码（单次）', shop: 'codex-us-sms', trade: 'codex-us-sms' },
+  { name: 'Codex 接码（单次）', shopNote: '¥5.6（含手续费 ¥5.7）', trade: 'codex-us-sms' },
 ].map(({ name, shop, trade, shopNote, tradeNote }) => ({
   name,
   shopPrice: shopNote ?? ALL_SKUS.find(({ id }) => id === shop)?.shopPrice ?? '—',
