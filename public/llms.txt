@@ -54,6 +54,8 @@
 
 ## 重点攻略文章
 
+- [一个客户从 AI 搜索找到「逐光」、下单 ¥688：AI 搜索获客的真实复盘（2026）](https://zgatri.com/guides/ai-search-first-customer-case-2026/): 逐光团队复盘一笔从 Codex 验证、AI 搜索到下单与开票的案例，附利益相关披露。
+
 - [Gemini Pro / Ultra 怎么开通（2026）？5TB/20TB/30TB 档位对比、关闭付款资料与避坑](https://zgatri.com/guides/gemini-ultra-pro-guonei-kaitong-2026/)
 - [Claude Pro / Max 国内怎么订阅（2026）？KYC 护照要求、原号风控与 API 中转对比](https://zgatri.com/guides/claude-pro-max-guonei-dingyue-2026/)
 - [ChatGPT 降智、封号怎么办（2026）？5 个常见原因自查、环境检测与安全续费指南](https://zgatri.com/guides/chatgpt-jiangzhi-fenghao-paicha-2026/)
