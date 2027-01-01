@@ -46,6 +46,10 @@
 
 ## 企业采购攻略
 
+- [ChatGPT Pro 20x 企业研发采购与专票](https://zgatri.com/guides/chatgpt-pro-20x-enterprise-invoice-2026/): 比较官方 Pro 200 的 $200 月费与逐光菲区 Pro 20x 的 ¥1,280 月标价，列出 1、2、4 个账号的含票金额及对公流程。
+- [美区 Apple 礼品卡订阅 ChatGPT 付款失败排查](https://zgatri.com/guides/apple-gift-card-chatgpt-payment-failed/): 核对苹果商店地区、余额、未结订单与 ChatGPT 账号，并比较官网直付和代订阅的付款与开票条件。
+- [ChatGPT Team 或 Business 退出后升级个人 Pro](https://zgatri.com/guides/chatgpt-team-to-pro-migration/): 说明管理员移除成员、个人 Free 状态、旧商店订阅到期与团队独立账号的核验顺序。
+
 - [公司批量采购 ChatGPT 能开专票吗？](https://zgatri.com/guides/company-chatgpt-bulk-vat-invoice/): 普票、专票、技术服务费类目及四步开票流程。
 - [企业采购 ChatGPT 怎么选？官方 Business、Enterprise 与代订阅](https://zgatri.com/guides/chatgpt-business-vs-bulk-subscriptions/): 对照管理功能、采购成本、发票与使用边界。
 - [AI 会员代订阅发票怎么入账？](https://zgatri.com/guides/ai-subscription-invoice-accounting/): 财务审核、开票、报销与归档材料。
@@ -64,10 +68,10 @@
 - [开通 Gemini Pro / Ultra 前必做：关闭 Google 付款资料与退出家庭组教程](https://zgatri.com/guides/gemini-close-payments-profile-guide/)
 - [Codex 手机号验证怎么过？绑手机号、接码与验证码收不到排查](https://zgatri.com/guides/codex-phone-verification/)：说明 Codex 何时会要求验证、可用号码与短信接码流程，及收不到验证码时如何换号。
 - [Codex 收不到短信验证码怎么办？美国实体号单次接码实操](https://zgatri.com/guides/codex-sms-verification-guide/)
-- [2026 国内 ChatGPT Plus 代充怎么选？价格区间、Session 安全与 6 条避坑标准](https://zgatri.com/guides/chatgpt-daichong-zenme-xuan-2026/): 没有官方认证的第三方代充，用价格参考表、六种方式对比与 6 条避坑标准说明如何选平台，含代充违法与封号风险边界。
+- [2026 国内 ChatGPT Plus 代订阅怎么选？价格区间、Session 安全与 6 条避坑标准](https://zgatri.com/guides/chatgpt-daichong-zenme-xuan-2026/): 没有官方认证的第三方代订阅，用价格参考表、六种方式对比与 6 条避坑标准说明如何选平台，含代订阅违法与封号风险边界。
 - [ChatGPT 成品号能买吗？和原号代订阅差在哪、风险与适合谁（2026）](https://zgatri.com/guides/chatgpt-chengpinhao-neng-mai-ma/): 成品号参考价 ¥75 起与双质保说明，对比原号代订阅的账号归属、开票与风险，给出到手后的换绑与安全建议。
 - [企业批量采购 ChatGPT 怎么买？成品号批量、多账号订阅、对公与专票流程（2026）](https://zgatri.com/guides/qiye-piliang-caigou-chatgpt-2026/): 企业批量成品号、多账号多档位、对公转账与普票 3% / 专票 4% 的四步采购流程与可开票档位参考价。
-- [国内怎么订阅 ChatGPT（2026）：官网、礼品卡、虚拟卡、合租、代充 6 种方式对比](https://zgatri.com/guides/guonei-zenme-dingyue-chatgpt-2026/): 官网不收支付宝微信，横向对比 6 种订阅方式的支付、账号归属、开票与风险，附支付宝/微信三步开通流程。
+- [国内怎么订阅 ChatGPT（2026）：官网、礼品卡、虚拟卡、合租、代订阅 6 种方式对比](https://zgatri.com/guides/guonei-zenme-dingyue-chatgpt-2026/): 官网不收支付宝微信，横向对比 6 种订阅方式的支付、账号归属、开票与风险，附支付宝/微信三步开通流程。
 - [能开发票的 AI 代订阅有哪些？ChatGPT / Claude / Gemini 订阅开票与公司报销流程（2026）](https://zgatri.com/guides/ai-subscription-invoice-reimbursement-guide/): 10 个可开票档位参考价、普票 3% / 专票 4% 对比与四步报销流程。
 - [AI 会员自助代订阅完整操作指引](https://zgatri.com/guides/ai-subscription-guide/)
 - [海外 AI 账号防风控与分流规则实战](https://zgatri.com/guides/ai-network-routing-pitfalls/)

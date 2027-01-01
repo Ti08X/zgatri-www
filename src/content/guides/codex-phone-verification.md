@@ -50,3 +50,5 @@ faqs:
 - [去「逐光AI」小店买 Codex 接码](https://catfk.com/shop/zgatri)
 - [需要开票或企业采购](https://zgatri.trade)
 - [联系客服 support@zgatri.com](mailto:support@zgatri.com)
+
+研发团队如果正将旧 Business 成员切到个人 Pro，先按[工作区和商店订阅检查清单](/guides/chatgpt-team-to-pro-migration/)核对账号，再处理 Codex 的验证提示。需要给多名研发采购，可先对照 [Pro 20x 含票预算与对公流程](/guides/chatgpt-pro-20x-enterprise-invoice-2026/)。

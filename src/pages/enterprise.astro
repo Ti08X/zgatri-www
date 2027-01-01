@@ -7,7 +7,7 @@ import { SERVICE_COPY, SITE } from '../data/site';
 
 const title = '企业批量采购 AI 会员｜ChatGPT、Gemini、Claude、Codex 可对公开专票';
 const description = '逐光支持企业批量采购 ChatGPT、Gemini、Claude 和 Codex 接码，支持对公转账，可按公司采购流程签合同、出具报价单。普票 3%、专票 4%，资料确认后通常 1–2 个工作日开票。';
-const updatedDate = '2026-12-29';
+const updatedDate = '2027-01-01';
 const refund = SERVICE_COPY.fullRefund + SERVICE_COPY.subscriptionRefund + 'Claude 未通过 KYC 的退款扣 10% 手续费。';
 
 const guides = await getCollection('guides', ({ data }) => data.category === 'enterprise');
@@ -33,7 +33,7 @@ const plans = [
 const faqs = [
   {
     q: '企业批量采购能开增值税专用发票吗？',
-    a: '可以。逐光可开票通道支持增值税普通发票（加收 3%）与专用发票（加收 4%）。请在询价时告知需要的票种。',
+    a: '可以。逐光可开票通道支持增值税普通发票（实付 ÷ 0.97）与专用发票（实付 ÷ 0.96）。请在询价时告知需要的票种。',
   },
   {
     q: '支持公司对公转账吗？',
@@ -91,7 +91,7 @@ const jsonLd = [
   <section class="page-hero enterprise-hero" aria-labelledby="enterprise-title">
     <h1 id="enterprise-title">企业批量采购 AI 会员</h1>
     <p class="enterprise-platforms">ChatGPT / Gemini / Claude / Codex</p>
-    <p>支持企业对公转账与批量采购，可按公司流程签合同、出具报价单。可开增值税专票（加收 4%），资料确认后通常 1–2 个工作日开票。</p>
+    <p>支持企业对公转账与批量采购，可按公司流程签合同、出具报价单。专票含票金额按实付 ÷ 0.96 倒推，资料确认后通常 1–2 个工作日开票。</p>
     <div class="enterprise-actions">
       <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent('企业 AI 会员批量询价')}`} class="btn btn-primary">邮件获取批量报价</a>
     </div>
@@ -185,6 +185,7 @@ const jsonLd = [
   <section class="section" id="enterprise-guides" aria-labelledby="enterprise-guides-title">
     <div class="section-head"><h2 id="enterprise-guides-title">企业采购攻略</h2></div>
     <ul class="enterprise-reading">
+      <li>准备更换订阅渠道时，先查<a href="/guides/apple-gift-card-chatgpt-payment-failed/">Apple 礼品卡扣款和旧订单</a>，再核对<a href="/guides/chatgpt-team-to-pro-migration/">Business 成员退出与个人 Pro 开通条件</a>。</li>
       {guides.map(({ id, data }) => <li><a href={`/guides/${id}/`}>{data.title}</a></li>)}
     </ul>
   </section>
